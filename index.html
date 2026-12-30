@@ -87,6 +87,25 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .answer-inline.ok{border-left-color:var(--ok);background:var(--ok-bg)}
 .answer-inline.no{border-left-color:var(--bad);background:var(--bad-bg)}
 .answer-inline .katex{font-size:1.05em}
+.self-input{width:100%;min-height:64px;border:2px solid #d6d0c1;border-radius:12px;padding:9px 12px;font:15px/1.75 var(--font-sans);background:#fff;color:var(--ink);resize:vertical;margin:8px 0 2px;outline:none}
+.self-input:focus{border-color:var(--blue);box-shadow:3px 3px 0 var(--blue)}
+.self-input:disabled{background:var(--paper-2);color:var(--ink)}
+.self-judge{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed #d6d0c1}
+.self-label{font:800 11px/1.5 var(--font-mono);color:var(--muted)}
+.btn-self{border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 12.5px/1 var(--font-sans);padding:7px 11px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.btn-self.ok.active{background:var(--ok-bg);border-color:var(--ok);color:#0b5a2e}
+.btn-self.no.active{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.full-sheet{margin-top:0}
+.fs-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #d6d0c1}
+.fs-row:last-child{border-bottom:0}
+.fs-no{display:inline-grid;place-items:center;min-width:30px;height:30px;border:2px solid var(--ink);border-radius:999px;background:var(--paper-2);font:800 12px/1 var(--font-display);flex:0 0 auto}
+.fs-main{min-width:0;flex:1}
+.fs-q{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:3px}
+.fs-your,.fs-right{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.fs-badge{flex:0 0 auto;border:2px solid var(--ink);border-radius:999px;padding:3px 9px;font:800 12px/1.5 var(--font-sans);background:var(--card)}
+.fs-badge.correct{background:var(--ok-bg);border-color:var(--ok);color:#0b5a2e}
+.fs-badge.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.fs-badge.neutral{background:var(--paper-2);color:var(--muted)}
 .answers{margin-top:26px}
 .answers-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 12px;flex-wrap:wrap}
 .answers-head h2{margin:0;font:800 28px/1.1 var(--font-display);letter-spacing:-.03em}
@@ -156,6 +175,8 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .plaza-content{font-size:15px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
 .plaza-img{display:block;max-width:100%;max-height:420px;border:2px solid var(--ink);border-radius:12px;margin:8px 0;object-fit:contain;background:#fff}
 .plaza-link{display:inline-block;color:var(--ink);font-weight:700;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:5px 11px;background:var(--yellow);box-shadow:2px 2px 0 var(--ink);margin:4px 0}
+.plaza-delete{border:1.5px solid var(--bad)!important;color:var(--bad)!important;background:var(--card)!important;border-radius:999px;padding:5px 10px;font:700 12px/1 var(--font-sans);cursor:pointer;box-shadow:none!important}
+.plaza-comment .plaza-delete{float:right;margin-left:8px}
 .plaza-actions{display:flex;gap:8px;margin-top:6px}
 .plaza-actions button{border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 12px/1 var(--font-sans);padding:6px 10px;cursor:pointer}
 .plaza-comments{border-top:1px dashed #d6d0c1;margin-top:10px;padding-top:8px}
@@ -513,6 +534,8 @@ S.wrong = Array.isArray(S.wrong) ? S.wrong : [];
 S.p = S.p && typeof S.p === "object" ? S.p : {};
 S.mock = S.mock && typeof S.mock === "object" ? S.mock : {};
 S.notes = typeof S.notes === "string" ? S.notes : "";
+S.userAns = S.userAns && typeof S.userAns === "object" ? S.userAns : {};
+S.self = S.self && typeof S.self === "object" ? S.self : {};
 let CUR = SETS[0].id;
 let F = { q:"", w:false };
 let tmr = null, left = 7200;
@@ -564,12 +587,29 @@ function solutionParts(q, id){
   while ((m = re.exec(src))) if (!formulas.includes(m[0])) formulas.push(m[0]);
   return { think: thought, steps, formulas };
 }
+function selfJudgeHtml(id){
+  const cur = S.self ? S.self[id] : undefined;
+  return `<div class="self-judge" data-self-id="${id}"><span class="self-label">自评：</span><button type="button" class="btn-self ok ${cur === true ? "active" : ""}" data-self-id="${id}" data-self-ok="1">我答对了</button><button type="button" class="btn-self no ${cur === false ? "active" : ""}" data-self-id="${id}" data-self-no="1">我答错了</button></div>`;
+}
+function updateSelfUI(id){
+  const cur = S.self[id];
+  document.querySelectorAll('.btn-self[data-self-id="' + id + '"]').forEach(b => {
+    const ok = b.classList.contains("ok");
+    b.classList.toggle("active", cur === ok);
+  });
+  document.querySelectorAll('.fs-badge[data-fs-id="' + id + '"]').forEach(b => {
+    const q = Q[id]; if (!q || (q.ty !== "fb" && q.ty !== "calc")) return;
+    if (cur === undefined) { b.textContent = "待自评"; b.className = "fs-badge neutral"; }
+    else { b.textContent = cur ? "对" : "错"; b.className = "fs-badge " + (cur ? "correct" : "wrong"); }
+  });
+}
 function solutionHtml(id, q){
   const p = solutionParts(q, id);
   let h = `<div class="sol-block"><span class="sol-label">答案</span><div class="sol-text">${esc(answerText(q))}</div></div>`;
   h += `<div class="sol-block"><span class="sol-label">思路</span><div class="sol-text">${esc(p.think)}</div></div>`;
   h += `<div class="sol-block"><span class="sol-label">步骤</span><ol class="sol-steps">${p.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>`;
   if (p.formulas && p.formulas.length) h += `<div class="sol-block"><span class="sol-label">用到的公式</span><div class="sol-formulas">${p.formulas.map(f => `<span class="formula-chip">${esc(f)}</span>`).join("")}</div></div>`;
+  if (q.ty === "fb" || q.ty === "calc") h += selfJudgeHtml(id);
   return h;
 }
 function answersHtml(list){
@@ -659,18 +699,51 @@ function renderPractice(st){
     const type = q.ty === "mc" ? "单选" : q.ty === "msq" ? "多选" : q.ty === "fb" ? "填空" : "计算";
     h += `<div class="q" data-id="${id}" id="q-${id}"><div class="q-head"><span class="qno">${String(idx+1).padStart(2,"0")}</span><span class="tag type">${type}</span></div><div class="stem">${fmtStem(q.q)}</div>`;
     if (q.o) h += `<div class="options">${q.o.map((o,k) => `<button type="button" class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join("")}</div>`;
-    h += `<div class="answer-inline" data-ans="${id}"></div><div class="actions"><button type="button" class="btn-answer rv" data-id="${id}">看答案</button>${q.o ? `<button type="button" class="btn-confirm confirm" data-id="${id}">确认</button>` : ""}</div></div>`;
+    if (!q.o) h += `<textarea class="self-input" data-id="${id}" placeholder="输入你的答案...">${esc(S.userAns[id] || "")}</textarea>`;
+    h += `<div class="answer-inline" data-ans="${id}"></div><div class="actions"><button type="button" class="btn-answer rv" data-id="${id}">看答案</button>${q.o ? `<button type="button" class="btn-confirm confirm" data-id="${id}">确认</button>` : `<button type="button" class="btn-confirm submit-self" data-id="${id}">提交答案</button>`}</div></div>`;
   });
   m.innerHTML = h;
   renderMath(m);
   updHud();
 }
-function getMock(st){ if (!S.mock[st.id]) S.mock[st.id] = {ans:{}, marked:{}, submitted:false}; return S.mock[st.id]; }
+function getMock(st){ if (!S.mock[st.id]) S.mock[st.id] = {ans:{}, marked:{}, text:{}, submitted:false}; if (!S.mock[st.id].text) S.mock[st.id].text = {}; return S.mock[st.id]; }
 function mockAnswered(st, ms, id){
   const q = Q[id];
   if (q.ty === "mc") return ms.ans[id] !== undefined;
   if (q.ty === "msq") return Array.isArray(ms.ans[id]) && ms.ans[id].length > 0;
-  return !!ms.marked[id];
+  return !!ms.marked[id] || !!(ms.text && ms.text[id] && ms.text[id].trim());
+}
+function mockYourAnswer(q, ms, id){
+  const a = ms.ans[id];
+  if (q.ty === "mc") return a === undefined ? "未作答" : String.fromCharCode(65 + a) + ". " + q.o[a];
+  if (q.ty === "msq") return (!a || !a.length) ? "未作答" : a.slice().sort((x,y) => x - y).map(k => String.fromCharCode(65 + k) + ". " + q.o[k]).join("；");
+  return (ms.text && ms.text[id] && ms.text[id].trim()) ? ms.text[id].trim() : "未作答";
+}
+function mockCorrectAnswer(q){
+  if (q.ty === "mc") return String.fromCharCode(65 + q.a) + ". " + q.o[q.a];
+  if (q.ty === "msq") return q.a.map(k => String.fromCharCode(65 + k) + ". " + q.o[k]).join("；");
+  return q.a;
+}
+function fullSheetHtml(st, ms, all){
+  let h = `<div class="sheet-card full-sheet"><div class="sheet-head"><h3>完整答题卡</h3><span>你的作答与判分</span></div>`;
+  all.forEach((id, idx) => {
+    const q = Q[id]; if (!q) return;
+    const type = q.ty === "mc" ? "单选" : q.ty === "msq" ? "多选" : q.ty === "fb" ? "填空" : "计算";
+    let cls = "neutral", badge = "待自评";
+    if (q.ty === "mc" || q.ty === "msq") {
+      const a = ms.ans[id]; let ok = false;
+      if (q.ty === "mc") ok = a === q.a;
+      else ok = Array.isArray(a) && a.length === q.a.length && a.every(k => q.a.includes(k));
+      cls = ok ? "correct" : "wrong"; badge = ok ? "对" : "错";
+    } else {
+      const cur = S.self[id];
+      if (cur === true) { cls = "correct"; badge = "对"; }
+      else if (cur === false) { cls = "wrong"; badge = "错"; }
+    }
+    h += `<div class="fs-row"><span class="fs-no">${String(idx+1).padStart(2,"0")}</span><div class="fs-main"><div class="fs-q">${esc(type)} · ${esc(stripPrefix(q.q).slice(0,70))}</div><div class="fs-your"><b>你的答案：</b>${esc(mockYourAnswer(q, ms, id))}</div><div class="fs-right"><b>正确答案：</b>${esc(mockCorrectAnswer(q))}</div></div><span class="fs-badge ${cls}" data-fs-id="${id}">${badge}</span></div>`;
+  });
+  h += `</div>`;
+  return h;
 }
 function renderMock(st){
   const m = $("#main");
@@ -689,6 +762,7 @@ function renderMock(st){
       else if (Array.isArray(a) && a.length === q.a.length && a.every(k => q.a.includes(k))) correct++;
     }
     h += `<div class="score-banner"><div><b>已提交</b> · 客观题得分 <strong>${correct * 3}</strong> / ${st.mc.length * 3}</div><div>填空/计算题请对照题下答案自评</div></div>`;
+    h += fullSheetHtml(st, ms, all);
   }
   h += `<div class="sheet-card"><div class="sheet-head"><h3>答题卡</h3><span>点击题号跳转${ms.submitted ? " · 已显示判分" : " · 选择后直接记录，最后统一提交"}</span></div><div class="sheet">`;
   all.forEach((id, idx) => {
@@ -726,10 +800,8 @@ function renderMock(st){
         return `<button type="button" class="opt ${cls}" data-k="${k}" ${ms.submitted ? "disabled" : ""}>${String.fromCharCode(65+k)}. ${esc(o)}</button>`;
       }).join("")}</div>`;
     }
+    if (q.ty === "fb" || q.ty === "calc") h += `<textarea class="self-input" data-id="${id}" ${ms.submitted ? "disabled" : ""} placeholder="输入你的答案...">${esc((ms.text && ms.text[id]) || "")}</textarea>`;
     h += `<div class="actions">`;
-    if (!ms.submitted && (q.ty === "fb" || q.ty === "calc")) {
-      h += `<button type="button" class="btn-answer mark" data-id="${id}">${ms.marked[id] ? "已标记" : "标记已做"}</button>`;
-    }
     if (ms.submitted) h += `<span class="tag">已提交</span>`;
     h += `</div>`;
     if (ms.submitted) h += `<div class="answer-inline show">${solutionHtml(id,q)}</div>`;
@@ -832,6 +904,13 @@ $("#main").addEventListener("click", ev => {
   }
   const id = card.dataset.id, q = Q[id]; if (!q) return;
   const opt = ev.target.closest(".opt");
+  if (ev.target.closest(".btn-self")) {
+    const btn = ev.target.closest(".btn-self"); const ok = btn.classList.contains("ok");
+    if (S.self[id] === ok) return;
+    S.self[id] = ok; LS.set(S); record(id, ok); updHud(); updateSelfUI(id);
+    toast(ok ? "已记为答对" : "已记为答错");
+    return;
+  }
   if (st.mock) {
     const ms = getMock(st);
     if (ms.submitted) return;
@@ -854,6 +933,15 @@ $("#main").addEventListener("click", ev => {
     else if (q.ty === "msq") { opt.classList.toggle("sel"); }
     return;
   }
+  if (ev.target.closest(".submit-self")) {
+    const ta = card.querySelector(".self-input");
+    const val = ta ? ta.value.trim() : "";
+    if (!val) return toast("先输入你的答案");
+    S.userAns[id] = val; LS.set(S);
+    inlineAnswer(card, id, true);
+    toast("已提交，请对照答案自评");
+    return;
+  }
   if (ev.target.closest(".confirm")) {
     const selected = [...card.querySelectorAll(".opt.sel")].map(o => +o.dataset.k);
     if (!selected.length) return toast("先选择答案");
@@ -871,9 +959,15 @@ $("#main").addEventListener("click", ev => {
     else toast("回答正确");
     return;
   }
-  if (ev.target.closest(".rv")) { inlineAnswer(card, id); return; }
+  if (ev.target.closest(".rv")) { const ta = card.querySelector(".self-input"); if (ta) { S.userAns[id] = ta.value; LS.set(S); } inlineAnswer(card, id); return; }
 });
 $("#main").addEventListener("input", ev => {
+  if (ev.target.classList && ev.target.classList.contains("self-input")) {
+    const st = SETS.find(x => x.id === CUR); const id = ev.target.dataset.id;
+    if (st && st.mock) { const ms = getMock(st); ms.text[id] = ev.target.value; LS.set(S); updateMockUI(st); }
+    else { S.userAns[id] = ev.target.value; LS.set(S); }
+    return;
+  }
   if (ev.target.id === "fq") {
     F.q = ev.target.value.trim(); render();
     const f = $("#fq"); if (f) { f.focus(); const v = F.q; f.setSelectionRange(v.length, v.length); }
@@ -1009,9 +1103,9 @@ function renderPlaza(){
       const cs = plaza.comments[p.id] || [];
       const color = AVATAR_COLORS[hashStr(p.user_id || p.nickname || "x") % AVATAR_COLORS.length];
       const tag = (p.category || "").replace("大物B·","");
-      h += `<div class="plaza-post" data-post="${esc(p.id)}"><div class="plaza-avatar" style="background:${color}">${esc((p.nickname || "同").slice(0,1))}</div><div class="plaza-main"><div class="plaza-meta"><b>${esc(p.nickname || "匿名同学")}</b><span>${timeAgo(p.created_at)}</span>${tag ? `<span class="plaza-tag">${esc(tag)}</span>` : ""}</div><div class="plaza-content">${richText(p.content)}</div><div class="plaza-actions"><button type="button" class="plaza-comment-toggle" data-post="${esc(p.id)}">${open ? "收起评论" : "评论"}</button></div>`;
+      h += `<div class="plaza-post" data-post="${esc(p.id)}"><div class="plaza-avatar" style="background:${color}">${esc((p.nickname || "同").slice(0,1))}</div><div class="plaza-main"><div class="plaza-meta"><b>${esc(p.nickname || "匿名同学")}</b><span>${timeAgo(p.created_at)}</span>${tag ? `<span class="plaza-tag">${esc(tag)}</span>` : ""}</div><div class="plaza-content">${richText(p.content)}</div><div class="plaza-actions"><button type="button" class="plaza-comment-toggle" data-post="${esc(p.id)}">${open ? "收起评论" : "评论"}</button>${p.user_id === me.userId ? `<button type="button" class="plaza-delete plaza-del-post" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>`;
       if (open) {
-        h += `<div class="plaza-comments">${cs.map(c => `<div class="plaza-comment"><b>${esc(c.nickname || "匿名同学")}</b><span>${timeAgo(c.created_at)}</span><div class="plaza-content">${richText(c.content)}</div></div>`).join("")}<textarea class="plaza-textarea small plaza-c-input" data-post="${esc(p.id)}" placeholder="写评论...">${esc(plaza.commentDrafts[p.id] || "")}</textarea><div class="plaza-row"><label class="plaza-file">图片<input type="file" class="comment-img" data-post="${esc(p.id)}" accept="image/*"></label>${plaza.commentImgs[p.id] ? `<span class="plaza-note">已添加图片</span>` : ""}<button type="button" class="plaza-comment-send" data-post="${esc(p.id)}">发送评论</button></div></div>`;
+        h += `<div class="plaza-comments">${cs.map(c => `<div class="plaza-comment"><b>${esc(c.nickname || "匿名同学")}</b><span>${timeAgo(c.created_at)}</span>${c.user_id === me.userId ? `<button type="button" class="plaza-delete plaza-del-comment" data-del-comment="${esc(c.id)}" data-post="${esc(p.id)}">删除</button>` : ""}<div class="plaza-content">${richText(c.content)}</div></div>`).join("")}<textarea class="plaza-textarea small plaza-c-input" data-post="${esc(p.id)}" placeholder="写评论...">${esc(plaza.commentDrafts[p.id] || "")}</textarea><div class="plaza-row"><label class="plaza-file">图片<input type="file" class="comment-img" data-post="${esc(p.id)}" accept="image/*"></label>${plaza.commentImgs[p.id] ? `<span class="plaza-note">已添加图片</span>` : ""}<button type="button" class="plaza-comment-send" data-post="${esc(p.id)}">发送评论</button></div></div>`;
       }
       h += `</div></div>`;
     });
@@ -1064,6 +1158,20 @@ function renderPlaza(){
     btn.disabled = false; btn.textContent = "发送评论";
     if (!res.ok) return toast("评论失败：" + (res.error || "请稍后重试"));
     plaza.commentDrafts[pid] = ""; plaza.commentImgs[pid] = null; await loadComments(pid); renderPlaza(); toast("评论成功");
+  });
+  m.querySelectorAll(".plaza-del-post").forEach(btn => btn.onclick = async () => {
+    if (!confirm("删除这条帖子？")) return;
+    const pid = btn.dataset.delPost; const me = getIdentity();
+    const res = await sbRest("posts?id=eq." + encodeURIComponent(pid) + "&user_id=eq." + encodeURIComponent(me.userId), "DELETE");
+    if (!res.ok) return toast("删除失败：" + (res.error || "请稍后重试"));
+    plaza.posts = plaza.posts.filter(p => p.id !== pid); renderPlaza(); toast("已删除帖子");
+  });
+  m.querySelectorAll(".plaza-del-comment").forEach(btn => btn.onclick = async () => {
+    if (!confirm("删除这条评论？")) return;
+    const cid = btn.dataset.delComment, pid = btn.dataset.post; const me = getIdentity();
+    const res = await sbRest("comments?id=eq." + encodeURIComponent(cid) + "&user_id=eq." + encodeURIComponent(me.userId), "DELETE");
+    if (!res.ok) return toast("删除失败：" + (res.error || "请稍后重试"));
+    await loadComments(pid); renderPlaza(); toast("已删除评论");
   });
   const taPost = document.getElementById("plazaContent"); if (taPost) taPost.oninput = () => { plaza.draft = taPost.value; };
   const catSel = document.getElementById("plazaCat"); if (catSel) catSel.onchange = () => { plaza.cat = catSel.value; };
