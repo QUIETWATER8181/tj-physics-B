@@ -82,6 +82,11 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .btn-confirm{border:2px solid var(--ink);border-radius:999px;background:var(--blue);color:#fff;font:700 13px/1 var(--font-sans);padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
 .btn-confirm:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .btn-confirm:disabled{opacity:.55;cursor:default}
+.answer-inline{display:none;margin-top:12px;padding:12px 14px;border:2px solid var(--ink);border-left:6px solid var(--blue);border-radius:12px;background:#fbf8ec;font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer-inline.show{display:block}
+.answer-inline.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.answer-inline.no{border-left-color:var(--bad);background:var(--bad-bg)}
+.answer-inline .katex{font-size:1.05em}
 .answers{margin-top:26px}
 .answers-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 12px;flex-wrap:wrap}
 .answers-head h2{margin:0;font:800 28px/1.1 var(--font-display);letter-spacing:-.03em}
@@ -352,6 +357,38 @@ c8:{s:"热学计算",ty:"fb",q:"补缺口·复摆：长 L 质量 m 的均匀细�
 c9:{s:"热学计算",ty:"fb",q:"补缺口·拍：256 Hz 与 260 Hz 两音叉同发。拍频与拍周期？",a:"$\\nu_{拍}=4\\,\\mathrm{Hz}$；$T_{拍}=0.25\\,\\mathrm s$",e:"答案：4 Hz、0.25 s。大白话：拍频=|ν₁−ν₂|，不除 2；振幅包络强弱变化就是这个频率。",src:"缺口补题包(二)｜课件 p16–17"},
 c10:{s:"热学计算",ty:"fb",q:"补缺口·能流：行波中质元能量特点？平均能流密度公式？振幅加倍声强级增加多少？",a:"$E_k=E_p$ 时刻相等、机械能不守恒；$I=\\frac12\\rho A^2\\omega^2 u$；增加 $\\approx6\\,\\mathrm{dB}$",e:"答案：Ek=Ep 时刻相等但机械能不守恒；I=½ρA²ω²u；+6 dB。大白话：行波质元不断「过手」能量所以不守恒；I∝A²→4 倍→10lg4≈6 dB。老师提醒「别当偏字跳过」。",src:"缺口补题包(二)｜课件 p30–31"},
 };
+Object.assign(Q, {
+x1:{s:"力学",ty:"calc",q:"质点沿 $x$ 轴运动，加速度 $a=2+6x^2$（SI），原点处速度为零。求任意位置 $x$ 处的速度 $v(x)$。",a:"$v=2\\sqrt{x+x^3}$",e:"答案：$v=2\\sqrt{x+x^3}$。大白话：用 $a=v\\frac{dv}{dx}$ 分离变量，$\\int_0^v v\\,dv=\\int_0^x(2+6x^2)dx$，得 $v^2=4x+4x^3$。",src:"补充题"},
+x2:{s:"力学",ty:"fb",q:"雨滴落地前已匀速，速率 $v_t=5.0\\,\\mathrm{m/s}$，阻力大小与速率平方成正比。当速率 $v=4.0\\,\\mathrm{m/s}$ 时，雨滴加速度多大？",a:"$a\\approx3.53\\,\\mathrm{m/s^2}$（向下）",e:"答案：约 3.53 m/s²。大白话：匀速时 $kv_t^2=mg$；速率 4 时 $mg-kv^2=ma$，$a=g(1-v^2/v_t^2)=9.8(1-16/25)\\approx3.53$。",src:"补充题"},
+x3:{s:"力学",ty:"fb",q:"质点沿半径 $R$ 的圆周运动，路程 $s=bt-\\frac12ct^2$（SI），$b^2>Rc$。求切向加速度与法向加速度。",a:"$a_\\tau=-c$；$a_n=\\frac{(b-ct)^2}{R}$",e:"答案：$a_\\tau=-c$，$a_n=(b-ct)^2/R$。大白话：$v=ds/dt=b-ct$，切向加速度 $dv/dt=-c$，法向加速度 $v^2/R$。",src:"补充题"},
+x4:{s:"力学",ty:"fb",q:"质点运动学方程 $\\vec r=4t^2\\vec i+(2t+3)\\vec j$（SI）。求轨道方程。",a:"$y=\\sqrt{x}+3$（$x\\ge0$）",e:"答案：$y=\\sqrt{x}+3$。大白话：由 $x=4t^2$ 得 $t=\\sqrt{x}/2$，代入 $y=2t+3$。",src:"补充题"},
+x5:{s:"刚体",ty:"mc",q:"关于刚体对轴的转动惯量，下列说法正确的是：",o:["只取决于刚体质量，与质量分布和轴位置无关","取决于质量和质量分布，与轴位置无关","取决于质量、质量分布和轴的位置","只取决于轴的位置，与质量和质量分布无关"],a:2,e:"答案：选 C。大白话：$J=\\int r^2dm$，与质量、质量分布、轴的位置都有关。",src:"补充题"},
+x6:{s:"刚体",ty:"mc",q:"轻绳绕在转动惯量为 $J$ 的定滑轮上，绳下端挂一重物，物体重力为 $P$，滑轮角加速度为 $\\beta$。若去掉重物，改以与 $P$ 相等的力直接向下拉绳，则滑轮的角加速度：",o:["不变","变小","变大","无法判断"],a:2,e:"答案：选 C（变大）。大白话：挂重物时还要带动重物平动，恒力直接拉绳时少了这份惯性，角加速度变大。",src:"补充题"},
+x7:{s:"刚体",ty:"mc",q:"质量为 $m$ 的小孩站在半径为 $R$、转动惯量为 $J$ 的水平平台边缘，系统开始静止。小孩以相对地面速率 $v$ 逆时针走动，平台相对地面的角速度为：",o:["$\\frac{mR^2}{J}\\frac vR$，顺时针","$\\frac{mR^2}{J}\\frac vR$，逆时针","$\\frac{mR^2}{J+mR^2}\\frac vR$，顺时针","$\\frac{mR^2}{J+mR^2}\\frac vR$，逆时针"],a:2,e:"答案：选 C。大白话：系统对轴角动量守恒，$J\\omega+mRv=0$，平台顺时针，大小 $mRv/(J+mR^2)$。",src:"补充题"},
+x8:{s:"刚体",ty:"calc",q:"两个匀质圆盘同轴固连：小圆盘半径 $r$、质量 $m$，大圆盘半径 $2r$、质量 $2m$，组合轮对轴 $J=\\frac92mr^2$。两圆盘边缘各绕轻绳，下端分别挂质量均为 $m$ 的物体 A、B，$r=0.10\\,\\mathrm m$，$g=9.8\\,\\mathrm{m/s^2}$。求组合轮角加速度；A 上升 $h=0.40\\,\\mathrm m$ 时角速度。",a:"$\\beta=\\frac{2g}{19r}\\approx10.3\\,\\mathrm{rad/s^2}$；$\\omega\\approx9.08\\,\\mathrm{rad/s}$",e:"答案：约 10.3 rad/s²、9.08 rad/s。大白话：A 上升 $a=r\\beta$，B 下降 $a'=2r\\beta$；列 $T-mg=ma$、$mg-T'=ma'$、$T'2r-Tr=J\\beta$，联立得 $\\beta=2g/(19r)$。",src:"补充题"},
+x9:{s:"刚体",ty:"calc",q:"均匀细杆质量 $m$、长 $l$，一端固定水平轴 $A$，另一端固连质量 $m$ 的小球。从水平位置静止释放，求对 $A$ 轴转动惯量与摆到角 $\\theta$ 时角速度。",a:"$J=\\frac43ml^2$；$\\omega=\\frac32\\sqrt{\\frac{g\\sin\\theta}{l}}$",e:"答案：$J=\\frac43ml^2$，$\\omega=\\frac32\\sqrt{g\\sin\\theta/l}$。大白话：杆 $\\frac13ml^2$ 加球 $ml^2$；机械能守恒 $(\\frac12mgl+mgl)\\sin\\theta=\\frac12J\\omega^2$。",src:"补充题"},
+x10:{s:"刚体",ty:"fb",q:"定滑轮半径 $R$ 上绕轻绳挂质量 $m$ 的物体，物体下落加速度为 $a$，忽略轴摩擦。求滑轮对轴转动惯量 $J$。",a:"$J=\\frac{m(g-a)R^2}{a}$",e:"答案：$J=m(g-a)R^2/a$。大白话：$mg-T=ma$，$TR=J\\beta=J a/R$，消去 $T$。",src:"补充题"},
+x11:{s:"振动波动",ty:"mc",q:"弹簧下挂质量 $m$ 的物体，振动角频率为 $\\omega$。把弹簧剪成二等份，仍挂 $m$，角频率变为：",o:["$2\\omega$","$\\sqrt2\\omega$","$\\omega/\\sqrt2$","$\\omega/2$"],a:1,e:"答案：选 B。大白话：剪半劲度系数变 $2k$，$\\omega=\\sqrt{k/m}$ 变 $\\sqrt2$ 倍。",src:"补充题"},
+x12:{s:"振动波动",ty:"fb",q:"弹簧振子质量 $m$、劲度系数 $k$、振幅 $A$，从平衡位置向正方向运动开始计时。写振动方程。",a:"$x=A\\cos(\\sqrt{k/m}\\,t-\\pi/2)=A\\sin(\\sqrt{k/m}\\,t)$",e:"答案：$x=A\\cos(\\omega t-\\pi/2)$，$\\omega=\\sqrt{k/m}$。大白话：$t=0$ 时 $x=0$ 且向正方向，初相 $-\\pi/2$。",src:"补充题"},
+x13:{s:"振动波动",ty:"mc",q:"机车汽笛频率 750 Hz，机车以 90 km/h 远离静止观察者，空气中声速 340 m/s。观察者听到的频率是：",o:["810 Hz","699 Hz","805 Hz","695 Hz"],a:1,e:"答案：选 B。大白话：90 km/h=25 m/s，远离 $\\nu'=750\\times340/(340+25)\\approx699$ Hz。",src:"补充题"},
+x14:{s:"振动波动",ty:"fb",q:"截面积为 $S$ 的圆管中平面简谐波 $y=A\\cos[\\omega t-2\\pi x/\\lambda]$，平均能量密度为 $w$。通过截面积 $S$ 的平均能流为？",a:"$\\bar P=wS\\frac{\\omega\\lambda}{2\\pi}$",e:"答案：$wS\\omega\\lambda/(2\\pi)$。大白话：平均能流=平均能量密度×波速×面积，$u=\\omega\\lambda/2\\pi$。",src:"补充题"},
+x15:{s:"振动波动",ty:"fb",q:"两相干源 $y_1=A\\cos(\\omega t+\\pi/2)$、$y_2=A\\cos(\\omega t-\\pi/2)$，到 P 点路程分别为 $2\\lambda$、$3.5\\lambda$。P 点合振幅为？",a:"$2A$",e:"答案：$2A$。大白话：两波在 P 点相位差为 $4\\pi$，同相加强，合振幅 $2A$。",src:"补充题"},
+x16:{s:"振动波动",ty:"fb",q:"两同方向同频率简谐振动，振幅分别为 $A_1=0.05\\,\\mathrm m$、$A_2=0.07\\,\\mathrm m$，合振幅 $A=0.09\\,\\mathrm m$。求两分振动相位差。",a:"$\\Delta\\varphi=\\arccos0.1\\approx1.47\\,\\mathrm{rad}$",e:"答案：约 1.47 rad（84.3°）。大白话：$A^2=A_1^2+A_2^2+2A_1A_2\\cos\\Delta\\varphi$，代入得 $\\cos\\Delta\\varphi=0.1$。",src:"补充题"},
+x17:{s:"振动波动",ty:"fb",q:"横波 $y=0.02\\sin[2\\pi(100t-40x)-0.4]$（SI）。求振幅、波长、频率、波速。",a:"$A=0.02\\,\\mathrm m$；$\\lambda=0.025\\,\\mathrm m$；$\\nu=100\\,\\mathrm{Hz}$；$u=2.5\\,\\mathrm{m/s}$",e:"答案：0.02 m、0.025 m、100 Hz、2.5 m/s。大白话：$\\omega=200\\pi$、$k=80\\pi$，$\\lambda=2\\pi/k$、$u=\\omega/k$。",src:"补充题"},
+x18:{s:"振动波动",ty:"fb",q:"波长为 $\\lambda$ 的驻波中，相邻两个波节之间的距离为？",a:"$\\lambda/2$",e:"答案：$\\lambda/2$。大白话：波节间距半个波长，波腹间距也 $\\lambda/2$。",src:"补充题"},
+x19:{s:"相对论",ty:"fb",q:"地球半径 $R_0=6376\\,\\mathrm{km}$，绕太阳速率 $v=30\\,\\mathrm{km/s}$。在太阳参考系中，地球半径沿哪个方向缩短最多？缩短多少？",a:"沿运动方向缩短最多；$\\Delta R\\approx R_0\\frac{v^2}{2c^2}\\approx3.2\\,\\mathrm{cm}$",e:"答案：沿运动方向，约 3.2 cm。大白话：$L=L_0/\\gamma\\approx L_0(1-v^2/2c^2)$，$(v/c)^2=10^{-8}$。",src:"补充题"},
+x20:{s:"相对论",ty:"fb",q:"静止质量 $m_0$ 的粒子固有寿命为 $\\tau_0$，实验室测得寿命 $\\tau=n\\tau_0$。求动能。",a:"$E_k=(n-1)m_0c^2$",e:"答案：$(n-1)m_0c^2$。大白话：时间延缓 $\\tau=\\gamma\\tau_0$，$\\gamma=n$，$E_k=(\\gamma-1)m_0c^2$。",src:"补充题"},
+x21:{s:"相对论",ty:"fb",q:"粒子质量为其静止质量的 5 倍时，动能是静止能量的几倍？",a:"4 倍",e:"答案：4 倍。大白话：$\\gamma=5$，$E_k=(\\gamma-1)m_0c^2=4m_0c^2$。",src:"补充题"},
+x22:{s:"相对论",ty:"fb",q:"(1) 粒子动量等于非相对论动量两倍时，速度多大？(2) 动能等于静止能量时，速度多大？",a:"均为 $v=\\frac{\\sqrt3}{2}c$",e:"答案：都是 $\\sqrt3/2 c$。大白话：前者 $\\gamma=2$，后者 $E_k=(\\gamma-1)m_0c^2=m_0c^2$ 也得 $\\gamma=2$。",src:"补充题"},
+x23:{s:"热学概念",ty:"fb",q:"理想气体等温压缩到给定体积时外界做功 $|W_1|$，再经绝热膨胀返回原来体积对外做功 $|W_2|$。整个过程中 (1) 吸热 $Q$；(2) 内能增量 $\\Delta E$ 各为多少？",a:"$Q=-|W_1|$；$\\Delta E=-|W_2|$",e:"答案：$Q=-|W_1|$、$\\Delta E=-|W_2|$。大白话：等温段 $\\Delta E=0$、$Q_1=-|W_1|$；绝热段 $Q_2=0$、$\\Delta E_2=-|W_2|$。",src:"补充题"},
+x24:{s:"热学计算",ty:"fb",q:"3 mol 理想气体从 $p_1=6\\,\\mathrm{atm}$、$T_1=500\\,\\mathrm K$ 等温变到 $p_2=3\\,\\mathrm{atm}$，吸热 $Q$？",a:"$Q\\approx8.64\\times10^3\\,\\mathrm J$",e:"答案：约 8.64×10³ J。大白话：等温 $Q=W=\\nu RT\\ln(p_1/p_2)=3\\times8.31\\times500\\ln2$。",src:"补充题"},
+x25:{s:"热学计算",ty:"fb",q:"可逆卡诺制冷机高温热源 300 K、低温热源 270 K，制冷系数为？",a:"$e=\\frac{T_2}{T_1-T_2}=9$",e:"答案：9。大白话：卡诺制冷系数 $e=T_2/(T_1-T_2)$，温度用 K。",src:"补充题"},
+x26:{s:"热学计算",ty:"fb",q:"容积 $1.0\\times10^{-2}\\,\\mathrm{m^3}$ 容器装 100 g 气体，分子方均根速率 200 m/s。求压强。",a:"$p\\approx1.33\\times10^5\\,\\mathrm{Pa}$",e:"答案：约 1.33×10⁵ Pa。大白话：$p=\\frac13\\rho\\overline{v^2}$，$\\rho=m/V=10\\,\\mathrm{kg/m^3}$。",src:"补充题"},
+x27:{s:"热学计算",ty:"calc",q:"1 mol 氧气容器以 $v=10\\,\\mathrm{m/s}$ 运动，突然停止，80% 机械动能转化为气体内能；氧气视为刚性双原子分子。求温度与压强升高多少（容器体积 $V=1\\,\\mathrm{m^3}$）。",a:"$\\Delta T\\approx0.0616\\,\\mathrm K$；$\\Delta p\\approx0.51\\,\\mathrm{Pa}$",e:"答案：约 0.0616 K、0.51 Pa。大白话：$\\Delta E=0.8\\times\\frac12 Mv^2$，$\\Delta T=\\Delta E/(\\nu\\frac52R)$，$\\Delta p=\\nu R\\Delta T/V$。",src:"补充题"},
+x28:{s:"热学计算",ty:"calc",q:"$20.0\\,\\mathrm L$ 瓶充有 100 g 氦气，以 $200\\,\\mathrm{m/s}$ 匀速运动，突然停止，全部定向动能变为气体内能。求温度、压强、内能及分子平均动能各增加多少？",a:"$\\Delta T\\approx6.42\\,\\mathrm K$；$\\Delta p\\approx6.67\\times10^4\\,\\mathrm{Pa}$；$\\Delta E=2.0\\times10^3\\,\\mathrm J$；$\\Delta\\bar\\varepsilon_k\\approx1.33\\times10^{-22}\\,\\mathrm J$",e:"答案：6.42 K、6.67×10⁴ Pa、2000 J、1.33×10⁻²² J。大白话：$\\Delta E=\\frac12Mv^2=2000$ J，$\\nu=25\\,\\mathrm{mol}$，$\\Delta T=\\Delta E/(\\nu\\frac32R)$，$\\Delta p=\\nu R\\Delta T/V$，$\\Delta\\bar\\varepsilon=\\Delta E/N$。",src:"补充题"},
+x29:{s:"热学计算",ty:"calc",q:"1 mol 理想气体作卡诺循环，高温热源 $T_1=400\\,\\mathrm K$、低温热源 $T_2=300\\,\\mathrm K$；400 K 等温线上体积从 $V_1=0.001\\,\\mathrm{m^3}$ 到 $V_2=0.005\\,\\mathrm{m^3}$。求吸热 $Q_1$、净功 $W$、放热 $Q_2$。",a:"$Q_1\\approx5.35\\times10^3\\,\\mathrm J$；$W\\approx1.34\\times10^3\\,\\mathrm J$；$Q_2\\approx4.01\\times10^3\\,\\mathrm J$",e:"答案：约 5.35×10³、1.34×10³、4.01×10³ J。大白话：$Q_1=\\nu RT_1\\ln(V_2/V_1)$，$\\eta=1-T_2/T_1=0.25$，$W=\\eta Q_1$，$Q_2=Q_1-W$。",src:"补充题"},
+x30:{s:"热学计算",ty:"fb",q:"某理想气体分子方均根速率为 450 m/s，压强为 $7\\times10^4\\,\\mathrm{Pa}$，求密度。",a:"$\\rho\\approx1.04\\,\\mathrm{kg/m^3}$",e:"答案：约 1.04 kg/m³。大白话：$p=\\frac13\\rho\\overline{v^2}$，$\\rho=3p/\\overline{v^2}$。",src:"补充题"}
+});
 const STEPS = {
 m1:{think:"先由参数方程消去 $t$ 得轨道；速度、加速度分别是位矢的一阶、二阶导数；垂直即 $\\vec r\\cdot\\vec v=0$。",steps:["由 $x=2t$ 得 $t=x/2$，代入 $y=19-2t^2$，得 $y=19-x^2/2$。","$\\vec v=\\dot{\\vec r}=(2,-4t)$，$\\vec a=\\dot{\\vec v}=(0,-4)$。$t=2$ 时 $\\vec r=(4,11)$，$\\vec v=(2,-8)$，$\\vec a=(0,-4)$。","垂直条件 $\\vec r\\cdot\\vec v=2t\\cdot2+(19-2t^2)(-4t)=8t(t^2-9)=0$，得 $t=0$ 或 $t=3\\,\\mathrm s$。"],formulas:["$\\vec v=\\frac{d\\vec r}{dt}$","$\\vec a=\\frac{d\\vec v}{dt}$","$\\vec r\\cdot\\vec v=0$"]},
 m2:{think:"用必量代换 $a=v\\frac{dv}{dx}$ 把对时间的方程变成对位置的方程，再分离变量积分。",steps:["$a=\\frac{dv}{dt}=\\frac{dv}{dx}\\frac{dx}{dt}=v\\frac{dv}{dx}=-10v$。","速度未减到零时约去 $v$：$\\frac{dv}{dx}=-10$。","两边积分 $\\int_{100}^{0}dv=\\int_0^x -10\\,dx$，得 $x=10\\,\\mathrm m$。"],formulas:["$a=v\\frac{dv}{dx}$","$\\int dv=\\int a\\,dx$"]},
@@ -387,12 +424,12 @@ e13:{think:"水平方向动量守恒；上升最大高度时物体与车共速�
 };
 const ids = a => a.split(" ");
 const SETS = [
-  {id:"S1", n:"专项1 力学", desc:"运动学、牛顿定律、动量与能量 · 16 题", ids:ids("m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16")},
-  {id:"S2", n:"专项2 刚体", desc:"转动惯量、定轴转动、角动量守恒 · 16 题", ids:ids("r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16")},
-  {id:"S3", n:"专项3 振动波动", desc:"简谐振动、机械波、驻波、多普勒 · 27 题", ids:ids("v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27")},
-  {id:"S4", n:"专项4 相对论", desc:"洛伦兹变换、时间延缓、质能关系 · 11 题", ids:ids("l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11")},
-  {id:"S5", n:"专项5 热学概念", desc:"气体动理论、热力学概念与过程判断 · 27 题", ids:ids("h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27")},
-  {id:"S6", n:"专项6 热学计算", desc:"循环、速率分布、复摆、拍与能流密度 · 11 题", ids:ids("c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11")},
+  {id:"S1", n:"专项1 力学", desc:"运动学、牛顿定律、动量与能量 · 20 题", ids:ids("m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16 x1 x2 x3 x4")},
+  {id:"S2", n:"专项2 刚体", desc:"转动惯量、定轴转动、角动量守恒 · 22 题", ids:ids("r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 x5 x6 x7 x8 x9 x10")},
+  {id:"S3", n:"专项3 振动波动", desc:"简谐振动、机械波、驻波、多普勒 · 35 题", ids:ids("v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 x11 x12 x13 x14 x15 x16 x17 x18")},
+  {id:"S4", n:"专项4 相对论", desc:"洛伦兹变换、时间延缓、质能关系 · 15 题", ids:ids("l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 x19 x20 x21 x22")},
+  {id:"S5", n:"专项5 热学概念", desc:"气体动理论、热力学概念与过程判断 · 28 题", ids:ids("h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 x23")},
+  {id:"S6", n:"专项6 热学计算", desc:"循环、速率分布、复摆、拍与能流密度 · 18 题", ids:ids("c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 x24 x25 x26 x27 x28 x29 x30")},
   {id:"S7", n:"专项7 综合补漏", desc:"力学、刚体、振动波动综合补漏 · 13 题", ids:ids("e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13")},
   {id:"K", n:"老师划重点", desc:"按 12-29 答疑口径整理的公式与知识点", knowledge:true},
   {id:"M1", n:"模拟卷 1", desc:"10 单选 + 6 填空 + 4 计算 · 120 分钟", mock:1, mc:ids("h1 h2 h3 h4 h5 h6 h7 h8 h9 v10"), fb:ids("m2 m4 r5 r8 v7 v9"), calc:ids("r6 v8 l9 c1")},
@@ -621,9 +658,8 @@ function renderPractice(st){
     const type = q.ty === "mc" ? "单选" : q.ty === "msq" ? "多选" : q.ty === "fb" ? "填空" : "计算";
     h += `<div class="q" data-id="${id}" id="q-${id}"><div class="q-head"><span class="qno">${String(idx+1).padStart(2,"0")}</span><span class="tag type">${type}</span></div><div class="stem">${fmtStem(q.q)}</div>`;
     if (q.o) h += `<div class="options">${q.o.map((o,k) => `<button type="button" class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join("")}</div>`;
-    h += `<div class="actions"><button type="button" class="btn-answer rv" data-id="${id}">看答案</button>${q.o ? `<button type="button" class="btn-confirm confirm" data-id="${id}">确认</button>` : ""}</div></div>`;
+    h += `<div class="answer-inline" data-ans="${id}"></div><div class="actions"><button type="button" class="btn-answer rv" data-id="${id}">看答案</button>${q.o ? `<button type="button" class="btn-confirm confirm" data-id="${id}">确认</button>` : ""}</div></div>`;
   });
-  h += answersHtml(list);
   m.innerHTML = h;
   renderMath(m);
   updHud();
@@ -651,7 +687,7 @@ function renderMock(st){
       if (q.ty === "mc") { if (a === q.a) correct++; }
       else if (Array.isArray(a) && a.length === q.a.length && a.every(k => q.a.includes(k))) correct++;
     }
-    h += `<div class="score-banner"><div><b>已提交</b> · 客观题得分 <strong>${correct * 3}</strong> / ${st.mc.length * 3}</div><div>填空/计算题请对照下方答案自评</div></div>`;
+    h += `<div class="score-banner"><div><b>已提交</b> · 客观题得分 <strong>${correct * 3}</strong> / ${st.mc.length * 3}</div><div>填空/计算题请对照题下答案自评</div></div>`;
   }
   h += `<div class="sheet-card"><div class="sheet-head"><h3>答题卡</h3><span>点击题号跳转${ms.submitted ? " · 已显示判分" : " · 选择后直接记录，最后统一提交"}</span></div><div class="sheet">`;
   all.forEach((id, idx) => {
@@ -694,9 +730,10 @@ function renderMock(st){
       h += `<button type="button" class="btn-answer mark" data-id="${id}">${ms.marked[id] ? "已标记" : "标记已做"}</button>`;
     }
     if (ms.submitted) h += `<span class="tag">已提交</span>`;
-    h += `</div></div>`;
+    h += `</div>`;
+    if (ms.submitted) h += `<div class="answer-inline show">${solutionHtml(id,q)}</div>`;
+    h += `</div>`;
   });
-  if (ms.submitted) h += answersHtml(all);
   m.innerHTML = h;
   renderMath(m);
   if (ms.submitted) {
@@ -731,9 +768,26 @@ function record(id, ok){
   const r = S.p[id] || (S.p[id] = {n:0, c:0}); r.n++; if (ok) r.c++;
   LS.set(S);
 }
-function revealAnswer(id){
-  const el = document.getElementById("ans-" + id);
-  if (el) { el.open = true; el.scrollIntoView({behavior:"smooth", block:"start"}); }
+function inlineAnswer(card, id, forceShow, ok){
+  if (!card) return;
+  const box = card.querySelector(".answer-inline");
+  const btn = card.querySelector(".rv");
+  if (!box) return;
+  if (!box.dataset.filled) {
+    box.innerHTML = solutionHtml(id, Q[id]);
+    box.dataset.filled = "1";
+    renderMath(box);
+  }
+  if (forceShow === true || !box.classList.contains("show")) {
+    box.classList.add("show");
+    box.classList.remove("ok","no");
+    if (ok === true) box.classList.add("ok");
+    if (ok === false) box.classList.add("no");
+    if (btn) btn.textContent = "收起答案";
+  } else {
+    box.classList.remove("show");
+    if (btn) btn.textContent = "看答案";
+  }
 }
 $("#main").addEventListener("click", ev => {
   const st = SETS.find(x => x.id === CUR);
@@ -810,12 +864,13 @@ $("#main").addEventListener("click", ev => {
       if (q.ty === "mc") { if (k === q.a) o.classList.add("good"); if (selected.includes(k) && !ok) o.classList.add("badp"); }
       else { if (q.a.includes(k)) o.classList.add("good"); if (o.classList.contains("sel") && !q.a.includes(k)) o.classList.add("badp"); }
     });
+    inlineAnswer(card, id, true, ok);
     record(id, ok); updHud();
     if (!ok) toast("已加入错题本");
     else toast("回答正确");
     return;
   }
-  if (ev.target.closest(".rv")) { revealAnswer(id); return; }
+  if (ev.target.closest(".rv")) { inlineAnswer(card, id, true); return; }
 });
 $("#main").addEventListener("input", ev => {
   if (ev.target.id === "fq") {
