@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2efe5">
+<title>大学物理B · 刷题馆</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+:root{
+  --paper:#f2efe5; --paper-2:#e9e4d6; --card:#fffdf5;
+  --ink:#11110f; --muted:#625f56; --soft:#8a8475;
+  --blue:#3655ff; --lime:#d8ff72; --coral:#ff7357; --yellow:#ffd84d; --purple:#bda5ff;
+  --ok:#0f7a3d; --ok-bg:#eaf9dd; --bad:#b42318; --bad-bg:#ffe9e4;
+  --font-sans:"Microsoft YaHei UI","PingFang SC","Noto Sans SC","Segoe UI",system-ui,sans-serif;
+  --font-display:"Bahnschrift","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+  --font-mono:"Cascadia Code","SFMono-Regular",Consolas,monospace;
+  --max:1040px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font:16px/1.7 var(--font-sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 8% 4%,rgba(54,85,255,.12),transparent 36%),radial-gradient(ellipse at 92% 22%,rgba(255,115,87,.13),transparent 36%),linear-gradient(180deg,#f5f2e9,#eee9db)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(17,17,15,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,15,.055) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse at 50% 30%,black,transparent 82%)}
+::selection{background:var(--blue);color:#fff}
+button{font:inherit}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(242,239,229,.94);backdrop-filter:blur(14px);border-bottom:2px solid var(--ink)}
+.topbar-inner{max-width:var(--max);margin:0 auto;padding:10px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;background:var(--lime);font:800 18px/1 var(--font-display);box-shadow:3px 3px 0 var(--ink)}
+.brand-text{min-width:0}
+.brand-text h1{margin:0;font:800 20px/1.2 var(--font-display);letter-spacing:-.02em;white-space:nowrap}
+.brand-sub{margin:3px 0 0;color:var(--muted);font:10px/1.4 var(--font-mono);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.sticker{display:inline-block;padding:4px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);font:700 11px/1 var(--font-mono);box-shadow:2px 2px 0 var(--ink);transform:rotate(-2deg);white-space:nowrap}
+.count{font:11px/1 var(--font-mono);color:var(--muted);white-space:nowrap}
+nav{max-width:var(--max);margin:0 auto;padding:8px 14px 10px;display:flex;gap:6px;flex-wrap:wrap;overflow-x:auto;scrollbar-width:thin}
+nav::-webkit-scrollbar{height:4px}
+.tab{appearance:none;border:2px solid transparent;background:transparent;color:var(--ink);font:700 13px/1 var(--font-sans);padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+.tab:hover{border-color:var(--ink);background:var(--card)}
+.tab.on{background:var(--ink);color:var(--lime);border-color:var(--ink);box-shadow:2px 2px 0 var(--blue)}
+main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:6px 0 14px;flex-wrap:wrap}
+.section-head > *{min-width:0}
+.section-note{min-width:0}
+.eyebrow{margin:0 0 4px;color:var(--blue);font:800 11px/1.2 var(--font-mono);letter-spacing:.08em}
+.section-head h2{margin:0;font:800 clamp(28px,4vw,42px)/1.05 var(--font-display);letter-spacing:-.04em}
+.section-note{margin:0;color:var(--muted);font-size:13px;line-height:1.7;max-width:560px}
+.toolbar{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:10px 12px;margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar .stat{display:flex;gap:12px;align-items:baseline;font-size:13px;color:var(--muted)}
+.toolbar .stat b{color:var(--ink);font:800 16px/1 var(--font-display)}
+.toolbar .sp{flex:1}
+.toolbar input[type=search]{border:2px solid var(--ink);border-radius:999px;padding:7px 12px;font:13px var(--font-sans);background:var(--card);color:var(--ink);min-width:190px;outline:none}
+.toolbar input[type=search]:focus{box-shadow:3px 3px 0 var(--blue)}
+.toolbar button{border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 12.5px/1 var(--font-sans);padding:8px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.toolbar button:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.toolbar button.on{background:var(--lime)}
+.toolbar button.danger{color:var(--bad);border-color:var(--bad);box-shadow:2px 2px 0 var(--bad)}
+.toolbar button.primary{background:var(--blue);color:#fff;border-color:var(--ink)}
+.timer{font:800 15px/1 var(--font-mono);color:var(--blue)}
+.progress{width:100%;height:8px;border:2px solid var(--ink);border-radius:999px;background:var(--card);overflow:hidden;margin-top:2px}
+.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.q{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px 14px;margin-bottom:16px;animation:rise .28s both}
+.q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.qno{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);font:800 14px/1 var(--font-display);box-shadow:2px 2px 0 var(--ink)}
+.tag{display:inline-block;padding:2px 8px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--muted);font:11px/1.5 var(--font-mono)}
+.tag.type{color:var(--ink);background:var(--paper-2)}
+.stem{font-size:17px;line-height:1.95;font-weight:600;color:var(--ink);margin:4px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.stem .katex{font-size:1.07em}
+.options{display:flex;flex-direction:column;gap:7px;margin:8px 0 2px}
+.opt{display:block;width:100%;text-align:left;border:2px solid #d6d0c1;background:var(--card);border-radius:12px;padding:10px 14px;font:15.5px/1.65 var(--font-sans);color:var(--ink);cursor:pointer;position:relative;transition:border-color .15s,background .15s,transform .12s,box-shadow .12s}
+.opt:hover:not(:disabled){border-color:var(--ink);background:#fff;transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(17,17,15,.14)}
+.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--blue);background:#e9edff;font-weight:600}
+.opt.good{border-color:var(--ok);background:var(--ok-bg);color:#0b5a2e;font-weight:700}
+.opt.good::after{content:"✓";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--ok)}
+.opt.badp{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.opt.badp::after{content:"✕";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--bad)}
+.actions{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.btn-answer{border:2px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);font:700 13px/1 var(--font-sans);padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.btn-answer:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-confirm{border:2px solid var(--ink);border-radius:999px;background:var(--blue);color:#fff;font:700 13px/1 var(--font-sans);padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
+.btn-confirm:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-confirm:disabled{opacity:.55;cursor:default}
+.answers{margin-top:26px}
+.answers-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 12px;flex-wrap:wrap}
+.answers-head h2{margin:0;font:800 28px/1.1 var(--font-display);letter-spacing:-.03em}
+.ans-item{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);margin-bottom:10px;overflow:hidden}
+.ans-item summary{cursor:pointer;padding:11px 14px;display:flex;align-items:center;gap:10px;font-weight:600;list-style:none}
+.ans-item summary::-webkit-details-marker{display:none}
+.ans-item summary::before{content:"＋";font:800 14px/1 var(--font-mono);color:var(--blue);flex:0 0 auto}
+.ans-item[open] summary::before{content:"－"}
+.ans-no{display:inline-grid;place-items:center;min-width:30px;height:30px;border:2px solid var(--ink);border-radius:999px;background:var(--paper-2);font:800 12px/1 var(--font-display);flex:0 0 auto}
+.ans-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.ans-body{padding:4px 16px 14px 16px;border-top:1px dashed #d6d0c1}
+.sol-block{margin:10px 0}
+.sol-label{display:inline-block;font:800 11px/1.5 var(--font-mono);letter-spacing:.04em;color:var(--blue);border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px;background:var(--paper-2);margin-bottom:4px}
+.sol-text{font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.sol-steps{margin:4px 0 0 20px;padding:0;font-size:15px;line-height:1.9}
+.sol-steps li{margin:5px 0}
+.sol-formulas{display:flex;flex-wrap:wrap;gap:7px}
+.formula-chip{display:inline-block;border:1.5px solid var(--ink);border-radius:8px;padding:4px 9px;background:var(--card);font-size:14px}
+.sheet-card{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:12px 14px;margin-bottom:16px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.sheet-head h3{margin:0;font:800 18px/1.2 var(--font-display)}
+.sheet-head span{color:var(--muted);font-size:12px}
+.sheet{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.sheet-btn{border:2px solid #d6d0c1;border-radius:10px;background:var(--card);color:var(--ink);font:800 13px/1 var(--font-mono);padding:8px 0;cursor:pointer;transition:border-color .12s,background .12s}
+.sheet-btn:hover{border-color:var(--ink)}
+.sheet-btn.answered{background:#e9edff;border-color:var(--blue)}
+.sheet-btn.done{background:var(--paper-2);border-color:var(--ink)}
+.sheet-btn.correct{background:var(--ok-bg);border-color:var(--ok);color:#0b5a2e}
+.sheet-btn.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.score-banner{background:var(--lime);border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:10px 14px;margin-bottom:14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.score-banner strong{font:800 22px/1 var(--font-display)}
+.know-sec{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);margin-bottom:14px;overflow:hidden}
+.know-sec summary{cursor:pointer;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 18px/1.2 var(--font-display);list-style:none}
+.know-sec summary::-webkit-details-marker{display:none}
+.know-sec summary::before{content:"＋";font:800 15px/1 var(--font-mono);color:var(--blue);margin-right:8px}
+.know-sec[open] summary::before{content:"－"}
+.know-count{font:11px/1 var(--font-mono);color:var(--muted);margin-left:auto}
+.know-body{padding:0 16px 12px;border-top:1px dashed #d6d0c1}
+.kitem{padding:10px 0;border-bottom:1px dashed #d6d0c1}
+.kitem:last-child{border-bottom:0}
+.klabel{font-weight:700;font-size:15px;margin-bottom:3px}
+.kformula{font-size:15px;line-height:1.9;overflow-wrap:anywhere}
+.kdesc{font-size:13px;color:var(--muted);line-height:1.75;margin-top:2px}
+.notes-card{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;margin-top:18px}
+.notes-card h3{margin:0 0 8px;font:800 18px/1.2 var(--font-display)}
+.notes-area{width:100%;min-height:150px;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font:15px/1.8 var(--font-sans);background:#fff;color:var(--ink);resize:vertical}
+.plaza-form,.plaza-post{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;margin-bottom:14px}
+.plaza-form h3{margin:0 0 8px;font:800 20px/1.2 var(--font-display)}
+.plaza-me{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:8px}
+.plaza-me b{color:var(--ink)}
+.plaza-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.plaza-row button,.plaza-file{border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 12.5px/1 var(--font-sans);padding:8px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.plaza-row button.primary{background:var(--blue);color:#fff}
+.plaza-row button.danger{color:var(--bad);border-color:var(--bad);box-shadow:2px 2px 0 var(--bad)}
+.plaza-row select{border:2px solid var(--ink);border-radius:999px;padding:7px 10px;background:var(--card);color:var(--ink);font:13px var(--font-sans)}
+.plaza-textarea{width:100%;min-height:90px;border:2px solid var(--ink);border-radius:12px;padding:9px 12px;font:15px/1.75 var(--font-sans);background:#fff;color:var(--ink);resize:vertical}
+.plaza-textarea.small{min-height:64px;font-size:14px}
+.plaza-file{position:relative;overflow:hidden;display:inline-block}
+.plaza-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.plaza-preview{display:block;max-width:180px;max-height:180px;border:2px solid var(--ink);border-radius:12px;margin:8px 0;object-fit:cover}
+.plaza-post{display:flex;gap:12px}
+.plaza-avatar{width:40px;height:40px;flex:0 0 40px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:800 16px/1 var(--font-display);box-shadow:2px 2px 0 var(--ink)}
+.plaza-main{min-width:0;flex:1}
+.plaza-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:4px}
+.plaza-meta b{color:var(--ink);font-size:14px}
+.plaza-tag{border:1.5px solid var(--ink);border-radius:999px;padding:1px 7px;background:var(--paper-2);color:var(--ink);font:11px var(--font-mono)}
+.plaza-content{font-size:15px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
+.plaza-img{display:block;max-width:100%;max-height:420px;border:2px solid var(--ink);border-radius:12px;margin:8px 0;object-fit:contain;background:#fff}
+.plaza-actions{display:flex;gap:8px;margin-top:6px}
+.plaza-actions button{border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 12px/1 var(--font-sans);padding:6px 10px;cursor:pointer}
+.plaza-comments{border-top:1px dashed #d6d0c1;margin-top:10px;padding-top:8px}
+.plaza-comment{padding:7px 0;border-bottom:1px dashed #e4dfd2}
+.plaza-comment:last-child{border-bottom:0}
+.plaza-comment b{font-size:13px}
+.plaza-comment span{font-size:11px;color:var(--muted);margin-left:6px}
+.plaza-empty{padding:22px;text-align:center;color:var(--muted);border:2px dashed #c9c3b3;border-radius:14px;background:var(--card)}
+.plaza-note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.cue{font-size:16px;line-height:2}
+.cue div{padding:8px 0;border-bottom:1px dashed #d6d0c1}
+.cue div:last-child{border-bottom:0}
+.empty{padding:24px;text-align:center;color:var(--muted);border:2px dashed #c9c3b3;border-radius:16px;background:var(--card)}
+.foot{max-width:var(--max);margin:0 auto;padding:0 16px 30px;color:var(--muted);font:11px/1.8 var(--font-mono)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--lime);padding:9px 16px;border-radius:999px;font:700 13px/1 var(--font-sans);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:720px){
+  .topbar-inner{padding:8px 12px 0}
+  .brand-text h1{font-size:17px}
+  .brand-sub{font-size:9px}
+  .top-meta{display:none}
+  nav{padding:6px 8px 8px;flex-wrap:nowrap}
+  .tab{font-size:12px;padding:7px 10px}
+  main{padding:12px 10px 60px}
+  .section-head{display:block;margin-top:2px}
+  .section-note{margin-top:6px;max-width:100%}
+  .toolbar{width:100%;padding:8px;gap:6px}
+  .toolbar .stat{font-size:12px;gap:8px}
+  .toolbar input[type=search]{flex:1 1 100%;width:100%;min-width:0}
+  .toolbar button{flex:0 0 auto}
+  .q{padding:12px 12px;box-shadow:3px 3px 0 var(--ink)}
+  .stem{font-size:16px;line-height:1.85}
+  .opt{font-size:15px;padding:9px 11px}
+  .section-head h2{font-size:28px}
+  .stem,.opt,.answer,.sol-text,.sol-steps,.plaza-content{word-break:break-word;overflow-wrap:anywhere}
+  .sheet{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .plaza-post{flex-direction:column}
+  .plaza-avatar{width:34px;height:34px;flex-basis:34px}
+}
+@media print{
+  .topbar,.toolbar,.actions,.foot,.toast,.plaza-form,.plaza-actions,.sheet-card{display:none!important}
+  body{background:#fff}
+  body::before,body::after{display:none}
+  main{max-width:none;padding:0}
+  .q,.ans-item,.know-sec{box-shadow:none;break-inside:avoid;border:1px solid #999}
+  .ans-item{display:block}
+  .ans-body{display:block!important}
+  .opt{background:#fff!important;color:#000!important;border:1px solid #999!important}
+  .opt.good,.opt.badp{color:#000!important}
+  .opt::after{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">物</span>
+      <div class="brand-text">
+        <h1>大学物理B · 刷题馆</h1>
+        <p class="brand-sub">TONGJI · PSE122602 · FINAL 2027-01-04</p>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="sticker">期末冲刺</span>
+      <span class="count" id="totalCount"></span>
+    </div>
+  </div>
+  <nav id="nav" aria-label="题库分组"></nav>
+</header>
+<main id="main"></main>
+<footer class="foot">本地离线可用 · 公式由本地 KaTeX 渲染 · 仅供学习参考</footer>
+<div class="toast" id="toast"></div>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+const Q={
+m1:{s:"力学",ty:"fb",q:"质点位矢 $r(t)=2t\\,\\vec i+(19-2t^2)\\,\\vec j$（SI）。(1) 轨道方程；(2) $t=2\\,\\mathrm s$ 时的位置、速度、加速度；(3) 哪些时刻位矢与速度垂直？",a:"(1) $y=19-x^2/2$；(2) $r=(4,11)\\,\\mathrm m$，$v=(2,-8)\\,\\mathrm{m/s}$，$a=(0,-4)\\,\\mathrm{m/s^2}$；(3) $t=0$ 与 $t=3\\,\\mathrm s$。",e:"答案：(1) y=19−x²/2；(2) 位置(4,11)、速度(2,−8)、加速度(0,−4)；(3) 0 秒和 3 秒。大白话：把 t=x/2 代进 y 式得轨道；求导得 v、a；垂直就是点乘为 0，即 8t(t²−9)=0，别漏 t=0。",src:"力学课件 p7–8｜40题01"},
+m2:{s:"力学",ty:"fb",q:"质点初速 $v_0=100\\,\\mathrm{m/s}$ 沿直线运动，加速度 $a=-10v$（SI）。求停止前的总路程。",a:"$x=10\\,\\mathrm m$",e:"答案：10 米。大白话：老师说的必量代换 a=v·dv/dx=−10v，约掉 v 得 dv/dx=−10，两边积分 x=100/10=10 米。",src:"力学课件 p9–10｜40题02"},
+m3:{s:"力学",ty:"calc",q:"斜抛：速率 $v_0$、仰角 $\\alpha$，经过最高点 $B$ 落到与 $A$ 等高的 $C$。求 $A$、$B$、$C$ 三点的切向加速度 $a_\\tau$、法向加速度 $a_n$、曲率半径 $\\rho$（切向以运动方向为正）。",a:"$A$：$a_\\tau=-g\\sin\\alpha$，$a_n=g\\cos\\alpha$，$\\rho=v_0^2/(g\\cos\\alpha)$；$B$：$a_\\tau=0$，$a_n=g$，$\\rho=v_0^2\\cos^2\\alpha/g$；$C$：$a_\\tau=+g\\sin\\alpha$，$a_n=g\\cos\\alpha$，$\\rho=v_0^2/(g\\cos\\alpha)$。",e:"答案：见左。大白话：全程加速度只有 g；把它拆到切向和法向就行——上升段切向拖慢(负)、下降段切向加快(正)、最高点只有法向；曲率半径一律 ρ=v²/an。",src:"力学课件 p11–13｜40题03"},
+m4:{s:"力学",ty:"fb",q:"飞船从地面竖直上发，脱离地球引力所需的最小初速度？（$R=6.378\\times10^6\\,\\mathrm m$，$g=9.8\\,\\mathrm{m/s^2}$）",a:"$v_0=\\sqrt{2gR}\\approx11.2\\,\\mathrm{km/s}$",e:"答案：约 11.2 千米/秒（第二宇宙速度）。大白话：能量守恒加必量代换积分，末速为 0 时解出 √(2gR)；别和第一宇宙速度 7.9 搞混。",src:"力学课件 p24–25｜40题04"},
+m5:{s:"力学",ty:"fb",q:"小球在水中由静止下沉：浮力常量 $B$、黏滞阻力 $kv$。求任意时刻速度 $v(t)$ 与终极速度；并解释雨滴为何不会无限加速。",a:"$v(t)=\\frac{mg-B}{k}(1-e^{-kt/m})$；$v_T=\\frac{mg-B}{k}$；阻力随 v 增大→加速度减小→三力平衡后匀速。",e:"答案：v(t)=(mg−B)/k·(1−e^(−kt/m))，终极速度 (mg−B)/k。大白话：一阶微分方程分离变量积分；速度越大阻力越大，最后重力=浮力+阻力，就匀速了（所以雨滴不无限加速）。",src:"力学课件 p26–27｜40题05"},
+m6:{s:"力学",ty:"mc",q:"水平圆盘以 $\\omega$ 转，小球经弹簧连轴心、相对盘静止。转盘上的观察者（非惯性系）解释“小球合力为零”是因为：",o:["弹簧弹力提供向心力","离心惯性力 $m\\omega^2 r$ 与弹力平衡","小球不受力","桌面摩擦平衡弹力"],a:1,e:"答案：选 B。大白话：地面看是弹力当向心力；盘上看（非惯性系）要补一个向外的离心惯性力，二者抵消所以“看起来”平衡。老师直播说惯性力必考。",src:"力学课件 p28–29｜40题06"},
+m7:{s:"力学",ty:"calc",q:"电梯以 $a$ 竖直向上加速，厢内轻滑轮跨轻绳挂 $m_1>m_2$。求两物相对电梯的加速度与绳张力。",a:"$a_r=\\frac{(m_1-m_2)(g+a)}{m_1+m_2}$，$T=\\frac{2m_1m_2(g+a)}{m_1+m_2}$。",e:"答案：把阿特伍德机结果里的 g 换成 g+a 就是答案。大白话：电梯向上加速等效重力变大(g+a)，直接套现成公式；电梯向下加速则换 g−a。",src:"力学课件 p30 例2-6｜40题07"},
+m8:{s:"力学",ty:"fb",q:"枪筒内 $F(t)=400-\\frac{4\\times10^5}{3}t$，出口速率 $300\\,\\mathrm{m/s}$ 且此时 $F=0$。求筒内时间、合力冲量、子弹质量。",a:"$t=0.003\\,\\mathrm s$；$I=0.6\\,\\mathrm{N\\cdot s}$；$m=0.002\\,\\mathrm{kg}$",e:"答案：0.003 秒、0.6 牛·秒、2 克。大白话：F=0 解出 t；积分 F 得冲量；冲量=mv 解出 m。",src:"力学课件 p35｜40题08"},
+m9:{s:"力学",ty:"fb",q:"链条（线密度 $\\lambda$）堆在桌面，以 $v=2t$ 上提。求 $t$ 时刻手的拉力 $F$。",a:"$F=\\lambda g t^2+6\\lambda t^2$（SI）",e:"答案：F=λgt²+6λt²。大白话：两段——提起部分的重力 λg·y（y=t²），加上新链段从静止被加速的动量流 dp/dt=6λt²；只写重力必扣分。",src:"力学课件 p36｜40题09"},
+m10:{s:"力学",ty:"calc",q:"$m=2\\,\\mathrm{kg}$ 物体从静止受沿运动方向的合力 $F=6t$（SI）。求头 2 s 内力做的功。",a:"$v=1.5t^2$；$W=\\int_0^2 9t^3\\,\\mathrm dt=36\\,\\mathrm J$",e:"答案：36 焦。大白话：力是时间的函数不能直接乘位移，用 dx=v·dt 换元积分；算完用动能定理核对（½·2·6²=36）。",src:"力学课件 p44 例1｜40题10"},
+m11:{s:"力学",ty:"fb",q:"卫星在离地 $h$ 处做圆轨道运动。求轨道速率；$h\\ll R$ 时对应的地面发射速率（第一宇宙速度）。",a:"$v=\\sqrt{GM/(R+h)}$；$v_{发}\\approx\\sqrt{gR}\\approx7.9\\,\\mathrm{km/s}$",e:"答案：轨道 √(GM/(R+h))；发射约 7.9 千米/秒。大白话：引力当向心力解 v；再用机械能守恒从地面推发射速，h≪R 时化简成 √(gR)。",src:"力学课件 p48–49｜40题11"},
+m12:{s:"力学",ty:"fb",q:"恒力 $F$ 拉弹簧($k$)物块($m$)，桌面摩擦 $\\mu$。求物块第一次到达最远处时的弹性势能。",a:"$E_p=\\frac{2(F-\\mu mg)^2}{k}$",e:"答案：2(F−μmg)²/k。大白话：最远处速度为 0（不是平衡位置！），功能原理 Fx=½kx²+μmgx 解出 x 再代 ½kx²。",src:"力学课件 p50｜40题12"},
+m13:{s:"力学",ty:"mc",q:"【清华0197】人走水平圆盘（轴摩擦不计），人和盘系统：",o:["动量守恒","机械能守恒","对转轴的角动量守恒","三者都守恒"],a:2,e:"答案：选 C。大白话：轴会给水平力→动量不守恒；人走路做功→机械能不守恒；对轴的力矩为零→角动量守恒。",src:"清华题库 p26"},
+m14:{s:"力学",ty:"mc",q:"【清华4056】理想气体体积 $V$、压强 $p$、温度 $T$，分子质量 $m$，玻尔兹曼常量 $k$。分子数 $N=$",o:["$pV/m$","$pV/(kT)$","$pV/(RT)$","$pV/(mT)$"],a:1,e:"答案：选 B。大白话：p=nkT 里 n 是分子数密度，N=nV=pV/(kT)；看到 RT 的选项是物质的量不是分子数。",src:"清华题库 p71"},
+m15:{s:"力学",ty:"mc",q:"【Canvas45813-1】剪断绳瞬时：情形(1) A、B 间是弹簧；情形(2) A、B 间是直绳。加速度？",o:["(1) $a_A=2g,\\ a_B=0$；(2) $a_A=g,\\ a_B=g$","(1)(2) 都 $a_A=g,\\ a_B=g$","(1) $a_A=2g,\\ a_B=g$；(2) $a_A=0,\\ a_B=g$","(1) $a_A=g,\\ a_B=0$；(2) $a_A=0,\\ a_B=g$"],a:0,e:"答案：选 A。大白话：弹簧的力不能突变——剪断瞬间弹簧还托着 B（a=0），A 多受一个弹簧拉力变成 2g；直绳没有这种“记忆”，整串一起自由落体 g。",src:"Canvas 质点动力学测试1"},
+m16:{s:"力学",ty:"mc",q:"【Canvas45813-2】关于惯性力，说法错误的是：",o:["惯性力是物体的惯性在非惯性系中的体现","惯性力没有施力物体，自然也没有反作用力","弹簧秤称量结果随纬度变化，是因为惯性力","惯性力是虚拟的力，所以不做功"],a:3,e:"答案：选 D。大白话：惯性力确实是“假”的力（找不到施力物体），但在非惯性系里它实实在在能做功——比如加速车厢里推着你走；D 说它不做功，错。",src:"Canvas 质点动力学测试1"},
+r1:{s:"刚体",ty:"fb",q:"均匀薄圆盘($m,R$)绕过盘心垂直盘面的轴 $J=$？平移到圆周上 $A$ 点 $J=$？",a:"$J=\\frac12 mR^2$；$J_A=\\frac32 mR^2$",e:"答案：½mR²；3/2 mR²。大白话：盘绕中心轴是½mR²；移到边缘用平行轴定理加 mR²（d=R）。",src:"力学课件 p54–55｜40题13"},
+r2:{s:"刚体",ty:"fb",q:"质量 $m$、半径 $R$ 的细圆环与薄圆盘：绕中心法线、绕一条直径的 $J$ 各为？",a:"环：$mR^2$、$\\frac12 mR^2$；盘：$\\frac12 mR^2$、$\\frac14 mR^2$",e:"答案：环 mR² / ½mR²；盘 ½mR² / ¼mR²。大白话：背熟两个中心值；直径轴用垂直轴定理 Jz=Jx+Jy 平分（环对称 Jx=Jy=½mR²；盘 Jx=½Jz=¼mR²）。",src:"力学课件 p56–58｜40题14"},
+r3:{s:"刚体",ty:"fb",q:"实心圆柱($m_1,R_1$)与薄圆盘($m_2,R_2$)同轴固连，绕公共轴 $J=$？",a:"$J=\\frac12 m_1R_1^2+\\frac12 m_2R_2^2$",e:"答案：½m₁R₁²+½m₂R₂²。大白话：轴垂直盘面、两部分质心都在轴上，直接相加，不用平行轴。",src:"力学课件 p59｜40题15"},
+r4:{s:"刚体",ty:"calc",q:"甲：外半径 $R_1$ 内半径 $R_2$ 的圆环板（面密度 $\\sigma$）绕过 $O$ 垂直轴 $J=$？乙：半径 $R$ 的圆盘挖去一个直径 $R$ 的孔（孔边过 $O$ 且与外圆内切），$J=$？",a:"甲 $\\frac12\\sigma\\pi(R_1^4-R_2^4)$；乙 $\\frac{13}{32}\\pi\\sigma R^4$",e:"答案：甲 ½σπ(R₁⁴−R₂⁴)；乙 13/32 πσR⁴。大白话：挖补法——先算整块再减去挖去块；挖去块质量用 σ 算（¼σπR²），它绕 O 还要平行轴移 R/2；老师红字提醒：先换密度再算。",src:"力学课件 p60｜40题16"},
+r5:{s:"刚体",ty:"fb",q:"均匀正方形薄片（边长 $a$、质量 $m$）：对角线轴 $J_1$ 与过中心平行于一边的轴 $J_2$ 的大小关系？并求 $J_1$。",a:"$J_1=J_2=\\frac1{12}ma^2$",e:"答案：相等，都是 (1/12)ma²。大白话：正方形中心面内任意轴都一样（对称），垂直轴 Jz=⅙ma²，垂直轴定理平分得 1/12ma²；分母是 12 不是 6。",src:"力学课件 p63｜40题17"},
+r6:{s:"刚体",ty:"calc",q:"实心滑轮 $M=16\\,\\mathrm{kg}$、$R=0.15\\,\\mathrm m$，绳端挂 $m=8\\,\\mathrm{kg}$ 由静止释放。求 1 s 内重物下落距离与绳张力（$g=10$）。",a:"$a=\\frac{mg}{m+M/2}=5\\,\\mathrm{m/s^2}$；$h=2.5\\,\\mathrm m$；$T=40\\,\\mathrm N$",e:"答案：5 m/s²、2.5 米、40 牛。大白话：滑轮有质量→两侧张力不等：mg−T=ma 和 TR=½MR²·(a/R) 联立；a=mg/(m+M/2)。",src:"力学课件 p65 例4｜40题18"},
+r7:{s:"刚体",ty:"calc",q:"均匀细杆($m,l$)绕端点 $A$ 的水平轴从水平位置静止释放。求释放瞬间支点对杆的作用力。",a:"$\\beta=\\frac{3g}{2l}$；$F=\\frac{mg}{4}$（向上）",e:"答案：mg/4 向上。大白话：释放瞬间 ω=0，只能用转动定律：重力矩 mg·l/2=Jβ（J=⅓ml²）得 β=3g/2l；质心加速度 β·l/2=3g/4，再用 mg−F=mac 解出 F。",src:"力学课件 p69–70 例5｜40题20"},
+r8:{s:"刚体",ty:"calc",q:"均匀圆盘($m,R$)平放粗糙水平面，绕中心竖直轴以 $\\omega_0$ 旋转（压强均匀、摩擦系数 $\\mu$）。求停转时间。",a:"$M_f=\\frac23\\mu mgR$；$t=\\frac{3R\\omega_0}{4\\mu g}$",e:"答案：t=3Rω₀/(4μg)。大白话：摩擦力不能当成集中在边缘的 μmg——取半径 r 处细环积分得 Mf=⅔μmgR；β=Mf/J，ω₀/β 就是停转时间。",src:"力学课件 p71–72 例7｜40题21"},
+r9:{s:"刚体",ty:"calc",q:"转台($m_0,R$)可绕中心光滑竖直轴自由转，边缘站人 $m$，原均静止。人沿边缘相对转台走一周，求人与转台相对地面各转过的角度。",a:"$\\theta_人=\\frac{2\\pi m_0}{m_0+2m}$，$\\phi_台=\\frac{4\\pi m}{m_0+2m}$，且 $\\theta_人+\\phi_台=2\\pi$",e:"答案：人 2πm₀/(m₀+2m)、台 4πm/(m₀+2m)，加起来正好一圈 2π。大白话：人对轴角动量守恒+“相对走一周”的几何条件，两个方程解两个角。",src:"力学课件 p74–76 例8｜40题22"},
+r10:{s:"刚体",ty:"calc",q:"圆盘($M,R$)绕水平中心轴无摩擦转，盘上绕轻绳挂 $m$。求物体下落高度 $h$ 时的速率。",a:"$v=\\sqrt{\\frac{2mgh}{m+M/2}}=2\\sqrt{\\frac{mgh}{M+2m}}$",e:"答案：v=√(2mgh/(m+M/2))。大白话：机械能守恒 mgh=½mv²+½(½MR²)(v/R)²；绳不滑动所以 v=Rω。",src:"力学课件 p80 例10｜40题23"},
+r11:{s:"刚体",ty:"mc",q:"子弹水平射入绳悬沙袋（甲）/铰接固定轴杆（乙）并留在其中。碰撞瞬间判断正确的是：",o:["两者水平动量都守恒","沙袋情形动量守恒、杆情形不守恒（轴有水平冲力）","两者机械能都守恒","杆情形对轴角动量也不守恒"],a:1,e:"答案：选 B。大白话：绳吊的袋——水平方向没有外力冲量，动量守恒；铰接的杆——轴会给一个水平反冲力，动量不守恒；但两种情形对悬点/轴的力矩都为零→角动量都守恒；嵌入生热→机械能都不守恒。",src:"力学课件 p81–83｜40题24"},
+r12:{s:"刚体",ty:"calc",q:"棒($M$，全长 $2l$)绕中心 $O$ 转，初始水平静止。球 $m$ 以 $u$ 竖直撞向右端，弹性碰撞。求碰后球速与棒角速度。",a:"$v_球=u\\frac{M-3m}{M+3m}$（$M>3m$ 时回跳）；$\\omega=\\frac{6mu}{(M+3m)l}$",e:"答案：球速 u(M−3m)/(M+3m)、ω=6mu/[(M+3m)l]。大白话：J=⅓Ml²（全长 2l！）；碰瞬角动量守恒+弹性碰撞机械能守恒，两段联立。M=3m 时球停下。",src:"力学课件 p84 例11｜40题25"},
+r13:{s:"刚体",ty:"calc",q:"杆($l,M$)绕上端 $O$ 转，初始竖直静止。子弹 $m$ 水平射入距 $O$ 为 $a$ 处留在杆内，杆摆到最大偏角 30°。求子弹初速 $v$。",a:"$v=\\frac{1}{ma}\\sqrt{\\frac{g}{6}(2-\\sqrt3)(Ml+2ma)(Ml^2+3ma^2)}$",e:"答案：见左式。大白话：两段式——嵌入瞬间对 O 角动量守恒（机械能不守恒！J 总要算进 ma²）；一起上摆 30° 用机械能守恒；联立消去 ω。",src:"力学课件 p85–86 例12｜40题26"},
+r14:{s:"刚体",ty:"fb",q:"【清华0542】$m$ 与 $2m$ 两质点用长 $l$ 轻杆相连，绕垂直于杆的轴 $O$ 转（$O$ 距 $2m$ 为 $l/3$），$m$ 的线速度为 $v$。系统对轴角动量？",a:"$L=mvl$",e:"答案：mvl。大白话：ω=v/(2l/3)=3v/2l；L=m·v·(2l/3)+2m·(v/2)·(l/3)=mvl，正好干净。",src:"清华题库 p28"},
+r15:{s:"刚体",ty:"mc",q:"【清华0133】棒($M,L$)绕端点 $O$ 转（$J=\\frac13 ML^2$），子弹($m,v$)垂直棒穿出自由端后速率 $v/2$。棒的角速度？",o:["$\\frac{3mv}{2ML}$","$\\frac{mv}{2ML}$","$\\frac{5mv}{3ML}$","$\\frac{7mv}{4ML}$"],a:0,e:"答案：选 A。大白话：角动量守恒 mvL=m(v/2)L+⅓ML²ω，解出 ω=3mv/(2ML)。",src:"清华题库 p26"},
+r16:{s:"刚体",ty:"mc",q:"【清华0126】花样滑冰运动员绕自身竖直轴转，初转动惯量 $J_0$、角速度 $\\omega_0$；收臂后转动惯量变为 $J_0/3$。角速度变为：",o:["$\\frac13\\omega_0$","$\\sqrt3\\,\\omega_0$","$\\omega_0/\\sqrt3$","$3\\omega_0$"],a:3,e:"答案：选 D。大白话：角动量守恒 Jω 不变，J 变 1/3 则 ω 变 3 倍。",src:"清华题库 p25"},
+v14:{s:"振动波动",ty:"mc",q:"【清华3001】单摆摆球从平衡位置向位移正方向拉开微小角度后静止放手，从放手计时、用余弦表示运动方程，初相为：",o:["$\\pi$","$\\pi/2$","$0$","$-\\pi/2$"],a:2,e:"答案：选 C（0）。大白话：放手时在正最大位移处，cos 函数取最大值的位置就是相位 0。",src:"清华题库 p36"},
+v15:{s:"振动波动",ty:"mc",q:"【清华3552】弹簧振子与单摆在地面的周期为 T1、T2；拿到月球上变为 T′1、T′2。则：",o:["T′1>T1 且 T′2>T2","T′1<T1 且 T′2<T2","T′1=T1 且 T′2=T2","T′1=T1 且 T′2>T2"],a:3,e:"答案：选 D。大白话：弹簧振子周期 2π√(m/k) 与 g 无关→不变；单摆 2π√(l/g)，月球 g 小→周期变大。",src:"清华题库 p37"},
+v16:{s:"振动波动",ty:"fb",q:"【清华3401】两同方向同频简谐振动 $x_1=6\\times10^{-2}\\cos(5t+\\frac{\\pi}{2})$、$x_2=2\\times10^{-2}\\cos 5t$（SI）。求合振动振幅与初相。",a:"$A=2\\sqrt{10}\\times10^{-2}\\,\\mathrm m\\approx6.3\\,\\mathrm{cm}$；$\\phi=\\arctan 3\\approx1.25\\,\\mathrm{rad}$",e:"答案：约 6.3 cm、初相约 71.6°。大白话：旋转矢量一个朝上(6)、一个朝右(2)，合成斜边 √(6²+2²)；初相就是合矢量角度 arctan(6/2)。",src:"清华题库 p45"},
+v17:{s:"振动波动",ty:"mc",q:"【清华3101】驻波中，两个相邻波节间各质点的振动：",o:["振幅相同，相位相同","振幅不同，相位相同","振幅相同，相位不同","振幅不同，相位不同"],a:1,e:"答案：选 B。大白话：相邻波节之间所有点一起动（同相），但幅度从波腹到波节逐渐变小（振幅不同）。老师点名考点。",src:"清华题库 p55"},
+v18:{s:"振动波动",ty:"mc",q:"【清华3308】波长为 $\\lambda$ 的驻波中，两个相邻波腹之间的距离为：",o:["$\\lambda/4$","$\\lambda/2$","$3\\lambda/4$","$\\lambda$"],a:1,e:"答案：选 B（λ/2）。大白话：波节间距 λ/2、波腹间距也 λ/2；相邻波节波腹间距 λ/4。",src:"清华题库 p55"},
+v19:{s:"振动波动",ty:"fb",q:"【清华3442】入射波 $y_1=A\\cos[2\\pi(\\frac tT-\\frac x\\lambda)+\\phi]$，在 $x=L$ 处固定端反射（振幅不变）。求反射波 $y_2$。",a:"$y_2=A\\cos[2\\pi(\\frac tT-\\frac{2L-x}{\\lambda})+\\phi+\\pi]$",e:"答案：见左式。大白话：反射波反向走→x 变号整理成 (2L−x)；固定端有半波损失→再加 π。",src:"清华题库 p57"},
+v20:{s:"振动波动",ty:"mc",q:"【清华3591】反向传播的两相干波 $y_1=A\\cos[2\\pi(\\frac tT-\\frac x\\lambda)]$、$y_2=A\\cos[2\\pi(\\frac tT+\\frac x\\lambda)]$，叠加成驻波后各处振幅为：",o:["$A$","$2A$","$2A\\cos(2\\pi x/\\lambda)$","$|2A\\cos(2\\pi x/\\lambda)|$"],a:3,e:"答案：选 D。大白话：驻波振幅随位置按 |2A cos| 分布：波腹 2A、波节 0；加绝对值是因为振幅不为负。",src:"清华题库 p55"},
+v21:{s:"振动波动",ty:"calc",q:"【清华3410】横波 $y=0.05\\cos(100t-2x)$（SI）。(1) 振幅、波速、频率、波长；(2) 各质元最大振动速度与最大加速度；(3) $x_1=0.2\\,\\mathrm m$ 与 $x_2=0.7\\,\\mathrm m$ 处振动的相位差。",a:"(1) $A=0.05\\,\\mathrm m$，$u=50\\,\\mathrm{m/s}$，$\\nu=50/\\pi\\approx15.9\\,\\mathrm{Hz}$，$\\lambda=\\pi\\,\\mathrm m$；(2) $v_{max}=5\\,\\mathrm{m/s}$，$a_{max}=500\\,\\mathrm{m/s^2}$；(3) $\\Delta\\phi=1\\,\\mathrm{rad}$",e:"答案：见左。大白话：对着标准式 y=A cos(ωt−kx) 读系数：ω=100、k=2；u=ω/k=50；λ=2π/k=π；相位差=k·Δx=2×0.5=1 rad。",src:"清华题库 p62"},
+v22:{s:"振动波动",ty:"fb",q:"【清华3065】频率 500 Hz 的波、波速 350 m/s，相位差 $2\\pi/3$ 的两点间距离为？",a:"$\\Delta x\\approx0.23\\,\\mathrm m$",e:"答案：约 0.23 米。大白话：λ=u/ν=0.7 m；相位差占整周的比例乘 λ：(2π/3)/(2π)×0.7≈0.23。",src:"清华题库 p56"},
+v23:{s:"振动波动",ty:"fb",q:"【清华3075】平面简谐波 $y=0.025\\cos(125t-0.37x)$（SI）。求角频率、波速、波长。",a:"$\\omega=125\\,\\mathrm{rad/s}$；$u=125/0.37\\approx338\\,\\mathrm{m/s}$；$\\lambda=2\\pi/0.37\\approx17.0\\,\\mathrm m$",e:"答案：ω=125；u≈338 m/s；λ≈17 m。大白话：t 的系数是 ω、x 的系数是 k；u=ω/k、λ=2π/k。",src:"清华题库 p56"},
+v24:{s:"振动波动",ty:"calc",q:"【清华3423】平面简谐波沿 x 正向无衰减传播：A=2×10⁻³ m、T=0.01 s、u=400 m/s；t=0 时原点质元过平衡位置向 y 正向运动。写波动表达式。",a:"$y=2\\times10^{-3}\\cos[2\\pi(\\frac{t}{0.01}-\\frac x4)-\\frac{\\pi}{2}]$（SI）",e:"答案：见左式。大白话：λ=uT=4 m；t=0 原点过平衡向上→初相 −π/2（用 cos 表示时）；套 y=A cos[2π(t/T−x/λ)+φ]。",src:"清华题库 p56"},
+v25:{s:"振动波动",ty:"fb",q:"【清华3853】波速 6.0 m/s、周期 0.1 s。传播方向上两质点（间距小于波长）振动相位差 $5\\pi/6$，相距多远？",a:"$\\lambda=0.6\\,\\mathrm m$；$\\Delta x=0.25\\,\\mathrm m$",e:"答案：λ=0.6 m；相距 0.25 m。大白话：λ=uT；Δx/λ=Δφ/2π=(5π/6)/2π=5/12→Δx=0.6×5/12=0.25。",src:"清华题库 p57"},
+v26:{s:"振动波动",ty:"fb",q:"【清华3572】λ=1 m、A=0.1 m、T=0.5 s 的平面简谐波沿 +x 传播，以振动初相为零的点为原点。写波动表达式。",a:"$y=0.1\\cos[2\\pi(2t-x)]$（SI），即 $0.1\\cos(4\\pi t-2\\pi x)$",e:"答案：y=0.1cos[2π(2t−x)]。大白话：1/T=2 Hz、1/λ=1；初相 0 直接套标准式。",src:"清华题库 p57"},
+v27:{s:"振动波动",ty:"fb",q:"【清华3576】波表达式 $y=A\\cos(at-bx)$（a、b 为正常量）。波速为？",a:"$u=a/b$（沿 +x）",e:"答案：a/b。大白话：t 系数除以 x 系数就是波速；符号一正一负→沿 +x 传。",src:"清华题库 p57"},
+l11:{s:"相对论",ty:"calc",q:"【清华4491】实验室测得静止 π 子寿命 2.2×10⁻⁶ s；它相对实验室运动时测得寿命 1.63×10⁻⁵ s。这符合相对论什么结论？速度是光速的多少倍？",a:"时间延缓（运动钟变慢、寿命变长）；$\\gamma=\\tau/\\tau_0\\approx7.4$，$v=c\\sqrt{1-1/\\gamma^2}\\approx0.99c$",e:"答案：时间延缓；约 0.99 倍光速。大白话：运动的粒子「活得久」，寿命比就是 γ；由 γ 反解 v=c√(1−1/γ²)。",src:"清华题库 p35"},
+h24:{s:"热学概念",ty:"mc",q:"【清华4955】恒容容器内理想气体，平均自由程 λ₀、碰撞频率 Z₀；热力学温度降为原来的 1/4 后，λ 与 Z 为：",o:["$\\lambda=\\lambda_0,\\ Z=Z_0$","$\\lambda=\\lambda_0,\\ Z=Z_0/2$","$\\lambda=2\\lambda_0,\\ Z=2Z_0$","$\\lambda=\\lambda_0/2,\\ Z=Z_0/2$"],a:1,e:"答案：选 B。大白话：定容 n 不变→λ̄ 不变；v̄∝√T 变一半→Z̄=v̄/λ̄ 也变一半。定容陷阱，老师点名。",src:"清华题库 p72"},
+h25:{s:"热学概念",ty:"mc",q:"【清华4465】封闭容器内 1 mol 氦气，分子平均自由程仅决定于：",o:["压强 p","体积 V","温度 T","平均碰撞频率 Z̄"],a:1,e:"答案：选 B（体积）。大白话：λ̄=kT/(√2πd²p)=1/(√2πd²n)，n=N/V 只跟容器体积有关，跟 p、T 无关（封闭容器 N 固定）。",src:"清华题库 p72"},
+h26:{s:"热学概念",ty:"fb",q:"【清华4127】卡诺热机低温热源 27°C、效率 40%，高温热源温度=？欲提高到 50%（低温源不变），高温源温度应增加？",a:"$T_1=500\\,\\mathrm K$；增加 $100\\,\\mathrm K$",e:"答案：500 K；再加 100 K。大白话：η=1−T2/T1→T1=T2/(1−η)=300/0.6=500；η=0.5→T1=600；差 100。温度一律用 K。",src:"清华题库 p77"},
+h27:{s:"热学概念",ty:"fb",q:"【清华4472】理想气体从 A(2p₁,V₁) 经直线过程到 B(p₁,2V₁)。求 W 与 ΔE。",a:"$W=1.5p_1V_1$；$\\Delta E=0$",e:"答案：W=1.5p₁V₁；ΔE=0。大白话：直线过程 W=p-V 图梯形面积 (2p₁+p₁)/2×(2V₁−V₁)；首末 pV 相等→同温→ΔE=0。",src:"清华题库 p77"},
+c11:{s:"热学计算",ty:"fb",q:"【清华4689】p、V、T 都相同的氢气与氦气（均刚性分子）：质量比 m₁:m₂=？内能比 E₁:E₂=？等压吸同热时对外功比 W₁:W₂=？",a:"$1:2$；$5:3$；$5:7$",e:"答案：1:2、5:3、5:7。大白话：同 pVT→同摩尔数→质量比=摩尔质量比 2:4；内能比=自由度比 5:3；等压 W=Q·2/(i+2)，代入 i=5 和 3 得 5:7。",src:"清华题库 p77"},
+e1:{s:"习题册原题",ty:"mc",q:"【习题册 ch1】质点直线运动速度的大小与时间成反比（v=C/t），加速度大小与速度大小的关系：",o:["与 v 成正比","与 v² 成正比","与 v 成反比","与 v² 成反比"],a:1,e:"答案：选 B。大白话：v=C/t→t=C/v→a=|dv/dt|=C/t²=Cv²/C²∝v²。",src:"习题册 第一章"},
+e2:{s:"习题册原题",ty:"fb",q:"【习题册 ch1】$x=3t^2-2t^3$（SI）：加速度为零时速度的大小？",a:"$1.5\\,\\mathrm{m/s}$",e:"答案：1.5 m/s。大白话：a=6−12t=0→t=0.5；v=6t−6t²=3−1.5=1.5。",src:"习题册 第一章"},
+e3:{s:"习题册原题",ty:"fb",q:"【习题册 ch1】飞轮边缘质点 $s=0.1t^3$（SI）、轮半径 2 m：v=30 m/s 时切向与法向加速度？",a:"$a_\\tau=6\\,\\mathrm{m/s^2}$；$a_n=450\\,\\mathrm{m/s^2}$",e:"答案：6 和 450。大白话：v=0.3t²=30→t=10；aτ=dv/dt=0.6t=6；an=v²/R=900/2=450。",src:"习题册 第一章"},
+e4:{s:"习题册原题",ty:"mc",q:"【习题册 ch2】轻绳跨定滑轮挂 m₁>m₂，系统加速度 a；若去掉 m₁ 改以恒力 F=m₁g 向下拉绳，加速度 a′：",o:["a′=a","a′>a","a′<a","不定"],a:1,e:"答案：选 B。大白话：挂重物时拉力要带动 m₁ 一起平动；改拉恒力后这份惯性没了，绳张力变大→加速度变大。",src:"习题册 第二章(一)"},
+e5:{s:"习题册原题",ty:"mc",q:"【习题册 ch2】猴(m)抓吊杆(M)，绳断同时猴相对地面高度不变地上爬。杆下落加速度？",o:["$(M-m)g/M$","$(M+m)g/M$","$mg/M$","$(M-m)g/(M+m)$"],a:0,e:"答案：选 A。大白话：猴高度不变→猴加速度 0→绳对猴力=mg→反作用拉杆 mg；杆 Mg−mg=Ma→a=(M−m)g/M。",src:"习题册 第二章(一)"},
+e6:{s:"习题册原题",ty:"fb",q:"【习题册 ch2】子弹 700 m/s 穿第一块板后 500 m/s；同阻力同厚度的第二块板，出口速率？",a:"$100\\,\\mathrm{m/s}$",e:"答案：100 m/s。大白话：阻力恒定→v² 沿厚度线性下降：700²−500²=500²−v²→v²=100²。",src:"习题册 第二章(二)"},
+e7:{s:"习题册原题",ty:"mc",q:"【习题册 ch2】卫星椭圆轨道，近地点 A、远地点 B：角动量 L 与动能 E_K 的关系？",o:["$L_A>L_B,\\ E_{KA}>E_{KB}$","$L_A=L_B,\\ E_{KA}<E_{KB}$","$L_A=L_B,\\ E_{KA}>E_{KB}$","$L_A<L_B,\\ E_{KA}<E_{KB}$"],a:2,e:"答案：选 C。大白话：引力是有心力→对地心角动量守恒；近地点跑得快→动能大。",src:"习题册 第二章(二)"},
+e8:{s:"习题册原题",ty:"mc",q:"【习题册 ch3】绳绕定滑轮挂重 G 得角加速度 β；去掉重物改以恒力 G 下拉绳，β′：",o:["不变","变小","变大","不定"],a:2,e:"答案：选 C。大白话：挂重物时 mg−T=ma 要分一份惯性给重物；恒力拉时这份惯性没了→张力更大→β 更大。",src:"习题册 第三章(一)"},
+e9:{s:"习题册原题",ty:"mc",q:"【习题册 ch3】几个力矢量和为零作用于固定转轴刚体：",o:["必然不转动","转速必不变","转速必变","转速可能不变也可能变"],a:3,e:"答案：选 D。大白话：矢量和为零≠力矩和为零（可能成力偶）→β 可能为零也可能不为零；所以转速可能变也可能不变。",src:"习题册 第三章(一)"},
+e10:{s:"习题册原题",ty:"mc",q:"【习题册 ch4】简谐振子到正最大位移时，泥块自正上方落下粘住：",o:["总能量变大、周期变大","总能量不变、周期变大","总能量变小、周期变小","总能量不变、周期变小"],a:1,e:"答案：选 B。大白话：最大位移处速度为零、泥块也没有水平动量→不带来动能也不带走能量→总能量不变；质量变大→周期变大。",src:"习题册 第四章(一)"},
+e11:{s:"习题册原题",ty:"mc",q:"【习题册 ch4】质点由平衡位置向 +x 运动到 A/2 所需时间？",o:["T/4","T/12","T/6","T/8"],a:1,e:"答案：选 B。大白话：从平衡位置起算 x=A sinωt；x=A/2→ωt=π/6→t=T/12（不是 T/4！那是到 A 的时间）。",src:"习题册 第四章(一)"},
+e12:{s:"习题册原题",ty:"mc",q:"【习题册 ch4】关于机械波，不正确的叙述：",o:["传播方向上相位差 2π 的两质元间距称波长","机械波是介质质元的集体受迫振动","波入另一种介质后频率、波长、波速均改变","距波源越远相位越落后"],a:2,e:"答案：选 C。大白话：频率由波源决定，进介质不变；变的是波速和波长。",src:"习题册 第四章(二)"},
+e13:{s:"习题册原题",ty:"calc",q:"【习题册 ch2】质量 M 的小车静止光滑水平面，质量 m 的物体以 v₀ 水平射入车上弧形轨道（不计摩擦）。求上升最大高度 h 与物体离开车时的速率。",a:"$h=\\frac{Mv_0^2}{2g(M+m)}$；离开时物体 $v=\\frac{m-M}{m+M}v_0$、车 $V=\\frac{2m}{m+M}v_0$",e:"答案：h=Mv₀²/[2g(M+m)]；物体 (m−M)v₀/(m+M)、车 2mv₀/(m+M)。大白话：水平动量守恒+机械能守恒两式联立；最高点两者共速。",src:"习题册 第二章(二)"},
+v1:{s:"振动波动",ty:"fb",q:"两弹簧($k_1,k_2$)连物块 $m$（光滑水平面，甲串乙并两种接法）。(1) 是否简谐？周期？(2) $N$ 根劲度系数 $k$ 的弹簧串联/并联总劲度？一根剪断一半，每半 $k=$？",a:"两接法都等效 $k_1+k_2$，$T=2\\pi\\sqrt{m/(k_1+k_2)}$；串 $k/N$、并 $Nk$；剪半每半 $2k$",e:"答案：两接法回复力都是 (k₁+k₂)x；串 k/N 并 Nk；剪半 2k。大白话：剪断等于弹簧变硬（同样拉力伸长减半），k 加倍。",src:"振动波动课件 p8｜40题28"},
+v2:{s:"振动波动",ty:"calc",q:"半径 $R$ 光滑半球碗内滑块（过球心竖直截面内滑）。写运动方程；何时可视为简谐？周期？",a:"$\\ddot\\theta+\\frac gR\\sin\\theta=0$；小角度 $\\sin\\theta\\approx\\theta$ 时简谐；$T=2\\pi\\sqrt{R/g}$",e:"答案：θ̈+(g/R)sinθ=0；小角度简谐；T=2π√(R/g)。大白话：切向牛顿方程，支持力没有切向分量；周期与摆长 R 的单摆相同、与质量无关。",src:"振动波动课件 p8–9｜40题29"},
+v3:{s:"振动波动",ty:"fb",q:"漏砂摆（砂从底孔缓漏至空）小角度摆动，周期如何变化？为什么？",a:"先变大再变小",e:"答案：先变大再变小。大白话：单摆周期看等效摆长=悬点到整体的质心距离；砂漏出时质心先降后升，摆长同变化。",src:"振动波动课件 p10｜40题30"},
+v4:{s:"振动波动",ty:"calc",q:"比重计($m$)浮于密度 $\\rho$ 液体、液面处管径 $d$。竖直轻推后放开：证明简谐并求周期。",a:"回复力 $-\\frac{\\pi d^2\\rho g}{4}x$；$T=\\frac4d\\sqrt{\\frac{\\pi m}{\\rho g}}$",e:"答案：T=(4/d)√(πm/(ρg))。大白话：偏离 x 多排开体积 (πd²/4)x，浮力增量就是线性回复力→标准简谐方程。",src:"振动波动课件 p11–12 例11-4｜40题31"},
+v5:{s:"振动波动",ty:"calc",q:"(1) 原点振动 $y_0=A\\cos(\\omega t+\\phi)$、波速 $u$：写 ±x 传播的波表达式与 $x_0$ 处振动方程。(2) $y=a\\sin(bx+ct+d)$（a,b,c>0）：传播方向、A、ω、u、λ、余弦原点初相？",a:"(1) $A\\cos[\\omega(t\\mp x/u)+\\phi]$；(2) 沿 −x；$A=a$；$\\omega=c$；$u=c/b$；$\\lambda=2\\pi/b$；$\\phi=d-\\pi/2$",e:"答案：见左。大白话：沿 +x 把 t 换成 (t−x/u)、沿 −x 换 (t+x/u)；x 与 t 同号→沿 −x 传；sin 化 cos 要减 π/2。",src:"振动波动课件 p24–25｜40题32"},
+v6:{s:"振动波动",ty:"calc",q:"+x 波、$A=0.01\\,\\mathrm m$、$T>1\\,\\mathrm s$；$t=0$ 与 $t=0.5\\,\\mathrm s$ 两波形相差 1 cm 平移。求波动方程与 $x=1\\,\\mathrm{cm}$ 处质点振动方程。",a:"$u=0.02\\,\\mathrm{m/s}$、$T=2\\,\\mathrm s$、$\\omega=\\pi$、初相 $\\pi/2$：$y=0.01\\cos[\\pi(t-\\frac x{0.02})+\\frac{\\pi}2]$；$y_A=0.01\\cos\\pi t$",e:"答案：y=0.01cos[π(t−x/0.02)+π/2]；y_A=0.01cosπt。大白话：T>1s 排除多走整数波长→0.5 s 平移 1 cm 定 u；读 λ=4 cm→T=2 s；t=0 原点向下走→初相 π/2。",src:"振动波动课件 p26–28 例5-1｜40题33"},
+v7:{s:"振动波动",ty:"calc",q:"两相干源距 30 m，$x=9\\,\\mathrm m$ 与 $12\\,\\mathrm m$ 为相邻干涉静止点。求波长与两源最小相位差。",a:"$\\lambda=6\\,\\mathrm m$；最小相位差 $\\pi$（反相）",e:"答案：λ=6 m、相位差 π。大白话：相邻静止点间距=半波长=3 m；两源反相时中点才可能是静止点分布最简。",src:"振动波动课件 p34–35 例5.6｜40题34"},
+v8:{s:"振动波动",ty:"calc",q:"弦上已有 $y_1=2.0\\times10^{-2}\\cos[2\\pi(\\frac t{0.02}-\\frac x{20})+\\frac{\\pi}3]$。求与它叠加形成驻波且 $x=0$ 为波节的另一列波。",a:"$y_2=2.0\\times10^{-2}\\cos[2\\pi(\\frac t{0.02}+\\frac x{20})+\\frac{4\\pi}3]$",e:"答案：y₂=2.0×10⁻²cos[2π(t/0.02+x/20)+4π/3]（写 −2π/3 也对）。大白话：反向波只把 x 项变号；x=0 是波节→两点始终反相→初相差 (2k+1)π。老师押的大题模板。",src:"振动波动课件 p39 例5.7｜40题35"},
+v9:{s:"振动波动",ty:"fb",q:"甲车 20 m/s、汽笛 500 Hz、声速 340 m/s：(1) 车前/车后静止观察者听到的频率？(2) 乙车 10 m/s 相向驶近再背向驶离，乙乘客听到？",a:"531 / 472 / 547 / 458 Hz",e:"答案：531、472、547、458 Hz。大白话：相互接近取正号 ν′=ν(u+v₀)/(u−vₛ)，远离全取负；记口诀“靠近频率变大”。",src:"振动波动课件 p42–43 例12-7｜40题36"},
+v10:{s:"振动波动",ty:"mc",q:"【Canvas45795-1】某时刻驻波波形如图，a、b 分居波节两侧。两点振动相位差：",o:["$\\pi$","$0$","$\\pi/2$","$5\\pi/4$"],a:0,e:"答案：选 A（π）。大白话：波节两侧反相（差 π）；相邻波节之间同相（差 0）；驻波任意两点相位差只有 0 或 π。",src:"Canvas 机械波测试3"},
+v11:{s:"振动波动",ty:"mc",q:"【Canvas45795-2】驻波中媒质质元的能量特点：",o:["动能势能大小相同、相位相同，均周期变化","质元达最大位移时动能为零，能量表现为势能","其他说法均不对","质元能量守恒、不随时间变"],a:1,e:"答案：选 B。大白话：驻波里动能和势能不同时最大（最大位移处全是势能）；这跟行波“Ek=Ep 时刻相等”是两回事，选择题爱考。",src:"Canvas 机械波测试3"},
+v12:{s:"振动波动",ty:"fb",q:"【清华3154】驻波 $y=2A\\cos(2\\pi x/\\lambda)\\cos\\omega t$：$x=\\lambda/12$ 处质元振动方程与速度方程？",a:"$y=\\sqrt3 A\\cos\\omega t$；$v=-\\sqrt3 A\\omega\\sin\\omega t$",e:"答案：√3A cosωt。大白话：把 x=λ/12 代进空间因子 2A cos(2π·1/12)=2A cos30°=√3A，时间因子不变。",src:"清华题库 p61"},
+v13:{s:"振动波动",ty:"fb",q:"【清华3487】驻波 $y=A\\cos(2\\pi x)\\cos(100\\pi t)$（SI）：$x_1=1/8\\,\\mathrm m$ 与 $x_2=3/8\\,\\mathrm m$ 两质元振动相位差？",a:"$\\pi$",e:"答案：π。大白话：两点之间隔着一个波节(x=1/4)→反相；没隔波节才是 0。",src:"清华题库 p61"},
+l1:{s:"相对论",ty:"calc",q:"【40题40】站台两机械手沿运动方向距 1 m，站台系同时划两道痕。车厢系测两痕间距？",a:"$L_0=\\gamma\\cdot1\\,\\mathrm m=\\frac{1}{\\sqrt{1-u^2/c^2}}\\,\\mathrm m>1\\,\\mathrm m$",e:"答案：γ×1 米，比 1 米长。大白话：刻痕相对车厢静止→车厢测的是原长；站台系“同时”在车厢系不同时，用 Δx′=γΔx。",src:"相对论课件 p5｜40题40"},
+l2:{s:"相对论",ty:"mc",q:"【清华4351】飞船头尾发光讯号，经 Δt（飞船钟）被尾部接收。飞船固有长度？",o:["$c\\Delta t$","$v\\Delta t$","$c\\Delta t\\sqrt{1-(v/c)^2}$","$c\\Delta t/\\sqrt{1-(v/c)^2}$"],a:0,e:"答案：选 A。大白话：在飞船自己看来，光走固有长度 L₀ 用 time Δt→L₀=cΔt，跟地面速度无关。",src:"清华题库 p30"},
+l3:{s:"相对论",ty:"mc",q:"【清华4352】火箭(固有长 L、对地 v₁)上的人向后端靶发相对火箭 v₂ 的子弹。火箭系测飞行时间？",o:["$L/(v_1+v_2)$","$L/v_2$","$L/(v_2-v_1)$","$L\\sqrt{1-(v_1/c)^2}/v_2$"],a:1,e:"答案：选 B。大白话：火箭系里距离就是固有长 L、速度就是 v₂；地面速度 v₁ 在这问里是干扰项。",src:"清华题库 p30"},
+l4:{s:"相对论",ty:"mc",q:"【清华8015】(1)所有惯性系对物理基本规律等价；(2)真空中光速与频率、光源运动状态无关；(3)任何惯性系中光速沿任何方向相同。正确的是：",o:["只有(1)(2)","只有(1)(3)","只有(2)(3)","三种都正确"],a:3,e:"答案：选 D。大白话：就是相对论两条基本假设+光速不变原理的推广，三句都对。",src:"清华题库 p30｜相对论课件 p2"},
+l5:{s:"相对论",ty:"fb",q:"【清华4176】粒子动能等于静止能量时，速度 v？",a:"$v=\\frac{\\sqrt3}{2}c$",e:"答案：√3/2 c≈0.87c。大白话：Ek=m₀c²→总能量 E=2m₀c²→γ=2→v=c√(1−1/4)。",src:"清华题库 p34"},
+l6:{s:"相对论",ty:"fb",q:"【清华4240】电子 0.99c：总能量？经典动能与相对论动能之比？",a:"$E=\\gamma m_0c^2\\approx5.8\\times10^{-13}\\,\\mathrm J$；比值 $\\approx0.887$",e:"答案：约 5.8×10⁻¹³ J；比约 0.89。大白话：γ=7.09；m₀c²=8.2×10⁻¹⁴ J；经典动能 ½m₀v² 除以相对论动能 (γ−1)m₀c²。",src:"清华题库 p34"},
+l7:{s:"相对论",ty:"fb",q:"【清华4734】棒静止质量 m₀、原长 l₀；沿棒长高速运动测得长 l。求 v 与动能 Ek。",a:"$v=c\\sqrt{1-(l/l_0)^2}$；$E_k=(\\gamma-1)m_0c^2$，$\\gamma=l_0/l$",e:"答案：v=c√(1−(l/l₀)²)；Ek=(γ−1)m₀c²。大白话：长度收缩反解 v；动能=总能量减静止能量。",src:"清华题库 p34"},
+l8:{s:"相对论",ty:"calc",q:"【大题模板】地面系测两事件 Δx=600 m、Δt=2 μs；飞船沿 +x 以 u=0.6c 飞。求飞船系两间隔。",a:"$\\gamma=1.25$；$\\Delta x'=300\\,\\mathrm m$；$\\Delta t'=1.0\\,\\mu\\mathrm s$",e:"答案：300 米、1.0 微秒。大白话：洛伦兹四步法：找两事件→定 S/S′ 与 u 方向→列表→代 Δx′=γ(Δx−uΔt)、Δt′=γ(Δt−uΔx/c²)；算出负号只表示先后顺序反了。",src:"缺口补题包(一)｜相对论课件 p3"},
+l9:{s:"相对论",ty:"calc",q:"【Canvas 相对论1-13·10分】A、B 两接收站距 2L₀，中点发射台向两侧发同一讯号；飞机以 v 沿连线飞行。求飞机上测两站收到讯号的时间间隔。",a:"地面系 $\\Delta t=0$、$\\Delta x=2L_0$ → $\\Delta t'=-\\frac{2\\gamma vL_0}{c^2}$，大小 $\\frac{2\\gamma vL_0}{c^2}$",e:"答案：大小 2γvL₀/c²。大白话：地面看两事件同时（中点发、等距收）；换到飞机系用洛伦兹时间变换，Δt=0 只剩 −uΔx/c² 项。老师点名“这个题目非常重要”。",src:"03 相对论1 p9"},
+l10:{s:"相对论",ty:"mc",q:"光的多普勒效应（真空中）：",o:["$\\nu=\\nu_0\\sqrt{\\frac{c+v}{c-v}}$，只取决于光源与观察者的相对速度","$\\nu=\\nu_0(1+v/c)$","与机械波多普勒公式完全相同","取决于介质运动"],a:0,e:"答案：选 A。大白话：真空光多普勒只看相对速度（谁动都一样），接近频移增大；别套机械波那套“介质+谁动”的公式。",src:"相对论课件 p8–10"},
+h1:{s:"热学概念",ty:"mc",q:"【Canvas45802-1】做功计算式 $W=\\int p\\,\\mathrm dV$ 适用于：",o:["理想气体","膨胀过程","准静态过程","任何过程"],a:2,e:"答案：选 C。大白话：只有准静态过程每时刻 p 才有定义，积分才有意义。",src:"Canvas 热学测试2"},
+h2:{s:"热学概念",ty:"mc",q:"【Canvas45802-2】关于气体的摩尔热容量，正确的是：",o:["同一种气体不同准静态过程摩尔热容相等","不同气体相同准静态过程摩尔热容必相等","同气体始末态相同则中间过程摩尔热容必相等","同一种气体的摩尔热容数值可以有无限多个"],a:3,e:"答案：选 D。大白话：摩尔热容跟过程走（等体、等压、斜线…各不相同），不是状态量，所以同气体可以有无穷多个值。",src:"Canvas 热学测试2"},
+h3:{s:"热学概念",ty:"mc",q:"【Canvas45802-3】1 mol 单原子理想气体 A→B，过程未知但两态 p、V、T 已知。可求出：",o:["气体所作的功","气体内能的变化","气体传给外界的热量","气体的质量"],a:1,e:"答案：选 B。大白话：内能只认状态（ΔE=νC_V ΔT），功和热认过程；过程未知就只有 ΔE 能算。",src:"Canvas 热学测试2"},
+h4:{s:"热学概念",ty:"mc",q:"【Canvas45803-1】吸热 Q、内能增量 ΔE、对外功 W 三者均为负的过程：",o:["等容降压","等温膨胀","绝热膨胀","等压压缩"],a:3,e:"答案：选 D。大白话：等压压缩→W<0、T 降→ΔE<0→Q=ΔE+W<0，三个一起负；其他选项至少有一个正。",src:"Canvas 热学测试3"},
+h5:{s:"热学概念",ty:"mc",q:"【Canvas45803-2】气体由 a 经①、由 a′ 经②到同一终态 b（p-V 图）。吸热关系：",o:["$Q_1<0,\\ Q_1>Q_2$","$Q_1>0,\\ Q_1>Q_2$","$Q_1<0,\\ Q_1<Q_2$","$Q_1>0,\\ Q_1<Q_2$"],a:1,e:"答案：选 B。大白话：ΔE 相同（只看始终态）；①过程曲线围的面积大→做功多→Q=ΔE+W 也大，且为正。",src:"Canvas 热学测试3"},
+h6:{s:"热学概念",ty:"mc",q:"【Canvas45805-1】关于热机和制冷机，一定正确的是：",o:["卡诺热机两热源温差越小效率越高","卡诺制冷机温差越大制冷系数越大","冷暖两用空调夏天作制冷机、冬天作热机","冬天取暖相同效果下空调比电热器省电"],a:3,e:"答案：选 D。大白话：热泵把「搬热」当「产热」，COP>1 所以省电；卡诺效率只看 T 比值不看温差；空调冬天仍是热泵不是热机。",src:"Canvas 热学测试5"},
+h7:{s:"热学概念",ty:"msq",q:"【Canvas45805-2】关于热力学第二定律，说法【错误】的是（多选）：",o:["功可以全部变为热，热不能全部变为功","气体能够自由膨胀，但不能自由压缩","热机的效率不可能等于 1","相同高低温热源间工作的可逆热机，效率可能低于卡诺效率"],a:[0,3],e:"答案：选 A、D。大白话：A 少了「不引起其他变化」的前提（等温膨胀就能把热全部变功）；D 可逆热机效率=卡诺效率，不可能更低。B、C 是正确说法。",src:"Canvas 热学测试5"},
+h8:{s:"热学概念",ty:"mc",q:"【Canvas45782-1】氢气温度不变、压强增大一倍：平均碰撞频率 Z̄ 与平均自由程 λ̄ 的变化？",o:["都增大一倍","都减为原来一半","$\\bar Z$ 增大一倍而 $\\bar\\lambda$ 减为原来一半","$\\bar Z$ 减为原来一半而 $\\bar\\lambda$ 增大一倍"],a:2,e:"答案：选 C。大白话：λ̄∝T/p→压强翻倍 λ̄ 减半；Z̄=v̄/λ，v̄ 不变→Z̄ 翻倍。老师点名考点。",src:"Canvas 分子动理论测试6"},
+h9:{s:"热学概念",ty:"mc",q:"【Canvas45782-2】封闭容器（恒容）内缓慢升温：分子平均自由程？",o:["变大","不变","变小","无法确定"],a:1,e:"答案：选 B（不变）。大白话：λ̄ 只看分子数密度 n=N/V；容器封闭、体积不变→n 不变→λ̄ 不变。定容陷阱，与上一题对照着记。",src:"Canvas 分子动理论测试6"},
+h10:{s:"热学概念",ty:"mc",q:"【清华4101】理想气体内能 E 随体积 V 变化为过原点直线 AB：过程是？",o:["等压","等体","等温","绝热"],a:0,e:"答案：选 A。大白话：E∝T，E-V 过原点直线→T∝V→p 不变（pV=νRT）。",src:"清华题库 p71"},
+h11:{s:"热学概念",ty:"mc",q:"【清华4143】“理想气体与单一热源接触等温膨胀，吸热全部用来对外做功”——评论正确的是：",o:["不违反第一定律，违反第二定律","违反第二定律，不违反第一定律","两者都不违反","两者都违反"],a:2,e:"答案：选 C。大白话：第二定律(Kelvin 表述)禁的是「循环动作」里把热全变功；单次等温膨胀引起了其他变化（体积变大），不违反。",src:"清华题库 p71"},
+h12:{s:"热学概念",ty:"mc",q:"【Canvas45778-1】温度压强相同的氦气和氧气：平均动能 ε̄ 与平均平动动能的关系？",o:["都相等","平均动能相等、平动不等","平动相等、平均动能不等","都不相等"],a:2,e:"答案：选 C。大白话：平动动能只认温度(3/2 kT)所以相等；平均动能还含转动自由度，双原子 i=5、单原子 i=3，不等。",src:"Canvas 分子动理论作业2"},
+h13:{s:"热学概念",ty:"mc",q:"【Canvas45778-2】标准状态下氧气与氦气体积比 1/2：内能比 E₁/E₂？",o:["3/10","1/2","5/6","5/3"],a:2,e:"答案：选 C（5/6）。大白话：同 pT→ν 比=V 比=1/2；E=ν·(i/2)RT→(½·5)/(1·3)=5/6。",src:"Canvas 分子动理论作业2"},
+h14:{s:"热学概念",ty:"mc",q:"【Canvas45778-3】E-V 图为过原点直线：过程是？",o:["等体","等压","等温","绝热"],a:1,e:"答案：选 B。大白话：同 4101：E∝T∝V→等压。",src:"Canvas 分子动理论作业2"},
+h15:{s:"热学概念",ty:"mc",q:"【Canvas45778-4】体积不变升温：λ̄ 与 Z̄？",o:["λ̄ 减、Z̄ 增","λ̄ 增、Z̄ 减","都增大","λ̄ 不变、Z̄ 增"],a:3,e:"答案：选 D。大白话：定容 n 不变→λ̄ 不变；v̄∝√T 增→Z̄ 增。",src:"Canvas 分子动理论作业2"},
+h16:{s:"热学概念",ty:"mc",q:"【Canvas45778-5】绝热自由膨胀体积加倍：T 与 λ̄？",o:["$T_1=T_2,\\ \\bar\\lambda_2=\\bar\\lambda_1$","$T_1=T_2,\\ \\bar\\lambda_1=\\bar\\lambda_2/2$","$T_1=2T_2,\\ \\bar\\lambda_2=\\bar\\lambda_1$","$T_1=2T_2,\\ \\bar\\lambda_2=\\bar\\lambda_1/2$"],a:1,e:"答案：选 B。大白话：自由膨胀不做热不功→T 不变；体积加倍 n 减半→λ̄ 加倍（所以 λ̄₁=λ̄₂/2）。",src:"Canvas 分子动理论作业2"},
+h17:{s:"热学概念",ty:"mc",q:"【Canvas45778-6】恒压升温：Z̄ 与 λ̄？",o:["Z̄ 增、λ̄ 减","Z̄ 减、λ̄ 增","Z̄ 增、λ̄ 不变","Z̄ 增、λ̄ 增"],a:1,e:"答案：选 B。大白话：恒压升温 n=p/kT 减→λ̄ 增；Z̄=v̄/λ∝√T/T 减。",src:"Canvas 分子动理论作业2"},
+h18:{s:"热学概念",ty:"mc",q:"【Canvas45778-7】263 K 过冷水凝结成 263 K 的冰：系统熵变？",o:["$\\Delta S<0$","$\\Delta S>0$","$\\Delta S=0$","无法确定"],a:0,e:"答案：选 A。大白话：液变固有序度增加→系统熵减；注意问的是系统（环境总熵仍增，过程仍不可逆）。",src:"Canvas 分子动理论作业2"},
+h19:{s:"热学概念",ty:"fb",q:"【Canvas45778-8】1 mol O₂（刚性双原子）27°C：内能、平均平动动能、平均总动能？",a:"$6.23\\times10^3\\,\\mathrm J$；$6.21\\times10^{-21}\\,\\mathrm J$；$1.04\\times10^{-20}\\,\\mathrm J$",e:"答案：6.23×10³ J；6.21×10⁻²¹ J；1.04×10⁻²⁰ J。大白话：内能 ν(5/2)RT；平动 (3/2)kT；总动能 (5/2)kT。",src:"Canvas 作业2"},
+h20:{s:"热学概念",ty:"fb",q:"【Canvas45778-9】氩气定体比热 c_V=0.314 kJ/(kg·K)：求氩原子质量。",a:"$6.59\\times10^{-26}\\,\\mathrm{kg}$",e:"答案：6.59×10⁻²⁶ kg。大白话：c_V=(i/2)R/M 解出 M≈40 g/mol；再除阿伏伽德罗常数得单个原子质量。",src:"Canvas 作业2"},
+h21:{s:"热学概念",ty:"fb",q:"【Canvas45778-10】等体升温 T×2，再等压膨胀 V×2：λ̄ 变为原来的几倍？",a:"2 倍",e:"答案：2 倍。大白话：第一步定容 λ̄ 不变；第二步等压 V 加倍→n 减半→λ̄ 加倍。",src:"Canvas 作业2"},
+h22:{s:"热学概念",ty:"fb",q:"【Canvas45778-11】273 K、p=1.013×10³ Pa、ρ=1.24×10⁻² kg/m³：摩尔质量 M？单位体积分子平动动能？",a:"$27.8\\,\\mathrm{g/mol}$；$1520\\,\\mathrm{J/m^3}$",e:"答案：27.8 g/mol；1520 J/m³。大白话：M=ρRT/p；单位体积平动动能=n·(3/2)kT=3p/2。",src:"Canvas 作业2"},
+h23:{s:"热学概念",ty:"fb",q:"【Canvas45778-12】第二定律统计意义：一切实际过程向着____方向进行；宏观上都是____的。",a:"熵增（状态几率增大）；不可逆",e:"答案：熵增；不可逆。大白话：实际过程总朝分子几率大（混乱度大）的方向走，回不去。",src:"Canvas 作业2"},
+c1:{s:"热学计算",ty:"calc",q:"【40题37】氧气 ν=1 mol(i=5) 斯特林循环：T₁=300 K、T₂=200 K 等温，两段等体，V₂=2V₁。(1) 正循环效率？(2) 逆循环制冷系数？",a:"$\\eta\\approx15\\%$；$e\\approx5.61$（课件印 5.67）",e:"答案：η≈15%、e≈5.6。大白话：四段分别算 Q：等温 νRT ln2、等体 ν(5/2)RΔT；η=1−Q放/Q吸≈15%；逆循环 e=Q₂/(Q₁−Q₂)≈5.6。绝不可套卡诺 33%——老师明说大题非卡诺。",src:"热学课件 p28–29 例6｜40题37"},
+c2:{s:"热学计算",ty:"calc",q:"【40题38】N 粒子速率分布 f(v)=C (0<v<v₀)、0 (v>v₀)。求 C、v̄、√(v²̄)；再求 0<v<v₀/2 区间的条件平均速率。",a:"$C=1/v_0$；$\\bar v=v_0/2$；$\\sqrt{\\overline{v^2}}=v_0/\\sqrt3$；区间平均 $v_0/4$",e:"答案：C=1/v₀、v̄=v₀/2、方均根 v₀/√3；区间平均 v₀/4。大白话：归一化=曲线下面积=1；平均值=∫vf dv；区间平均的分母是区间概率(1/2)，别漏除。老师直播「速率分布一定会考」。",src:"热学课件 p37–38 例5｜40题38"},
+c3:{s:"热学计算",ty:"calc",q:"【40题39(1)】1 mol 单原子气体 A(p₀,V₀) 准静态压缩到 B(8p₀, V₀/4)，每个微元 δW/δQ=β 常量。求 β。（(2) 熵变 B 不考）",a:"$\\beta=4$（对应 $pV^{3/2}=$ 常量）；$W=-2p_0V_0$、$Q=-0.5p_0V_0$",e:"答案：β=4。大白话：δW=βδQ 且 δQ=dE+δW→(1−β)dE=(β−1)δW？整理得多方过程 pV^n 常量，n=3/2→β 与 n 关系解出 4；压缩外界做功 W=−2p₀V₀、Q 自洽即可。",src:"热学课件 p45–46｜40题39(1)"},
+c4:{s:"热学计算",ty:"calc",q:"【Canvas45778-13】273 K、p=1.013×10³ Pa、ρ=1.24×10⁻² kg/m³。(1) 方均根速率；(2) M 并判断气体；(3) 单位体积分子平动动能；(4) 0.4 mol 内能。",a:"(1) $\\approx496\\,\\mathrm{m/s}$；(2) $27.8\\,\\mathrm{g/mol}\\to$ 氮气；(3) $1520\\,\\mathrm{J/m^3}$；(4) $\\approx2.27\\times10^3\\,\\mathrm J$",e:"答案：496 m/s；氮气；1520 J/m³；约 2270 J。大白话：v_rms=√(3p/ρ)；M=ρRT/p≈28→N₂；平动动能=3p/2；内能 ν(5/2)RT（双原子）。",src:"Canvas 作业2"},
+c5:{s:"热学计算",ty:"calc",q:"【Canvas45778-14】房间 5×3×3 m、20°C，空气 ρ=1.29 kg/m³、M=29×10⁻³ kg/mol、刚性双原子。(1) 分子热运动平均平动动能总和；(2) 恒容升温 1 K 内能变化；(3) 方均根速率增加量。",a:"(1) $\\approx7.3\\times10^6\\,\\mathrm J$；(2) $\\approx4.2\\times10^4\\,\\mathrm J$；(3) $\\approx0.86\\,\\mathrm{m/s}$",e:"答案：7.3×10⁶ J；4.2×10⁴ J；0.86 m/s。大白话：先算摩尔数 ν=ρV/M≈2000 mol；平动总和=(3/2)νRT；ΔE=ν(5/2)R·1；v_rms 微增 dv=(3R/M)/(2v_rms)·dT。",src:"Canvas 作业2"},
+c6:{s:"热学计算",ty:"calc",q:"【清华4587】理想气体沿斜直线 abc 从 a 到 c。求对外功 W、内能增量 ΔE、吸热 Q。",a:"$W=405.2\\,\\mathrm J$；$\\Delta E=0$；$Q=405.2\\,\\mathrm J$",e:"答案：W=405.2 J、ΔE=0、Q=405.2 J。大白话：斜线过程 W=梯形面积；首末 pV 相等→同温→ΔE=0；热一律 Q=ΔE+W。专治「斜线过程」考点。",src:"清华题库 p80｜详解 p342"},
+c7:{s:"热学计算",ty:"calc",q:"【清华5347】1 mol N₂(27°C, 1 atm)：等压膨胀到 2V → 等体升压到 2 atm → 等温膨胀到 1 atm。求全程 W、Q、ΔE。",a:"$W\\approx9.41\\times10^3\\,\\mathrm J$；$\\Delta E\\approx1.87\\times10^4\\,\\mathrm J$；$Q\\approx2.81\\times10^4\\,\\mathrm J$",e:"答案：W≈9.41×10³、ΔE≈1.87×10⁴、Q≈2.81×10⁴ J。大白话：三段混合过程先推各状态温度，分段算 W 和 Q 再求和；ΔE 只看始终态温度差。",src:"清华题库 p80｜详解 p342–343"},
+c8:{s:"热学计算",ty:"fb",q:"补缺口·复摆：长 L 质量 m 的均匀细棒绕端点水平轴小角度摆。求 ω 与 T。",a:"$\\omega=\\sqrt{3g/2L}$；$T=2\\pi\\sqrt{2L/3g}$",e:"答案：ω=√(3g/2L)、T=2π√(2L/3g)。大白话：复摆公式 ω=√(mgh/I_O)，棒绕端点 I=⅓mL²、h=L/2→等效摆长 2L/3。老师直播点名「复摆怎么计算」。",src:"缺口补题包(二)"},
+c9:{s:"热学计算",ty:"fb",q:"补缺口·拍：256 Hz 与 260 Hz 两音叉同发。拍频与拍周期？",a:"$\\nu_{拍}=4\\,\\mathrm{Hz}$；$T_{拍}=0.25\\,\\mathrm s$",e:"答案：4 Hz、0.25 s。大白话：拍频=|ν₁−ν₂|，不除 2；振幅包络强弱变化就是这个频率。",src:"缺口补题包(二)｜课件 p16–17"},
+c10:{s:"热学计算",ty:"fb",q:"补缺口·能流：行波中质元能量特点？平均能流密度公式？振幅加倍声强级增加多少？",a:"$E_k=E_p$ 时刻相等、机械能不守恒；$I=\\frac12\\rho A^2\\omega^2 u$；增加 $\\approx6\\,\\mathrm{dB}$",e:"答案：Ek=Ep 时刻相等但机械能不守恒；I=½ρA²ω²u；+6 dB。大白话：行波质元不断「过手」能量所以不守恒；I∝A²→4 倍→10lg4≈6 dB。老师提醒「别当偏字跳过」。",src:"缺口补题包(二)｜课件 p30–31"},
+};
+const STEPS = {
+m1:{think:"先由参数方程消去 $t$ 得轨道；速度、加速度分别是位矢的一阶、二阶导数；垂直即 $\\vec r\\cdot\\vec v=0$。",steps:["由 $x=2t$ 得 $t=x/2$，代入 $y=19-2t^2$，得 $y=19-x^2/2$。","$\\vec v=\\dot{\\vec r}=(2,-4t)$，$\\vec a=\\dot{\\vec v}=(0,-4)$。$t=2$ 时 $\\vec r=(4,11)$，$\\vec v=(2,-8)$，$\\vec a=(0,-4)$。","垂直条件 $\\vec r\\cdot\\vec v=2t\\cdot2+(19-2t^2)(-4t)=8t(t^2-9)=0$，得 $t=0$ 或 $t=3\\,\\mathrm s$。"],formulas:["$\\vec v=\\frac{d\\vec r}{dt}$","$\\vec a=\\frac{d\\vec v}{dt}$","$\\vec r\\cdot\\vec v=0$"]},
+m2:{think:"用必量代换 $a=v\\frac{dv}{dx}$ 把对时间的方程变成对位置的方程，再分离变量积分。",steps:["$a=\\frac{dv}{dt}=\\frac{dv}{dx}\\frac{dx}{dt}=v\\frac{dv}{dx}=-10v$。","速度未减到零时约去 $v$：$\\frac{dv}{dx}=-10$。","两边积分 $\\int_{100}^{0}dv=\\int_0^x -10\\,dx$，得 $x=10\\,\\mathrm m$。"],formulas:["$a=v\\frac{dv}{dx}$","$\\int dv=\\int a\\,dx$"]},
+m3:{think:"抛体全程加速度都是 $g$，把它分解到切向和法向；法向加速度 $a_n=v^2/\\rho$。",steps:["A 点：速度沿仰角 $\\alpha$，$a_\\tau=-g\\sin\\alpha$，$a_n=g\\cos\\alpha$，$\\rho=v_0^2/(g\\cos\\alpha)$。","B 点最高点：速度水平，$a_\\tau=0$，$a_n=g$，$\\rho=v_0^2\\cos^2\\alpha/g$。","C 点与 A 点速率相同、方向斜向下，$a_\\tau=+g\\sin\\alpha$，$a_n=g\\cos\\alpha$，$\\rho=v_0^2/(g\\cos\\alpha)$。"],formulas:["$a_n=\\frac{v^2}{\\rho}$","$\\rho=\\frac{v^2}{a_n}$","$a_n=g\\cos\\theta$"]},
+m4:{think:"从地面到无穷远用机械能守恒，最小初速度对应末速度为零。",steps:["取无穷远势能为零，地面引力势能 $-GMm/R=-mgR$。","机械能守恒：$\\frac12mv_0^2-mgR=0$。","$v_0=\\sqrt{2gR}=\\sqrt{2\\times9.8\\times6.378\\times10^6}\\approx1.12\\times10^4\\,\\mathrm{m/s}=11.2\\,\\mathrm{km/s}$。"],formulas:["$E_k+E_p=\\text{常量}$","$v_0=\\sqrt{2gR}$"]},
+m5:{think:"取向下为正，列牛顿第二定律得到一阶微分方程，分离变量积分。",steps:["$mg-B-kv=m\\frac{dv}{dt}$。","分离变量：$\\frac{m\\,dv}{mg-B-kv}=dt$，初速为零积分得 $v(t)=\\frac{mg-B}{k}(1-e^{-kt/m})$。","$t\\to\\infty$ 时 $v_T=\\frac{mg-B}{k}$；阻力随速度增大，加速度减小，最终三力平衡匀速。"],formulas:["$mg-B-kv=m\\frac{dv}{dt}$","$v_T=\\frac{mg-B}{k}$"]},
+m7:{think:"在电梯参考系中加惯性力，等效重力加速度 $g'=g+a$，直接套阿特伍德机结果。",steps:["电梯向上加速，惯性力向下，等效重力加速度 $g'=g+a$。","$m_1(g+a)-T=m_1a_r$，$T-m_2(g+a)=m_2a_r$。","联立得 $a_r=\\frac{(m_1-m_2)(g+a)}{m_1+m_2}$，$T=\\frac{2m_1m_2(g+a)}{m_1+m_2}$。"],formulas:["$g'=g+a$","$a_r=\\frac{(m_1-m_2)g'}{m_1+m_2}$","$T=\\frac{2m_1m_2g'}{m_1+m_2}$"]},
+m10:{think:"力是时间的函数，不能直接用 $W=Fx$；用 $dx=v\\,dt$ 把功换成对时间积分。",steps:["$a=F/m=3t$，$v=\\int_0^t 3t'\\,dt'=1.5t^2$。","$W=\\int_0^2 F\\,dx=\\int_0^2 6t\\cdot1.5t^2\\,dt=\\int_0^2 9t^3\\,dt=36\\,\\mathrm J$。","核对：$v(2)=6\\,\\mathrm{m/s}$，$\\frac12mv^2=36\\,\\mathrm J$。"],formulas:["$W=\\int F\\,dx=\\int Fv\\,dt$","$v=\\int a\\,dt$"]},
+m12:{think:"最远处速度为零；用功能原理，恒力做功等于弹性势能增加加摩擦生热。",steps:["设最远位移为 $x$，该点 $v=0$。","$Fx=\\frac12kx^2+\\mu mgx$，解得 $x=\\frac{2(F-\\mu mg)}{k}$（舍去 $x=0$）。","$E_p=\\frac12kx^2=\\frac{2(F-\\mu mg)^2}{k}$。"],formulas:["$W_F=W_{\\text{弹}}+W_f$","$E_p=\\frac12kx^2$"]},
+r4:{think:"挖补法：把不规则板看成“大块减小块”，每块用面密度乘几何量；小孔要平行轴移轴。",steps:["甲：外圆盘减小圆盘：$J_甲=\\frac12\\sigma\\pi R_1^4-\\frac12\\sigma\\pi R_2^4=\\frac12\\sigma\\pi(R_1^4-R_2^4)$。","乙：小孔半径 $R/2$，质量 $m_孔=\\frac14\\sigma\\pi R^2$，孔心到 O 距离 $R/2$。","小孔对 O：$J_孔=\\frac12m_孔(R/2)^2+m_孔(R/2)^2=\\frac38m_孔R^2=\\frac{3}{32}\\sigma\\pi R^4$。","$J_乙=\\frac12\\sigma\\pi R^4-J_孔=\\frac{13}{32}\\pi\\sigma R^4$。"],formulas:["$J=\\frac12mR^2$","$J=J_C+md^2$"]},
+r6:{think:"滑轮有质量，两侧张力不等；分别对重物列牛顿方程、对滑轮列转动定律，再用绳不滑动连接。",steps:["重物：$mg-T=ma$。","滑轮：$TR=J\\beta=\\frac12MR^2\\cdot\\frac aR$，所以 $T=\\frac12Ma$。","$a=\\frac{mg}{m+M/2}=\\frac{8\\times10}{8+8}=5\\,\\mathrm{m/s^2}$。","$h=\\frac12at^2=2.5\\,\\mathrm m$，$T=\\frac12\\times16\\times5=40\\,\\mathrm N$。"],formulas:["$mg-T=ma$","$TR=J\\beta$","$a=R\\beta$"]},
+r7:{think:"释放瞬间角速度为零，只能用转动定律求角加速度；再用质心运动定理求支点力。",steps:["$J_A=\\frac13ml^2$，重力矩 $M=mg\\frac l2$，$\\beta=\\frac{M}{J_A}=\\frac{3g}{2l}$。","质心加速度 $a_C=\\beta\\frac l2=\\frac34g$（向下）。","$mg-F=ma_C$，得 $F=\\frac14mg$，方向向上。"],formulas:["$M=J\\beta$","$a_C=\\beta\\frac l2$","$mg-F=ma_C$"]},
+r8:{think:"摩擦力矩不能当作集中在边缘；取半径 $r$ 宽 $dr$ 的细环，积分求总摩擦力矩。",steps:["$dm=\\frac{m}{\\pi R^2}2\\pi r\\,dr=\\frac{2m}{R^2}r\\,dr$。","$M_f=\\int_0^R r\\cdot\\mu g\\,dm=\\int_0^R\\frac{2\\mu mg}{R^2}r^2dr=\\frac23\\mu mgR$。","$\\beta=\\frac{M_f}{J}=\\frac{\\frac23\\mu mgR}{\\frac12mR^2}=\\frac{4\\mu g}{3R}$。","$t=\\frac{\\omega_0}{\\beta}=\\frac{3R\\omega_0}{4\\mu g}$。"],formulas:["$M_f=\\int r\\,dF_f$","$M=J\\beta$","$t=\\frac{\\omega_0}{\\beta}$"]},
+r9:{think:"人与转台系统对轴角动量守恒；再用人相对转台走一周的几何条件。",steps:["初始静止，$0=J_台\\omega_台+mR^2\\omega_人$（取相反方向）。","相对转角一周：$\\theta_人+\\phi_台=2\\pi$。","解得 $\\theta_人=\\frac{2\\pi m_0}{m_0+2m}$，$\\phi_台=\\frac{4\\pi m}{m_0+2m}$，方向相反。"],formulas:["$L=J\\omega=\\text{常量}$","$J_台=\\frac12m_0R^2$","$J_人=mR^2$"]},
+r12:{think:"弹性碰撞：对 O 轴角动量守恒，同时机械能守恒；注意棒全长 $2l$，$J_O=\\frac13Ml^2$。",steps:["$J_O=\\frac1{12}M(2l)^2=\\frac13Ml^2$。","角动量：$mul=J_O\\omega-mvl$。","机械能：$\\frac12mu^2=\\frac12mv^2+\\frac12J_O\\omega^2$。","联立得 $v=u\\frac{M-3m}{M+3m}$，$\\omega=\\frac{6mu}{(M+3m)l}$。"],formulas:["$L=J\\omega$","$\\frac12mu^2=\\frac12mv^2+\\frac12J\\omega^2$"]},
+r13:{think:"分两段：子弹嵌入瞬间对 O 角动量守恒（机械能不守恒）；随后杆+子弹上摆，机械能守恒。",steps:["碰瞬：$mva=(\\frac13Ml^2+ma^2)\\omega$。","上摆：$\\frac12(\\frac13Ml^2+ma^2)\\omega^2=(mga+Mg\\frac l2)(1-\\cos30^\\circ)$。","消去 $\\omega$：$v=\\frac1{ma}\\sqrt{\\frac g6(2-\\sqrt3)(Ml+2ma)(Ml^2+3ma^2)}$。"],formulas:["$L=J\\omega$","$E_k+E_p=\\text{常量}$","$1-\\cos30^\\circ=\\frac{2-\\sqrt3}{2}$"]},
+v2:{think:"沿碗内切向列牛顿第二定律，支持力沿法向无切向分量；小角度近似后为简谐。",steps:["$mR\\ddot\\theta=-mg\\sin\\theta$，即 $\\ddot\\theta+\\frac gR\\sin\\theta=0$。","小角度 $\\sin\\theta\\approx\\theta$，得 $\\ddot\\theta+\\frac gR\\theta=0$。","$\\omega=\\sqrt{g/R}$，$T=2\\pi\\sqrt{R/g}$。"],formulas:["$\\ddot\\theta+\\omega^2\\theta=0$","$T=2\\pi\\sqrt{R/g}$"]},
+v4:{think:"偏离平衡位置 x 时多排开体积，浮力增量提供线性回复力。",steps:["平衡时 $mg=\\rho gV_0$。","下移 x，多排开 $\\Delta V=\\frac{\\pi d^2}{4}x$，回复力 $F=-\\rho g\\Delta V=-\\frac{\\pi d^2\\rho g}{4}x$。","$m\\ddot x=-\\frac{\\pi d^2\\rho g}{4}x$，$\\omega=\\frac d2\\sqrt{\\frac{\\pi\\rho g}{m}}$，$T=\\frac4d\\sqrt{\\frac{\\pi m}{\\rho g}}$。"],formulas:["$F=-kx$","$T=2\\pi\\sqrt{m/k}$"]},
+v6:{think:"由两时刻波形平移定波速；$T>1\\,\\mathrm s$ 排除多走整数个波长；再由 $t=0$ 原点振动方向定初相。",steps:["读图 $A=0.01\\,\\mathrm m$，$\\lambda=0.04\\,\\mathrm m$；$0.5\\,\\mathrm s$ 平移 $0.01\\,\\mathrm m$，$u=0.02\\,\\mathrm{m/s}$。","$T=\\lambda/u=2\\,\\mathrm s$，$\\omega=2\\pi/T=\\pi\\,\\mathrm{rad/s}$。","$t=0$ 原点 $y=0$ 且向负方向运动，得初相 $\\pi/2$；$y=0.01\\cos[\\pi(t-x/0.02)+\\pi/2]$。","$x=0.01\\,\\mathrm m$ 代入得 $y_A=0.01\\cos\\pi t$。"],formulas:["$y=A\\cos[\\omega(t-x/u)+\\varphi]$","$u=\\lambda/T$"]},
+v7:{think:"相邻干涉静止点间距为半波长；再列相位差条件求两源初相差。",steps:["$x_2-x_1=3\\,\\mathrm m=\\lambda/2$，所以 $\\lambda=6\\,\\mathrm m$。","静止点相位差 $(2k+1)\\pi$；两式相减得相邻静止点间隔对应 $\\lambda/2$。","代回得 $\\varphi_2-\\varphi_1=(2k+5)\\pi$，最小为 $\\pi$。"],formulas:["$\\Delta\\varphi=(\\varphi_2-\\varphi_1)-\\frac{2\\pi}{\\lambda}(r_2-r_1)$","$\\Delta\\varphi=(2k+1)\\pi$"]},
+v8:{think:"驻波由两列同幅同频反向波叠加；已知 $x=0$ 为波节，则两波在该点始终反相。",steps:["另一列波沿 $-x$ 传播，只需把 $y_1$ 中 $x$ 项变号：$y_2=A\\cos[2\\pi(t/0.02+x/20)+\\varphi_2]$。","$x=0$ 为波节要求 $\\varphi_2-\\varphi_1=(2k+1)\\pi$。","取 $\\varphi_1=\\pi/3$，得 $\\varphi_2=4\\pi/3$（或 $-2\\pi/3$）。"],formulas:["$y_2=A\\cos[\\omega(t+x/u)+\\varphi_2]$","$\\varphi_2-\\varphi_1=(2k+1)\\pi$"]},
+v9:{think:"机械波多普勒公式，先判断相互接近还是远离，再代符号。",steps:["甲靠近前方静止观察者：$\\nu'=\\frac{u}{u-v_s}\\nu=\\frac{340}{320}\\times500\\approx531\\,\\mathrm{Hz}$。","甲远离后方静止观察者：$\\nu'=\\frac{340}{340+20}\\times500\\approx472\\,\\mathrm{Hz}$。","乙驶近：$\\nu'=\\frac{340+10}{340-20}\\times500\\approx547\\,\\mathrm{Hz}$；驶离：$\\nu'=\\frac{340-10}{340+20}\\times500\\approx458\\,\\mathrm{Hz}$。"],formulas:["$\\nu'=\\frac{u+v_o}{u-v_s}\\nu$"]},
+l1:{think:"刻痕相对车厢静止，所以车厢系测得的是原长；站台系同时刻痕，对应车厢系不同时。用洛伦兹变换 $\\Delta x'=\\gamma(\\Delta x-u\\Delta t)$，站台系 $\\Delta t=0$。",steps:["站台系 $\\Delta x=1\\,\\mathrm m$，$\\Delta t=0$。","$\\Delta x'=\\gamma(\\Delta x-u\\Delta t)=\\gamma\\cdot1\\,\\mathrm m=\\frac1{\\sqrt{1-u^2/c^2}}\\,\\mathrm m$。","结果大于 1 m，即车厢系测得的原长。"],formulas:["$\\Delta x'=\\gamma(\\Delta x-u\\Delta t)$","$\\gamma=\\frac1{\\sqrt{1-u^2/c^2}}$"]},
+l8:{think:"洛伦兹变换四步法：找两个事件→定 $S/S'$ 和 $u$ 方向→列 $\\Delta x,\\Delta t,\\Delta x',\\Delta t'$→代公式。",steps:["$u=0.6c$，$\\gamma=1/\\sqrt{1-0.36}=1.25$。","$\\Delta x'=\\gamma(\\Delta x-u\\Delta t)=1.25(600-1.8\\times10^8\\times2\\times10^{-6})=300\\,\\mathrm m$。","$\\Delta t'=\\gamma(\\Delta t-u\\Delta x/c^2)=1.25(2\\times10^{-6}-1.2\\times10^{-6})=1.0\\,\\mu\\mathrm s$。"],formulas:["$\\Delta x'=\\gamma(\\Delta x-u\\Delta t)$","$\\Delta t'=\\gamma(\\Delta t-u\\Delta x/c^2)$"]},
+l9:{think:"地面系两接收站同时收到讯号：$\\Delta t=0$，$\\Delta x=2L_0$；换到飞机系用洛伦兹时间变换。",steps:["取 A、B 两站收到讯号为两个事件，地面系 $\\Delta x=2L_0$，$\\Delta t=0$。","$\\Delta t'=\\gamma(\\Delta t-u\\Delta x/c^2)=-\\frac{2\\gamma vL_0}{c^2}$。","时间间隔大小为 $\\frac{2\\gamma vL_0}{c^2}$，负号只表示先后顺序。"],formulas:["$\\Delta t'=\\gamma(\\Delta t-u\\Delta x/c^2)$","$\\gamma=\\frac1{\\sqrt{1-v^2/c^2}}$"]},
+c1:{think:"斯特林循环由两段等温和两段等体组成；分别算四段 $Q$，吸热求和、放热取绝对值求和，再代效率/制冷系数。",steps:["AB 等温膨胀：$Q_{AB}=\\nu RT_1\\ln2$（吸）；BC 等体降温：$Q_{BC}=-\\frac52\\nu R(T_1-T_2)$（放）。","CD 等温压缩：$Q_{CD}=-\\nu RT_2\\ln2$（放）；DA 等体升温：$Q_{DA}=\\frac52\\nu R(T_1-T_2)$（吸）。","$\\eta=1-\\frac{\\frac52(T_1-T_2)+T_2\\ln2}{\\frac52(T_1-T_2)+T_1\\ln2}\\approx15\\%$。","逆循环 $e=\\frac{Q_2}{Q_1-Q_2}\\approx5.61$（课件印 5.67）。"],formulas:["$\\eta=1-\\frac{Q_{\\text{放}}}{Q_{\\text{吸}}}$","$e=\\frac{Q_{\\text{吸}}}{Q_{\\text{放}}-Q_{\\text{吸}}}$","$Q_{\\text{等温}}=\\nu RT\\ln\\frac{V_2}{V_1}$"]},
+c2:{think:"归一化定 $C$，再按定义积分求 $\\bar v$、$\\sqrt{\\overline{v^2}}$；区间平均要除以区间概率。",steps:["$\\int_0^{v_0}C\\,dv=Cv_0=1\\Rightarrow C=1/v_0$。","$\\bar v=\\int_0^{v_0}vC\\,dv=\\frac{v_0}{2}$，$\\overline{v^2}=\\int_0^{v_0}v^2C\\,dv=\\frac{v_0^2}{3}$，$v_{rms}=v_0/\\sqrt3$。","区间 $0<v<v_0/2$ 条件平均：$\\frac{\\int_0^{v_0/2}vC\\,dv}{\\int_0^{v_0/2}C\\,dv}=\\frac{v_0}{4}$。"],formulas:["$\\int_0^\\infty f(v)dv=1$","$\\bar v=\\int vf(v)dv$","$\\overline{\\varphi}_{[v_1,v_2]}=\\frac{\\int_{v_1}^{v_2}\\varphi f\\,dv}{\\int_{v_1}^{v_2}f\\,dv}$"]},
+c3:{think:"由 $\\delta W/\\delta Q=\\beta$ 与热一律 $\\delta Q=dE+\\delta W$ 联立，得到 $\\delta W$ 与 $dE$ 的比例关系，再积分求 $\\beta$。",steps:["单原子 $E=\\frac32pV$，$dE=\\frac32(p\\,dV+V\\,dp)$。","由 $\\delta W=\\beta\\delta Q=\\beta(dE+\\delta W)$，得 $(1-\\beta)\\delta W=\\beta\\,dE$。","过程 $pV^{3/2}=$ 常量，积分得 $W=-2p_0V_0$、$Q=-0.5p_0V_0$，故 $\\beta=W/Q=4$。"],formulas:["$\\delta Q=dE+\\delta W$","$E=\\frac32pV$","$pV^n=\\text{常量}$"]},
+c4:{think:"由 $p=\\frac13\\rho\\overline{v^2}$ 求方均根速率；由 $M=\\rho RT/p$ 判断气体；平动动能密度 $=3p/2$；内能 $=\\nu\\frac52RT$。",steps:["$v_{rms}=\\sqrt{\\frac{3p}{\\rho}}=\\sqrt{\\frac{3\\times1.013\\times10^3}{1.24\\times10^{-2}}}\\approx496\\,\\mathrm{m/s}$。","$M=\\frac{\\rho RT}{p}\\approx27.8\\,\\mathrm{g/mol}$，判断为 $N_2$。","单位体积平动动能 $=\\frac32p\\approx1520\\,\\mathrm{J/m^3}$。","$E=\\nu\\frac52RT=0.4\\times2.5\\times8.31\\times273\\approx2.27\\times10^3\\,\\mathrm J$。"],formulas:["$p=\\frac13\\rho\\overline{v^2}$","$M=\\frac{\\rho RT}{p}$","$E=\\nu\\frac i2RT$"]},
+c6:{think:"斜线过程功为 $p-V$ 图梯形面积；初末 $pV$ 相等则同温，$\\Delta E=0$；热一律求 $Q$。",steps:["$W=$ 梯形面积 $=405.2\\,\\mathrm J$。","初末 $p_aV_a=p_cV_c$，所以 $T_a=T_c$，$\\Delta E=0$。","$Q=\\Delta E+W=405.2\\,\\mathrm J$。"],formulas:["$W=\\int p\\,dV$","$Q=\\Delta E+W$","$pV=\\nu RT$"]},
+c7:{think:"三段混合过程：先确定各段初末状态温度，再分段算功和热，最后求和；$\\Delta E$ 只看总初末温度差。",steps:["等压膨胀到 $2V$：$W_1=p\\Delta V=RT_1$，$Q_1=\\frac72RT_1$。","等体升压到 $2p$：$W_2=0$，$Q_2=\\frac52R\\Delta T$；等温膨胀到 $p$：$W_3=Q_3=RT\\ln2$。","各段求和得 $W\\approx9.41\\times10^3\\,\\mathrm J$，$\\Delta E\\approx1.87\\times10^4\\,\\mathrm J$，$Q\\approx2.81\\times10^4\\,\\mathrm J$。"],formulas:["$W=p\\Delta V$","$Q=\\Delta E+W$","$W_{等温}=\\nu RT\\ln\\frac{V_2}{V_1}$"]},
+e13:{think:"水平方向动量守恒；上升最大高度时物体与车共速；离开时再用一次动量守恒和机械能守恒。",steps:["最高点共速：$mv_0=(M+m)V$，$h=\\frac{Mv_0^2}{2g(M+m)}$。","离开时：$mv_0=mv+MV$，$\\frac12mv_0^2=\\frac12mv^2+\\frac12MV^2$。","解得 $v=\\frac{m-M}{m+M}v_0$，$V=\\frac{2m}{m+M}v_0$。"],formulas:["$p=\\text{常量}$","$E_k+E_p=\\text{常量}$"]}
+};
+const ids = a => a.split(" ");
+const SETS = [
+  {id:"S1", n:"专项1 力学", desc:"运动学、牛顿定律、动量与能量 · 16 题", ids:ids("m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16")},
+  {id:"S2", n:"专项2 刚体", desc:"转动惯量、定轴转动、角动量守恒 · 16 题", ids:ids("r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16")},
+  {id:"S3", n:"专项3 振动波动", desc:"简谐振动、机械波、驻波、多普勒 · 27 题", ids:ids("v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27")},
+  {id:"S4", n:"专项4 相对论", desc:"洛伦兹变换、时间延缓、质能关系 · 11 题", ids:ids("l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11")},
+  {id:"S5", n:"专项5 热学概念", desc:"气体动理论、热力学概念与过程判断 · 27 题", ids:ids("h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27")},
+  {id:"S6", n:"专项6 热学计算", desc:"循环、速率分布、复摆、拍与能流密度 · 11 题", ids:ids("c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11")},
+  {id:"S7", n:"专项7 综合补漏", desc:"力学、刚体、振动波动综合补漏 · 13 题", ids:ids("e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13")},
+  {id:"K", n:"老师划重点", desc:"按 12-29 答疑口径整理的公式与知识点", knowledge:true},
+  {id:"M1", n:"模拟卷 1", desc:"10 单选 + 6 填空 + 4 计算 · 120 分钟", mock:1, mc:ids("h1 h2 h3 h4 h5 h6 h7 h8 h9 v10"), fb:ids("m2 m4 r5 r8 v7 v9"), calc:ids("r6 v8 l9 c1")},
+  {id:"M2", n:"模拟卷 2", desc:"10 单选 + 6 填空 + 4 计算 · 120 分钟", mock:1, mc:ids("h12 h13 h14 h15 h16 h17 h18 m15 m16 l2"), fb:ids("m5 m9 m12 r7 r9 v4"), calc:ids("r13 v6 l1 c7")},
+  {id:"CUE", n:"考前速记", desc:"考前 1 小时只看这页", cues:[
+    "四道大题：①刚体（转动定律 + 守恒两段）②波动（驻波/波表达式）③相对论（洛伦兹解两事件，首选）④热机或制冷机（一定非卡诺）",
+    "斯特林：η≈15%、e≈5.61（课件印 5.67）；Q吸=QAB+QDA、Q放=|QBC|+|QCD|",
+    "半波损失：波疏→波密（固定端）反射相位突π成波节；波密→波疏成波腹",
+    "驻波：波节间同相、波节两侧反相；任意两点只差 0 或 π；最大位移处能量全为势能",
+    "λ̄∝T/p、Z̄∝p/√T；定容升温 λ̄ 不变 Z̄ 增；等压升温 λ̄ 增 Z̄ 减",
+    "洛伦兹四式：Δx′=γ(Δx−uΔt)、Δt′=γ(Δt−uΔx/c²)（逆变换 u→−u）；γ=1/√(1−u²/c²)",
+    "必量代换 a=v·dv/dx；惯性力 −ma₀（电梯 g→g+a）；曲率半径 ρ=v²/an（斜抛 an=g cosθ）",
+    "复摆 ω=√(mgh/I_O)（棒端点 √(3g/2L)）；拍频 |ν1−ν2|；I=½ρA²ω²u",
+    "三禁令：大题非卡诺；熵不考；相对论别盲套时间延缓/长度收缩",
+    "卷面：10 单选 30 + 填空 30 保客观分；大题写方程代换拿过程分；须 ≥40 分"
+  ]},
+  {id:"PLAZA", n:"广场", desc:"同学们的大物B讨论区 · 支持文字和图片", plaza:true}
+];
+const KNOW = [
+  {h:"力学（运动学与质点动力学）", items:[
+    {t:"必量代换", f:"$a=\\frac{dv}{dt}=v\\frac{dv}{dx}$；$\\int\\frac{v\\,dv}{a(v)}=\\int dx$", d:"已知 $a(v)$ 或 $a(x)$ 求 $v(x)$ 时用；分离变量后把初值放在积分下限。"},
+    {t:"非惯性系惯性力", f:"平动系 $\\vec F_{\\text{惯}}=-m\\vec a_0$；转动系离心力 $m\\omega^2r$ 向外", d:"电梯向上加速取等效重力 $g'=g+a$，向下取 $g'=g-a$。滑轮题：$a_r=\\frac{(m_1-m_2)g'}{m_1+m_2}$，$T=\\frac{2m_1m_2g'}{m_1+m_2}$。"},
+    {t:"自然坐标系与曲率半径", f:"$a_\\tau=\\frac{dv}{dt}$，$a_n=\\frac{v^2}{\\rho}$；斜抛任意点 $a_n=g\\cos\\theta$", d:"曲率半径 $\\rho=v^2/a_n$；斜抛最高点 $\\rho=v_0^2\\cos^2\\alpha/g$。"},
+    {t:"冲量与动量定理", f:"$\\vec I=\\int\\vec F\\,dt=\\Delta\\vec p$", d:"变质量/链条问题用 $F=\\frac{dp}{dt}$；提链时要加上新链段被加速的动量流项。"},
+    {t:"做功与能量", f:"$W=\\int F\\,dx=\\int Fv\\,dt$；$W_{\\text{保}}=-\\Delta E_p$；$W=\\Delta E_k$", d:"力是时间的函数时用 $dx=v\\,dt$ 换元；最远处速度为零，不是平衡位置。"},
+    {t:"三个宇宙速度", f:"$v_1=\\sqrt{gR}\\approx7.9\\,\\mathrm{km/s}$；$v_2=\\sqrt{2gR}\\approx11.2\\,\\mathrm{km/s}$", d:"第一宇宙速度是近地圆轨道发射速度；第二宇宙速度是脱离地球引力最小初速度。"}
+  ]},
+  {h:"刚体", items:[
+    {t:"转动惯量常用值", f:"细杆：过质心 $\\frac1{12}mL^2$，过端点 $\\frac13mL^2$；圆盘/圆柱过中心轴 $\\frac12mR^2$；圆环 $mR^2$", d:"薄板用垂直轴定理 $J_z=J_x+J_y$：圆环绕直径 $\\frac12mR^2$，圆盘绕直径 $\\frac14mR^2$。"},
+    {t:"平行轴定理与挖补", f:"$J=J_C+md^2$", d:"挖补先按面密度/体密度算整块与挖去块；挖去块要移轴到目标轴。"},
+    {t:"定轴转动定律", f:"$M=J\\beta$；$a=R\\beta$；$v=R\\omega$；$E_k=\\frac12J\\omega^2$；$W=\\int M\\,d\\varphi$", d:"有质量滑轮两侧张力不等；同轴双轮半径不同时 $a_1=R_1\\beta$、$a_2=R_2\\beta$。"},
+    {t:"角动量守恒", f:"$L=J\\omega$；对轴 $M_z=0$ 时 $L$ 守恒", d:"子弹打绳悬沙袋：水平动量守恒；打固定轴杆：动量不守恒、对轴角动量守恒；嵌入生热，机械能不守恒。"},
+    {t:"摩擦阻力矩", f:"圆盘平放粗糙面：$M_f=\\frac23\\mu mgR$；停转时间 $t=\\frac{3R\\omega_0}{4\\mu g}$", d:"摩擦力矩要取细环积分，不能当集中在边缘。"},
+    {t:"人走转台", f:"$\\theta_人=\\frac{2\\pi m_0}{m_0+2m}$；$\\phi_台=\\frac{4\\pi m}{m_0+2m}$；$\\theta_人+\\phi_台=2\\pi$", d:"对轴角动量守恒 + 相对转一周的几何条件。"},
+    {t:"碰撞两段式", f:"第一段角动量守恒：$mva=J\\omega$；第二段机械能守恒：$\\frac12J\\omega^2=mg\\Delta h$", d:"子弹嵌入杆：$J=\\frac13Ml^2+ma^2$；碰瞬不能用机械能守恒。"}
+  ]},
+  {h:"振动与波动", items:[
+    {t:"简谐运动", f:"$x=A\\cos(\\omega t+\\varphi)$；$v=-A\\omega\\sin(\\cdot)$；$a=-\\omega^2x$", d:"弹簧 $\\omega=\\sqrt{k/m}$；单摆 $\\omega=\\sqrt{g/l}$；复摆 $\\omega=\\sqrt{mgh/I_O}$；拍频 $|\\nu_1-\\nu_2|$。"},
+    {t:"弹簧组合", f:"串联 $k=\\frac{k_1k_2}{k_1+k_2}$；并联 $k=k_1+k_2$；$N$ 根相同弹簧串联 $k/N$、并联 $Nk$", d:"一根弹簧从中点剪断，每一半劲度系数为 $2k$。"},
+    {t:"平面简谐波", f:"$y=A\\cos[\\omega(t\\mp x/u)+\\varphi]$；$u=\\lambda\\nu=\\lambda/T$；$k=2\\pi/\\lambda$", d:"沿 $+x$ 取 $t-x/u$，沿 $-x$ 取 $t+x/u$；已知 $(t_0,x_0)$ 处相位可写 $y=A\\cos[\\omega(t-t_0)\\mp\\frac{2\\pi}{\\lambda}(x-x_0)+\\varphi_0]$。"},
+    {t:"干涉", f:"$\\Delta\\varphi=(\\varphi_2-\\varphi_1)-\\frac{2\\pi}{\\lambda}(r_2-r_1)$；加强 $2k\\pi$，减弱 $(2k+1)\\pi$", d:"相邻干涉静止点间距为 $\\lambda/2$。"},
+    {t:"驻波", f:"两列同幅同频反向波叠加；弦驻波 $L=n\\lambda/2$，$\\nu_n=\\frac{nu}{2L}$", d:"相邻波节间同相，波节两侧反相；任意两点相位差只有 $0$ 或 $\\pi$；最大位移处能量全为势能。"},
+    {t:"半波损失", f:"波疏→波密（或固定端）反射：相位突变 $\\pi$，形成波节；波密→波疏（自由端）无半波损失，形成波腹", d:"以老师课件 p40 为准。"},
+    {t:"多普勒效应", f:"机械波：$\\nu'=\\nu\\frac{u+v_o}{u-v_s}$；光：$\\nu=\\nu_0\\sqrt{\\frac{c+v}{c-v}}$", d:"接近时频率变大；光多普勒只取决于相对速度。"},
+    {t:"波的能量", f:"平均能流密度 $I=\\frac12\\rho A^2\\omega^2u$", d:"行波质元 $E_k=E_p$ 时刻相等、机械能不守恒；驻波最大位移处能量全为势能。"}
+  ]},
+  {h:"狭义相对论", items:[
+    {t:"两条基本假设", f:"相对性原理；光速不变原理", d:"所有惯性系中物理规律形式相同；真空中光速与光源、观察者运动无关。"},
+    {t:"洛伦兹变换", f:"$\\Delta x'=\\gamma(\\Delta x-u\\Delta t)$；$\\Delta t'=\\gamma(\\Delta t-u\\Delta x/c^2)$；$\\gamma=\\frac1{\\sqrt{1-u^2/c^2}}$", d:"逆变换把 $u$ 换成 $-u$；大题首选洛伦兹变换解两个事件，别一上来套时间延缓/长度收缩。"},
+    {t:"时间延缓与长度收缩", f:"$\\Delta t=\\gamma\\Delta\\tau$（同地两事件）；$L=L_0/\\gamma$（沿运动方向）", d:"原时是本征系时间；原长是物体静止系长度。"},
+    {t:"相对论动力学", f:"$m=\\gamma m_0$；$p=\\gamma m_0v$；$E=\\gamma m_0c^2$；$E_k=(\\gamma-1)m_0c^2$", d:"静能 $E_0=m_0c^2$；动能等于静能时 $\\gamma=2$，$v=\\frac{\\sqrt3}{2}c$。"},
+    {t:"光速不变与光多普勒", f:"$\\nu=\\nu_0\\sqrt{\\frac{c+v}{c-v}}$", d:"真空光多普勒只取决于光源与观察者相对速度，不依赖介质。"}
+  ]},
+  {h:"热学", items:[
+    {t:"状态方程与常数", f:"$pV=\\nu RT$；$p=nkT$；$\\nu=m/M$；$R=8.31\\,\\mathrm{J/(mol\\cdot K)}$，$k=1.38\\times10^{-23}\\,\\mathrm{J/K}$", d:"标准状态 $p_0=1.013\\times10^5\\,\\mathrm{Pa}$，$T_0=273.15\\,\\mathrm K$；温度一律用 K。"},
+    {t:"内能与自由度", f:"$E=\\nu\\frac i2RT$；单原子 $i=3$，刚性双原子 $i=5$，刚性多原子 $i=6$", d:"$\\Delta E=\\nu C_{V,m}\\Delta T$；内能只看温度。"},
+    {t:"热力学第一定律", f:"$Q=\\Delta E+W$（$W$ 对外为正）", d:"等体：$W=0$，$Q=\\Delta E=\\nu C_V\\Delta T$；等压：$W=\\nu R\\Delta T$，$Q=\\nu C_p\\Delta T$；等温：$\\Delta E=0$，$Q=W=\\nu RT\\ln\\frac{V_2}{V_1}$；绝热：$Q=0$，$pV^\\gamma=C$。"},
+    {t:"斜线过程", f:"过原点 $p\\propto V$ 膨胀：$Q>0$ 纯吸热", d:"不过原点的一般斜线温度先升后降，可能先吸热后放热；$Q=\\nu C_m\\Delta T$ 只能直接用于等体/等压。"},
+    {t:"循环与制冷", f:"$\\eta=\\frac{W}{Q_{\\text{吸}}}=1-\\frac{Q_{\\text{放}}}{Q_{\\text{吸}}}$；$e=\\frac{Q_{\\text{吸}}}{Q_{\\text{放}}-Q_{\\text{吸}}}$", d:"卡诺：$\\eta=1-\\frac{T_2}{T_1}$，$e=\\frac{T_2}{T_1-T_2}$（K）；大题一定不是卡诺循环。"},
+    {t:"自由膨胀", f:"$Q=0$，$W=0$，$\\Delta E=0$，$T$ 不变", d:"理想气体绝热向真空自由膨胀；不要求熵。"},
+    {t:"速率分布", f:"归一化 $\\int_0^\\infty f(v)dv=1$；平均 $\\bar\\varphi=\\int\\varphi f\\,dv$；区间条件平均 $\\frac{\\int_{v_1}^{v_2}\\varphi f\\,dv}{\\int_{v_1}^{v_2}f\\,dv}$", d:"$v_p=\\sqrt{2RT/M}$，$\\bar v=1.60\\sqrt{RT/M}$，$v_{rms}=1.73\\sqrt{RT/M}$；假想分布先归一化再算平均。"},
+    {t:"平均自由程与碰撞频率", f:"$\\bar\\lambda=\\frac{1}{\\sqrt2\\pi d^2n}=\\frac{kT}{\\sqrt2\\pi d^2p}\\propto\\frac Tp$；$\\bar Z=\\frac{\\bar v}{\\bar\\lambda}\\propto\\frac{p}{\\sqrt T}$", d:"定容升温：$n$ 不变，$\\bar\\lambda$ 不变、$\\bar Z$ 增大；等压升温：$\\bar\\lambda$ 增大、$\\bar Z$ 减小。"},
+    {t:"压强与温度的微观意义", f:"$p=\\frac23n\\bar\\varepsilon_{kt}=\\frac13nm\\overline{v^2}$；$\\bar\\varepsilon_{kt}=\\frac32kT$", d:"温度相同，不同气体分子平均平动动能相同；平均总动能还取决于自由度。"}
+  ]}
+];
+const SB_URL = "https://egwuciyieaqvavhfpzbc.supabase.co";
+const SB_KEY = "sb_publishable_xY_Ja3dTnie9ko04Y495cA_yg4mWd7e";
+const PLAZA_CATS = ["大物B·提问","大物B·解题","大物B·分享"];
+const BAD_WORDS = ["加微信","兼职刷单","博彩","赌博","裸聊","代考包过","小额贷款","广告","代购","刷单","贷款","外挂","色情","传销","诈骗"];
+const NICK_ADJ = ["认真听讲","疯狂刷题","熬夜复习","沉迷自习","努力背书","安静思考","高效笔记","晨读打卡","满分冲刺","图书馆常驻","错题整理","预习狂魔","从容应考","耐心钻研","灵感爆发","思路清晰","临时抱佛脚","划重点","求知若渴","温故知新"];
+const NICK_NOUN = ["高数侠","线代骑士","英语学霸","物理少年","化学实验员","生物观察家","程序猿","算法选手","文学青年","历史爱好者","哲学思考者","地理探索家","政治课代表","概率幸运儿","统计师","微积分爱好者","实验室守夜人","论文赶稿人","文献搬运工","PPT纺织工","单词收割机","听力磨耳朵","口语练习生","阅读理解家","考试锦鲤","绩点守护者","奖学金猎手","保研冲刺者","考研上岸人","早八幸存者","晚课常客","自习室钉子户","笔记本大师","荧光笔收藏家","草稿纸消耗王","错题本管理员","闹钟设定者","咖啡续命中","脑细胞养殖场"];
+const AVATAR_COLORS = ["#B8DCF5","#C3E6B7","#F8CDBE","#FAE3A8","#D9CBEA","#BFE5E0","#F5CFE4"];
+const LS = {
+  k:"upb2bank_v2",
+  get(){ try{ return JSON.parse(localStorage.getItem(this.k)||"null"); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem(this.k, JSON.stringify(v)); }catch(e){} }
+};
+let S = LS.get() || {};
+S.wrong = Array.isArray(S.wrong) ? S.wrong : [];
+S.p = S.p && typeof S.p === "object" ? S.p : {};
+S.mock = S.mock && typeof S.mock === "object" ? S.mock : {};
+S.notes = typeof S.notes === "string" ? S.notes : "";
+let CUR = SETS[0].id;
+let F = { q:"", w:false };
+let tmr = null, left = 7200;
+const plaza = {posts:[], loading:false, error:"", loaded:false, draft:"", img:null, cat:PLAZA_CATS[0], open:{}, comments:{}, commentDrafts:{}, commentImgs:{}};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const fmtTime = s => String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+let tt;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
+function plainMath(s){
+  return s.replace(/\$([^$]+)\$/g, (m, tex) => {
+    let t = tex;
+    t = t.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)");
+    t = t.replace(/\\sqrt\{([^{}]+)\}/g, "√($1)");
+    t = t.replace(/\\(?:mathrm|text|mathbf|operatorname)\{([^{}]+)\}/g, "$1");
+    t = t.replace(/\\vec\s*([a-zA-Z]+)/g, "$1");
+    const map = {"\\times":"×","\\cdot":"·","\\approx":"≈","\\pm":"±","\\le":"≤","\\ge":"≥","\\pi":"π","\\alpha":"α","\\beta":"β","\\gamma":"γ","\\omega":"ω","\\theta":"θ","\\rho":"ρ","\\lambda":"λ","\\mu":"μ","\\Delta":"Δ","\\tau":"τ","\\nu":"ν","\\phi":"φ","\\varphi":"φ","\\sin":"sin","\\cos":"cos","\\tan":"tan","\\ln":"ln","\\int":"∫","\\sum":"Σ","\\infty":"∞","\\to":"→","\\rightarrow":"→","\\Rightarrow":"⇒","\\quad":" ","\\,":" ","\\;":" ","\\!":""};
+    for (const k in map) t = t.split(k).join(map[k]);
+    t = t.replace(/\\[a-zA-Z]+/g, "").replace(/[{}]/g, "");
+    return t;
+  });
+}
+function renderMath(el){
+  if (!el) return;
+  if (window.renderMathInElement) {
+    try { window.renderMathInElement(el, { delimiters: [{left:"$$", right:"$$", display:true}, {left:"$", right:"$", display:false}], throwOnError: false }); return; } catch(e) {}
+  }
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) if (n.nodeValue && n.nodeValue.indexOf("$") >= 0) n.nodeValue = plainMath(n.nodeValue);
+}
+function stripPrefix(s){ return String(s).replace(/^【[^】]+】\s*/, ""); }
+function fmtStem(s){ return esc(stripPrefix(s)).replace(/([^\n])([（(][1-9][）)])/g, "$1\n$2"); }
+function answerText(q){
+  if (q.ty === "mc") return String.fromCharCode(65 + q.a) + ". " + q.o[q.a];
+  if (q.ty === "msq") return q.a.map(k => String.fromCharCode(65 + k) + ". " + q.o[k]).join("；");
+  return q.a;
+}
+function solutionParts(q, id){
+  if (STEPS[id]) return STEPS[id];
+  let e = q.e || "";
+  let thought = e.indexOf("大白话：") >= 0 ? e.split("大白话：")[1].trim() : e.replace(/^答案：/, "").trim();
+  let steps = thought.split(/[；。]\s*/).map(s => s.trim()).filter(Boolean);
+  if (!steps.length) steps = [thought];
+  let formulas = [];
+  const src = [q.q, q.a, q.e, (q.o || []).join(" ")].join(" ");
+  const re = /\$[^$]+\$/g; let m;
+  while ((m = re.exec(src))) if (!formulas.includes(m[0])) formulas.push(m[0]);
+  return { think: thought, steps, formulas };
+}
+function solutionHtml(id, q){
+  const p = solutionParts(q, id);
+  let h = `<div class="sol-block"><span class="sol-label">答案</span><div class="sol-text">${esc(answerText(q))}</div></div>`;
+  h += `<div class="sol-block"><span class="sol-label">思路</span><div class="sol-text">${esc(p.think)}</div></div>`;
+  h += `<div class="sol-block"><span class="sol-label">步骤</span><ol class="sol-steps">${p.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>`;
+  if (p.formulas && p.formulas.length) h += `<div class="sol-block"><span class="sol-label">用到的公式</span><div class="sol-formulas">${p.formulas.map(f => `<span class="formula-chip">${esc(f)}</span>`).join("")}</div></div>`;
+  return h;
+}
+function answersHtml(list){
+  return `<section class="answers" id="answers"><div class="answers-head"><div><div class="eyebrow">ANSWER KEY</div><h2>答案与详解</h2></div><p class="section-note">共 ${list.length} 题 · 点开看思路、步骤和公式</p></div>${list.map((id, idx) => {
+    const q = Q[id]; if (!q) return "";
+    return `<details class="ans-item" id="ans-${id}"><summary><span class="ans-no">${String(idx+1).padStart(2,"0")}</span><span class="ans-title">${esc(stripPrefix(q.q).slice(0,90))}</span></summary><div class="ans-body">${solutionHtml(id, q)}</div></details>`;
+  }).join("")}</section>`;
+}
+function filterList(st){
+  const all = st.mock ? [...st.mc, ...st.fb, ...st.calc] : st.ids;
+  return all.filter(id => {
+    const q = Q[id]; if (!q) return false;
+    if (F.w && !S.wrong.includes(id)) return false;
+    if (F.q && !(q.q + q.a + q.e).toLowerCase().includes(F.q.toLowerCase())) return false;
+    return true;
+  });
+}
+function practiceToolbar(all, an, ac, pct){
+  return `<div class="toolbar">
+    <span class="stat">已练 <b id="hAn">${an}</b>/${all.length}</span>
+    <span class="stat">正确率 <b id="hAcc">${an ? Math.round(ac/an*100) : 0}%</b></span>
+    <span class="stat">错题 <b id="hW">${S.wrong.length}</b></span>
+    <span class="sp"></span>
+    <input id="fq" type="search" placeholder="搜题面 / 答案" value="${esc(F.q)}">
+    <button type="button" id="bW" class="${F.w ? "on" : ""}">只刷错题</button>
+    <button type="button" id="bReset" class="danger">清空记录</button>
+    <div class="progress"><i id="bar" style="width:${pct}%"></i></div>
+  </div>`;
+}
+function updHud(){
+  const st = SETS.find(x => x.id === CUR);
+  if (!st || st.knowledge || st.plaza || st.cues) return;
+  if (st.mock) { updateMockUI(st); return; }
+  const all = st.ids;
+  let an = 0, ac = 0;
+  for (const k of all) { const r = S.p[k]; if (r) { an++; ac += r.c; } }
+  const e = id => document.getElementById(id);
+  if (e("hAn")) {
+    e("hAn").textContent = an; e("hAcc").textContent = an ? Math.round(ac/an*100) : 0; e("hW").textContent = S.wrong.length;
+    const bar = e("bar"); if (bar) bar.style.width = (all.length ? Math.round(an/all.length*100) : 0) + "%";
+  }
+}
+function render(){
+  const st = SETS.find(x => x.id === CUR);
+  const m = $("#main");
+  if (!st) return;
+  if (st.knowledge) { renderKnowledge(st); return; }
+  if (st.plaza) { renderPlaza(); return; }
+  if (st.cues) { renderCues(st); return; }
+  if (st.mock) { renderMock(st); return; }
+  renderPractice(st);
+}
+function sectionHead(st, eyebrow){
+  return `<div class="section-head"><div><div class="eyebrow">${eyebrow}</div><h2>${esc(st.n)}</h2></div><p class="section-note">${esc(st.desc || "")}</p></div>`;
+}
+function renderCues(st){
+  const m = $("#main");
+  m.innerHTML = sectionHead(st, "FINAL CUE") + `<div class="q"><div class="cue">${st.cues.map(c => `<div>· ${esc(c)}</div>`).join("")}</div></div>`;
+  renderMath(m);
+}
+function renderKnowledge(st){
+  const m = $("#main");
+  let h = sectionHead(st, "KEY POINTS");
+  KNOW.forEach((sec, si) => {
+    h += `<details class="know-sec" ${si === 0 ? "open" : ""}><summary><span>${esc(sec.h)}</span><span class="know-count">${sec.items.length} 条</span></summary><div class="know-body">`;
+    sec.items.forEach(it => {
+      h += `<div class="kitem"><div class="klabel">${esc(it.t)}</div>${it.f ? `<div class="kformula">${esc(it.f)}</div>` : ""}${it.d ? `<div class="kdesc">${esc(it.d)}</div>` : ""}</div>`;
+    });
+    h += `</div></details>`;
+  });
+  h += `<div class="notes-card"><h3>我的公式与知识点笔记</h3><textarea id="knowNotes" class="notes-area" placeholder="在这里记你容易忘的公式、易错点、老师强调的结论...（自动保存在本机）">${esc(S.notes || "")}</textarea></div>`;
+  m.innerHTML = h;
+  renderMath(m);
+  const ta = $("#knowNotes"); if (ta) ta.oninput = () => { S.notes = ta.value; LS.set(S); };
+}
+function renderPractice(st){
+  const m = $("#main");
+  const all = st.ids;
+  const list = filterList(st);
+  let an = 0, ac = 0;
+  for (const k of all) { const r = S.p[k]; if (r) { an++; ac += r.c; } }
+  const pct = all.length ? Math.round(an/all.length*100) : 0;
+  let h = sectionHead(st, "PRACTICE SET") + practiceToolbar(all, an, ac, pct);
+  if (!list.length) h += `<div class="empty">当前筛选没有题。</div>`;
+  list.forEach((id, idx) => {
+    const q = Q[id]; if (!q) return;
+    const type = q.ty === "mc" ? "单选" : q.ty === "msq" ? "多选" : q.ty === "fb" ? "填空" : "计算";
+    h += `<div class="q" data-id="${id}" id="q-${id}"><div class="q-head"><span class="qno">${String(idx+1).padStart(2,"0")}</span><span class="tag type">${type}</span></div><div class="stem">${fmtStem(q.q)}</div>`;
+    if (q.o) h += `<div class="options">${q.o.map((o,k) => `<button type="button" class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join("")}</div>`;
+    h += `<div class="actions"><button type="button" class="btn-answer rv" data-id="${id}">看答案</button>${q.o ? `<button type="button" class="btn-confirm confirm" data-id="${id}">确认</button>` : ""}</div></div>`;
+  });
+  h += answersHtml(list);
+  m.innerHTML = h;
+  renderMath(m);
+  updHud();
+}
+function getMock(st){ if (!S.mock[st.id]) S.mock[st.id] = {ans:{}, marked:{}, submitted:false}; return S.mock[st.id]; }
+function mockAnswered(st, ms, id){
+  const q = Q[id];
+  if (q.ty === "mc") return ms.ans[id] !== undefined;
+  if (q.ty === "msq") return Array.isArray(ms.ans[id]) && ms.ans[id].length > 0;
+  return !!ms.marked[id];
+}
+function renderMock(st){
+  const m = $("#main");
+  const ms = getMock(st);
+  const all = [...st.mc, ...st.fb, ...st.calc];
+  const list = filterList(st);
+  let done = 0; for (const id of all) if (mockAnswered(st, ms, id)) done++;
+  const pct = all.length ? Math.round(done/all.length*100) : 0;
+  let h = sectionHead(st, "MOCK EXAM");
+  h += `<div class="toolbar"><span class="stat">已答 <b id="hAn">${done}</b>/${all.length}</span><span class="stat">错题 <b id="hW">${S.wrong.length}</b></span><span class="sp"></span>${ms.submitted ? `<button type="button" id="bResetMock" class="danger">重做本卷</button>` : `<button type="button" id="bSubmit" class="primary">提交试卷</button><span class="timer" id="tm">${fmtTime(left)}</span><button type="button" id="bT">开始计时</button><button type="button" id="bResetMock" class="danger">重做</button>`}<div class="progress"><i id="bar" style="width:${pct}%"></i></div></div>`;
+  if (ms.submitted) {
+    let correct = 0;
+    for (const id of st.mc) {
+      const q = Q[id], a = ms.ans[id];
+      if (q.ty === "mc") { if (a === q.a) correct++; }
+      else if (Array.isArray(a) && a.length === q.a.length && a.every(k => q.a.includes(k))) correct++;
+    }
+    h += `<div class="score-banner"><div><b>已提交</b> · 客观题得分 <strong>${correct * 3}</strong> / ${st.mc.length * 3}</div><div>填空/计算题请对照下方答案自评</div></div>`;
+  }
+  h += `<div class="sheet-card"><div class="sheet-head"><h3>答题卡</h3><span>点击题号跳转${ms.submitted ? " · 已显示判分" : " · 选择后直接记录，最后统一提交"}</span></div><div class="sheet">`;
+  all.forEach((id, idx) => {
+    const q = Q[id];
+    let cls = "";
+    if (ms.submitted) {
+      if (q.ty === "mc" || q.ty === "msq") {
+        const a = ms.ans[id];
+        let ok = false;
+        if (q.ty === "mc") ok = a === q.a;
+        else ok = Array.isArray(a) && a.length === q.a.length && a.every(k => q.a.includes(k));
+        cls = ok ? "correct" : "wrong";
+      } else cls = ms.marked[id] ? "done" : "";
+    } else {
+      cls = mockAnswered(st, ms, id) ? (q.ty === "mc" || q.ty === "msq" ? "answered" : "done") : "";
+    }
+    h += `<button type="button" class="sheet-btn ${cls}" data-jump="${id}">${idx+1}</button>`;
+  });
+  h += `</div></div>`;
+  if (!list.length) h += `<div class="empty">当前筛选没有题。</div>`;
+  list.forEach((id, idx) => {
+    const q = Q[id]; if (!q) return;
+    const type = q.ty === "mc" ? "单选" : q.ty === "msq" ? "多选" : q.ty === "fb" ? "填空" : "计算";
+    h += `<div class="q" data-id="${id}" id="q-${id}"><div class="q-head"><span class="qno">${String(all.indexOf(id)+1).padStart(2,"0")}</span><span class="tag type">${type}</span></div><div class="stem">${fmtStem(q.q)}</div>`;
+    if (q.o) {
+      h += `<div class="options">${q.o.map((o,k) => {
+        let cls = "";
+        const a = ms.ans[id];
+        if (q.ty === "mc") { if (a === k) cls = "sel"; }
+        else if (Array.isArray(a) && a.includes(k)) cls = "sel";
+        if (ms.submitted) {
+          if (q.ty === "mc") { if (k === q.a) cls = "good"; else if (a === k) cls = "badp"; }
+          else { if (q.a.includes(k)) cls = "good"; else if (Array.isArray(a) && a.includes(k)) cls = "badp"; }
+        }
+        return `<button type="button" class="opt ${cls}" data-k="${k}" ${ms.submitted ? "disabled" : ""}>${String.fromCharCode(65+k)}. ${esc(o)}</button>`;
+      }).join("")}</div>`;
+    }
+    h += `<div class="actions">`;
+    if (!ms.submitted && (q.ty === "fb" || q.ty === "calc")) {
+      h += `<button type="button" class="btn-answer mark" data-id="${id}">${ms.marked[id] ? "已标记" : "标记已做"}</button>`;
+    }
+    if (ms.submitted) h += `<span class="tag">已提交</span>`;
+    h += `</div></div>`;
+  });
+  if (ms.submitted) h += answersHtml(all);
+  m.innerHTML = h;
+  renderMath(m);
+  if (ms.submitted) {
+    // disable interaction, keep answers visible
+  }
+}
+function updateMockUI(st){
+  const ms = getMock(st);
+  const all = [...st.mc, ...st.fb, ...st.calc];
+  let done = 0; for (const id of all) if (mockAnswered(st, ms, id)) done++;
+  const e = id => document.getElementById(id);
+  if (e("hAn")) e("hAn").textContent = done;
+  if (e("bar")) e("bar").style.width = (all.length ? Math.round(done/all.length*100) : 0) + "%";
+  document.querySelectorAll(".sheet-btn").forEach(btn => {
+    const id = btn.dataset.jump, q = Q[id];
+    let cls = "";
+    if (ms.submitted) {
+      if (q.ty === "mc" || q.ty === "msq") {
+        const a = ms.ans[id]; let ok = false;
+        if (q.ty === "mc") ok = a === q.a; else ok = Array.isArray(a) && a.length === q.a.length && a.every(k => q.a.includes(k));
+        cls = ok ? "correct" : "wrong";
+      } else cls = ms.marked[id] ? "done" : "";
+    } else {
+      cls = mockAnswered(st, ms, id) ? (q.ty === "mc" || q.ty === "msq" ? "answered" : "done") : "";
+    }
+    btn.className = "sheet-btn " + cls;
+  });
+}
+function record(id, ok){
+  const i = S.wrong.indexOf(id);
+  if (ok) { if (i >= 0) S.wrong.splice(i,1); } else if (i < 0) S.wrong.push(id);
+  const r = S.p[id] || (S.p[id] = {n:0, c:0}); r.n++; if (ok) r.c++;
+  LS.set(S);
+}
+function revealAnswer(id){
+  const el = document.getElementById("ans-" + id);
+  if (el) { el.open = true; el.scrollIntoView({behavior:"smooth", block:"start"}); }
+}
+$("#main").addEventListener("click", ev => {
+  const st = SETS.find(x => x.id === CUR);
+  if (st && st.plaza) return;
+  const card = ev.target.closest(".q[data-id]");
+  if (!card) {
+    if (ev.target.id === "bW") { F.w = !F.w; render(); return; }
+    if (ev.target.id === "bReset") {
+      if (!confirm("清空所有已练记录和错题本？")) return;
+      S.p = {}; S.wrong = []; LS.set(S); render(); toast("已清空练习记录"); return;
+    }
+    if (ev.target.id === "bT") {
+      if (tmr) return; if (left <= 0) left = 7200;
+      tmr = setInterval(() => { left--; const tm = document.getElementById("tm"); if (tm) tm.textContent = fmtTime(Math.max(0,left)); if (left <= 0) { clearInterval(tmr); tmr = null; toast("时间到"); } }, 1000);
+      return;
+    }
+    if (ev.target.id === "bSubmit") {
+      const ms = getMock(st);
+      if (ms.submitted) return;
+      const all = [...st.mc, ...st.fb, ...st.calc];
+      let unanswered = 0; for (const id of all) if (!mockAnswered(st, ms, id)) unanswered++;
+      if (unanswered && !confirm(`还有 ${unanswered} 题未答，确定提交吗？`)) return;
+      ms.submitted = true; LS.set(S);
+      if (tmr) { clearInterval(tmr); tmr = null; }
+      render(); toast("已提交，答案见页尾");
+      return;
+    }
+    if (ev.target.id === "bResetMock") {
+      if (!confirm("清空本卷答案并重做？")) return;
+      S.mock[st.id] = {ans:{}, marked:{}, submitted:false}; LS.set(S);
+      if (tmr) { clearInterval(tmr); tmr = null; } left = 7200; render(); return;
+    }
+    if (ev.target.closest(".sheet-btn")) {
+      const id = ev.target.closest(".sheet-btn").dataset.jump;
+      let el = document.getElementById("q-" + id);
+      if (!el) { F.q = ""; render(); el = document.getElementById("q-" + id); }
+      if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+    return;
+  }
+  const id = card.dataset.id, q = Q[id]; if (!q) return;
+  const opt = ev.target.closest(".opt");
+  if (st.mock) {
+    const ms = getMock(st);
+    if (ms.submitted) return;
+    if (opt) {
+      const k = +opt.dataset.k;
+      if (q.ty === "mc") { ms.ans[id] = k; card.querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", +o.dataset.k === k)); }
+      else if (q.ty === "msq") { let arr = Array.isArray(ms.ans[id]) ? ms.ans[id].slice() : []; if (arr.includes(k)) arr = arr.filter(x => x !== k); else arr.push(k); ms.ans[id] = arr; opt.classList.toggle("sel"); }
+      LS.set(S); updateMockUI(st); return;
+    }
+    if (ev.target.closest(".mark")) {
+      ms.marked[id] = !ms.marked[id]; LS.set(S);
+      const btn = ev.target.closest(".mark"); btn.textContent = ms.marked[id] ? "已标记" : "标记已做";
+      updateMockUI(st); return;
+    }
+    return;
+  }
+  // practice mode
+  if (opt && !opt.disabled) {
+    if (q.ty === "mc") { card.querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", o === opt)); }
+    else if (q.ty === "msq") { opt.classList.toggle("sel"); }
+    return;
+  }
+  if (ev.target.closest(".confirm")) {
+    const selected = [...card.querySelectorAll(".opt.sel")].map(o => +o.dataset.k);
+    if (!selected.length) return toast("先选择答案");
+    let ok = false;
+    if (q.ty === "mc") ok = selected.length === 1 && selected[0] === q.a;
+    else if (q.ty === "msq") ok = selected.length === q.a.length && selected.every(k => q.a.includes(k));
+    card.querySelectorAll(".opt").forEach(o => {
+      o.disabled = true; const k = +o.dataset.k;
+      if (q.ty === "mc") { if (k === q.a) o.classList.add("good"); if (selected.includes(k) && !ok) o.classList.add("badp"); }
+      else { if (q.a.includes(k)) o.classList.add("good"); if (o.classList.contains("sel") && !q.a.includes(k)) o.classList.add("badp"); }
+    });
+    record(id, ok); updHud();
+    if (!ok) toast("已加入错题本");
+    else toast("回答正确");
+    return;
+  }
+  if (ev.target.closest(".rv")) { revealAnswer(id); return; }
+});
+$("#main").addEventListener("input", ev => {
+  if (ev.target.id === "fq") {
+    F.q = ev.target.value.trim(); render();
+    const f = $("#fq"); if (f) { f.focus(); const v = F.q; f.setSelectionRange(v.length, v.length); }
+    return;
+  }
+  if (ev.target.id === "plazaContent") { plaza.draft = ev.target.value; return; }
+  if (ev.target.id === "plazaCat") { plaza.cat = ev.target.value; return; }
+  if (ev.target.id === "plazaNick") { const id = getIdentity(); id.nickname = ev.target.value.trim() || id.nickname; id.customName = id.nickname; localStorage.setItem("community_identity", JSON.stringify(id)); return; }
+  if (ev.target.classList && ev.target.classList.contains("plaza-c-input")) { plaza.commentDrafts[ev.target.dataset.post] = ev.target.value; return; }
+});
+$("#main").addEventListener("change", ev => {
+  if (ev.target.id === "plazaImg" && ev.target.files && ev.target.files[0]) {
+    compressImage(ev.target.files[0]).then(data => { plaza.img = data; renderPlaza(); toast("图片已添加"); }).catch(e => toast(e.message || "图片处理失败"));
+    return;
+  }
+  if (ev.target.classList && ev.target.classList.contains("comment-img") && ev.target.files && ev.target.files[0]) {
+    const postId = ev.target.dataset.post;
+    compressImage(ev.target.files[0]).then(data => { plaza.commentImgs[postId] = data; renderPlaza(); toast("图片已添加"); }).catch(e => toast(e.message || "图片处理失败"));
+    return;
+  }
+  if (ev.target.id === "plazaCat") { plaza.cat = ev.target.value; return; }
+});
+/* ---------- 广场 ---------- */
+function getIdentity(){
+  let id = null;
+  try { id = JSON.parse(localStorage.getItem("community_identity")); } catch(e) {}
+  if (id && id.userId && id.nickname) { if (typeof id.customName === "undefined") id.customName = null; return id; }
+  id = { userId: Math.random().toString(36).slice(2,10) + Date.now().toString(36), nickname: randomNickname(), customName: null, createdAt: new Date().toISOString() };
+  try { localStorage.setItem("community_identity", JSON.stringify(id)); } catch(e) {}
+  return id;
+}
+function randomNickname(){ return NICK_ADJ[Math.floor(Math.random()*NICK_ADJ.length)] + "的" + NICK_NOUN[Math.floor(Math.random()*NICK_NOUN.length)]; }
+function checkBadWord(text){ if (!text) return null; for (const w of BAD_WORDS) if (text.indexOf(w) >= 0) return w; return null; }
+async function sbRest(path, method, body, prefer){
+  const headers = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Accept": "application/json" };
+  if (body) headers["Content-Type"] = "application/json";
+  if (prefer) headers["Prefer"] = prefer;
+  let res;
+  try { res = await fetch(SB_URL + "/rest/v1/" + path, { method: method || "GET", headers, body: body ? JSON.stringify(body) : undefined }); } catch(e) { return { ok:false, status:0, data:null, error:"网络连接失败" }; }
+  let data = null; try { data = await res.json(); } catch(e) {}
+  const ok = res.status >= 200 && res.status < 300;
+  return { ok, status: res.status, data, error: ok ? null : ((data && (data.message || data.hint)) || ("HTTP " + res.status)) };
+}
+function timeAgo(iso){
+  const t = new Date(iso).getTime(); if (isNaN(t)) return "";
+  const d = Math.floor((Date.now()-t)/1000);
+  if (d < 60) return "刚刚"; if (d < 3600) return Math.floor(d/60) + "分钟前"; if (d < 86400) return Math.floor(d/3600) + "小时前"; if (d < 86400*7) return Math.floor(d/86400) + "天前";
+  const dt = new Date(iso); return (dt.getMonth()+1) + "月" + dt.getDate() + "日";
+}
+function hashStr(s){ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
+function richText(text){
+  let s = esc(text || "");
+  s = s.replace(/!\[[^\]]*\]\((data:image\/[a-zA-Z+]+;base64,[A-Za-z0-9+/=]+)\)/g, (m, url) => `<img class="plaza-img" src="${url}" alt="讨论图片">`);
+  return s;
+}
+function compressImage(file, maxSide, quality){
+  return new Promise((resolve, reject) => {
+    if (!file.type || !file.type.startsWith("image/")) return reject(new Error("请选择图片文件"));
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const scale = Math.min(1, (maxSide || 900) / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
+        let q = quality || 0.72; let data = c.toDataURL("image/jpeg", q);
+        while (data.length > 320000 && q > 0.35) { q -= 0.08; data = c.toDataURL("image/jpeg", q); }
+        if (data.length > 420000) return reject(new Error("图片太大，请换一张更小的图片"));
+        resolve(data);
+      };
+      img.onerror = () => reject(new Error("图片读取失败"));
+      img.src = reader.result;
+    };
+    reader.onerror = () => reject(new Error("文件读取失败"));
+    reader.readAsDataURL(file);
+  });
+}
+async function loadPlaza(showTip){
+  if (!navigator.onLine) { plaza.error = "当前未联网，广场需要联网"; plaza.loading = false; renderPlaza(); return; }
+  plaza.loading = true; plaza.error = ""; renderPlaza();
+  const q = "posts?select=*&category=like." + encodeURIComponent("大物B*") + "&order=created_at.desc&limit=50";
+  const res = await sbRest(q);
+  plaza.loading = false;
+  if (!res.ok || res.status === 0) { plaza.error = "广场暂时连不上：" + (res.error || "请稍后重试"); renderPlaza(); return; }
+  plaza.posts = Array.isArray(res.data) ? res.data : [];
+  plaza.loaded = true; renderPlaza();
+  if (showTip) toast("已刷新");
+}
+async function loadComments(postId){
+  const res = await sbRest("comments?select=*&post_id=eq." + encodeURIComponent(postId) + "&order=created_at.asc");
+  if (res.ok) plaza.comments[postId] = Array.isArray(res.data) ? res.data : [];
+}
+function renderPlaza(){
+  const m = $("#main");
+  const st = SETS.find(x => x.id === "PLAZA");
+  const me = getIdentity();
+  let h = sectionHead(st, "COMMUNITY");
+  h += `<div class="plaza-form"><h3>发一条讨论</h3><div class="plaza-me">当前昵称：<b id="plazaMe">${esc(me.nickname)}</b><button type="button" id="plazaNickBtn">改昵称</button></div><div class="plaza-row"><select id="plazaCat">${PLAZA_CATS.map(c => `<option value="${esc(c)}" ${plaza.cat === c ? "selected" : ""}>${esc(c.replace("大物B·",""))}</option>`).join("")}</select><span class="plaza-note">匿名发帖，不需要注册</span></div><textarea id="plazaContent" class="plaza-textarea" placeholder="写下你的问题、解题思路或复习心得...">${esc(plaza.draft)}</textarea><div class="plaza-row"><label class="plaza-file">添加图片<input type="file" id="plazaImg" accept="image/*"></label>${plaza.img ? `<button type="button" id="plazaImgClear" class="danger">移除图片</button>` : `<span class="plaza-note">可选：一张图片</span>`}</div>${plaza.img ? `<img class="plaza-preview" src="${plaza.img}" alt="图片预览">` : ""}<div class="plaza-row"><button type="button" id="plazaPostBtn" class="primary">发布</button><button type="button" id="plazaRefresh">刷新广场</button></div><div class="plaza-note">图片会自动压缩后随帖子保存；请勿发布无关广告。讨论区数据与 tjkb 共用同一套公开后端，按“大物B”分区展示。</div></div>`;
+  if (plaza.error) h += `<div class="plaza-empty">${esc(plaza.error)}</div>`;
+  else if (plaza.loading && !plaza.loaded) h += `<div class="plaza-empty">正在加载广场...</div>`;
+  else if (!plaza.posts.length) h += `<div class="plaza-empty">还没有帖子，来发第一条吧。</div>`;
+  else {
+    plaza.posts.forEach(p => {
+      const open = !!plaza.open[p.id];
+      const cs = plaza.comments[p.id] || [];
+      const color = AVATAR_COLORS[hashStr(p.user_id || p.nickname || "x") % AVATAR_COLORS.length];
+      const tag = (p.category || "").replace("大物B·","");
+      h += `<div class="plaza-post" data-post="${esc(p.id)}"><div class="plaza-avatar" style="background:${color}">${esc((p.nickname || "同").slice(0,1))}</div><div class="plaza-main"><div class="plaza-meta"><b>${esc(p.nickname || "匿名同学")}</b><span>${timeAgo(p.created_at)}</span>${tag ? `<span class="plaza-tag">${esc(tag)}</span>` : ""}</div><div class="plaza-content">${richText(p.content)}</div><div class="plaza-actions"><button type="button" class="plaza-comment-toggle" data-post="${esc(p.id)}">${open ? "收起评论" : "评论"}</button></div>`;
+      if (open) {
+        h += `<div class="plaza-comments">${cs.map(c => `<div class="plaza-comment"><b>${esc(c.nickname || "匿名同学")}</b><span>${timeAgo(c.created_at)}</span><div class="plaza-content">${richText(c.content)}</div></div>`).join("")}<textarea class="plaza-textarea small plaza-c-input" data-post="${esc(p.id)}" placeholder="写评论...">${esc(plaza.commentDrafts[p.id] || "")}</textarea><div class="plaza-row"><label class="plaza-file">图片<input type="file" class="comment-img" data-post="${esc(p.id)}" accept="image/*"></label>${plaza.commentImgs[p.id] ? `<span class="plaza-note">已添加图片</span>` : ""}<button type="button" class="plaza-comment-send" data-post="${esc(p.id)}">发送评论</button></div></div>`;
+      }
+      h += `</div></div>`;
+    });
+  }
+  m.innerHTML = h;
+  renderMath(m);
+  if (!plaza.loaded && !plaza.loading && !plaza.error) loadPlaza(false);
+  // attach plaza handlers
+  const postBtn = document.getElementById("plazaPostBtn"); if (postBtn) postBtn.onclick = async () => {
+    const id = getIdentity(); let content = (document.getElementById("plazaContent")?.value || "").trim();
+    if (!content && !plaza.img) return toast("写点内容或添加图片再发布");
+    if (content.length > 2000) return toast("内容太长，请精简到 2000 字以内");
+    const bad = checkBadWord(content); if (bad) return toast("内容包含不合适词语：" + bad);
+    if (plaza.img) content += "\n![图片](" + plaza.img + ")";
+    postBtn.disabled = true; postBtn.textContent = "发布中...";
+    const res = await sbRest("posts", "POST", { user_id:id.userId, nickname:id.nickname, content, category:plaza.cat }, "return=representation");
+    postBtn.disabled = false; postBtn.textContent = "发布";
+    if (!res.ok) return toast("发布失败：" + (res.error || "请稍后重试"));
+    plaza.draft = ""; plaza.img = null; toast("发布成功"); loadPlaza(false);
+  };
+  const refreshBtn = document.getElementById("plazaRefresh"); if (refreshBtn) refreshBtn.onclick = () => loadPlaza(true);
+  const imgClear = document.getElementById("plazaImgClear"); if (imgClear) imgClear.onclick = () => { plaza.img = null; renderPlaza(); };
+  const nickBtn = document.getElementById("plazaNickBtn"); if (nickBtn) nickBtn.onclick = () => {
+    const id = getIdentity(); const name = prompt("输入新昵称（最多 12 个字）", id.nickname);
+    if (!name) return; const n = name.trim(); if (!n || n.length > 12) return toast("昵称需为 1-12 个字"); const bad = checkBadWord(n); if (bad) return toast("昵称包含不合适词语"); id.nickname = n; id.customName = n; localStorage.setItem("community_identity", JSON.stringify(id)); renderPlaza(); toast("昵称已更新");
+  };
+  m.querySelectorAll(".plaza-comment-toggle").forEach(btn => btn.onclick = async () => {
+    const pid = btn.dataset.post; plaza.open[pid] = !plaza.open[pid];
+    if (plaza.open[pid] && !plaza.comments[pid]) await loadComments(pid);
+    renderPlaza();
+  });
+  m.querySelectorAll(".plaza-comment-send").forEach(btn => btn.onclick = async () => {
+    const pid = btn.dataset.post; const ta = m.querySelector(`.plaza-c-input[data-post="${pid}"]`); let content = (ta?.value || "").trim();
+    if (!content && !plaza.commentImgs[pid]) return toast("写点评论内容");
+    if (content.length > 1000) return toast("评论太长，请精简");
+    const bad = checkBadWord(content); if (bad) return toast("内容包含不合适词语：" + bad);
+    if (plaza.commentImgs[pid]) content += "\n![图片](" + plaza.commentImgs[pid] + ")";
+    const id = getIdentity(); btn.disabled = true; btn.textContent = "发送中...";
+    const res = await sbRest("comments", "POST", { post_id:pid, user_id:id.userId, nickname:id.nickname, content }, "return=representation");
+    btn.disabled = false; btn.textContent = "发送评论";
+    if (!res.ok) return toast("评论失败：" + (res.error || "请稍后重试"));
+    plaza.commentDrafts[pid] = ""; plaza.commentImgs[pid] = null; await loadComments(pid); renderPlaza(); toast("评论成功");
+  });
+  const taPost = document.getElementById("plazaContent"); if (taPost) taPost.oninput = () => { plaza.draft = taPost.value; };
+  const catSel = document.getElementById("plazaCat"); if (catSel) catSel.onchange = () => { plaza.cat = catSel.value; };
+  m.querySelectorAll(".plaza-c-input").forEach(ta => ta.oninput = () => { plaza.commentDrafts[ta.dataset.post] = ta.value; });
+}
+SETS.forEach(st => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "tab"; b.textContent = st.n;
+  b.onclick = () => {
+    if (tmr) { clearInterval(tmr); tmr = null; }
+    left = 7200; CUR = st.id;
+    [...$("#nav").children].forEach(x => x.classList.toggle("on", x === b));
+    render();
+  };
+  $("#nav").appendChild(b);
+});
+$("#nav").children[0].classList.add("on");
+$("#totalCount").textContent = Object.keys(Q).length + " 题";
+render();
+</script>
+</body>
+</html>
