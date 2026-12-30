@@ -155,6 +155,7 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .plaza-tag{border:1.5px solid var(--ink);border-radius:999px;padding:1px 7px;background:var(--paper-2);color:var(--ink);font:11px var(--font-mono)}
 .plaza-content{font-size:15px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
 .plaza-img{display:block;max-width:100%;max-height:420px;border:2px solid var(--ink);border-radius:12px;margin:8px 0;object-fit:contain;background:#fff}
+.plaza-link{color:var(--blue);font-weight:700;text-decoration:underline}
 .plaza-actions{display:flex;gap:8px;margin-top:6px}
 .plaza-actions button{border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 12px/1 var(--font-sans);padding:6px 10px;cursor:pointer}
 .plaza-comments{border-top:1px dashed #d6d0c1;margin-top:10px;padding-top:8px}
@@ -870,7 +871,7 @@ $("#main").addEventListener("click", ev => {
     else toast("回答正确");
     return;
   }
-  if (ev.target.closest(".rv")) { inlineAnswer(card, id, true); return; }
+  if (ev.target.closest(".rv")) { inlineAnswer(card, id); return; }
 });
 $("#main").addEventListener("input", ev => {
   if (ev.target.id === "fq") {
@@ -926,6 +927,8 @@ function hashStr(s){ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i
 function richText(text){
   let s = esc(text || "");
   s = s.replace(/!\[[^\]]*\]\((data:image\/[a-zA-Z+]+;base64,[A-Za-z0-9+/=]+)\)/g, (m, url) => `<img class="plaza-img" src="${url}" alt="讨论图片">`);
+  s = s.replace(/!\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/g, (m, url) => `<img class="plaza-img" src="${url}" alt="讨论图片" loading="lazy">`);
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, label, url) => `<a class="plaza-link" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`);
   return s;
 }
 function compressImage(file, maxSide, quality){
@@ -952,6 +955,30 @@ function compressImage(file, maxSide, quality){
     reader.readAsDataURL(file);
   });
 }
+function dataURLtoBlob(dataURL){
+  const parts = dataURL.split(",");
+  const mime = (parts[0].match(/data:(.*?);/) || [])[1] || "image/jpeg";
+  const bin = atob(parts[1]); const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], {type:mime});
+}
+async function uploadDataURLToHost(dataURL){
+  const blob = dataURLtoBlob(dataURL);
+  const servers = ["store-na-phx-4","store3","store6","store-na-phx-3","store-na-phx-5","store-eu-par-6","store-eu-par-11"];
+  let lastErr = "";
+  for (const srv of servers) {
+    try {
+      const fd = new FormData();
+      fd.append("file", blob, "physics-" + Date.now() + ".jpg");
+      const res = await fetch("https://" + srv + ".gofile.io/uploadFile", {method:"POST", body:fd});
+      if (!res.ok) { lastErr = "HTTP " + res.status; continue; }
+      const j = await res.json();
+      if (j.status === "ok" && j.data && j.data.downloadPage) return j.data.downloadPage;
+      lastErr = (j && j.status) || "upload failed";
+    } catch(e) { lastErr = e.message; }
+  }
+  throw new Error("图片上传失败：" + lastErr);
+}
 async function loadPlaza(showTip){
   if (!navigator.onLine) { plaza.error = "当前未联网，广场需要联网"; plaza.loading = false; renderPlaza(); return; }
   plaza.loading = true; plaza.error = ""; renderPlaza();
@@ -972,7 +999,7 @@ function renderPlaza(){
   const st = SETS.find(x => x.id === "PLAZA");
   const me = getIdentity();
   let h = sectionHead(st, "COMMUNITY");
-  h += `<div class="plaza-form"><h3>发一条讨论</h3><div class="plaza-me">当前昵称：<b id="plazaMe">${esc(me.nickname)}</b><button type="button" id="plazaNickBtn">改昵称</button></div><div class="plaza-row"><select id="plazaCat">${PLAZA_CATS.map(c => `<option value="${esc(c)}" ${plaza.cat === c ? "selected" : ""}>${esc(c.replace("大物B·",""))}</option>`).join("")}</select><span class="plaza-note">匿名发帖，不需要注册</span></div><textarea id="plazaContent" class="plaza-textarea" placeholder="写下你的问题、解题思路或复习心得...">${esc(plaza.draft)}</textarea><div class="plaza-row"><label class="plaza-file">添加图片<input type="file" id="plazaImg" accept="image/*"></label>${plaza.img ? `<button type="button" id="plazaImgClear" class="danger">移除图片</button>` : `<span class="plaza-note">可选：一张图片</span>`}</div>${plaza.img ? `<img class="plaza-preview" src="${plaza.img}" alt="图片预览">` : ""}<div class="plaza-row"><button type="button" id="plazaPostBtn" class="primary">发布</button><button type="button" id="plazaRefresh">刷新广场</button></div><div class="plaza-note">图片会自动压缩后随帖子保存；请勿发布无关广告。讨论区数据与 tjkb 共用同一套公开后端，按“大物B”分区展示。</div></div>`;
+  h += `<div class="plaza-form"><h3>发一条讨论</h3><div class="plaza-me">当前昵称：<b id="plazaMe">${esc(me.nickname)}</b><button type="button" id="plazaNickBtn">改昵称</button></div><div class="plaza-row"><select id="plazaCat">${PLAZA_CATS.map(c => `<option value="${esc(c)}" ${plaza.cat === c ? "selected" : ""}>${esc(c.replace("大物B·",""))}</option>`).join("")}</select><span class="plaza-note">匿名发帖，不需要注册</span></div><textarea id="plazaContent" class="plaza-textarea" placeholder="写下你的问题、解题思路或复习心得...">${esc(plaza.draft)}</textarea><div class="plaza-row"><label class="plaza-file">添加图片<input type="file" id="plazaImg" accept="image/*"></label>${plaza.img ? `<button type="button" id="plazaImgClear" class="danger">移除图片</button>` : `<span class="plaza-note">可选：一张图片</span>`}</div>${plaza.img ? `<img class="plaza-preview" src="${plaza.img}" alt="图片预览">` : ""}<div class="plaza-row"><button type="button" id="plazaPostBtn" class="primary">发布</button><button type="button" id="plazaRefresh">刷新广场</button></div><div class="plaza-note">图片会自动压缩后上传到图床，帖子里保存图片链接（点击查看）；请勿发布无关广告。讨论区数据与 tjkb 共用同一套公开后端，按“大物B”分区展示。</div></div>`;
   if (plaza.error) h += `<div class="plaza-empty">${esc(plaza.error)}</div>`;
   else if (plaza.loading && !plaza.loaded) h += `<div class="plaza-empty">正在加载广场...</div>`;
   else if (!plaza.posts.length) h += `<div class="plaza-empty">还没有帖子，来发第一条吧。</div>`;
@@ -998,8 +1025,13 @@ function renderPlaza(){
     if (!content && !plaza.img) return toast("写点内容或添加图片再发布");
     if (content.length > 2000) return toast("内容太长，请精简到 2000 字以内");
     const bad = checkBadWord(content); if (bad) return toast("内容包含不合适词语：" + bad);
-    if (plaza.img) content += "\n![图片](" + plaza.img + ")";
     postBtn.disabled = true; postBtn.textContent = "发布中...";
+    if (plaza.img) {
+      postBtn.textContent = "上传图片中...";
+      try { const imgUrl = await uploadDataURLToHost(plaza.img); content += "\n[图片](" + imgUrl + ")"; }
+      catch(e) { postBtn.disabled = false; postBtn.textContent = "发布"; return toast(e.message || "图片上传失败"); }
+      postBtn.textContent = "发布中...";
+    }
     const res = await sbRest("posts", "POST", { user_id:id.userId, nickname:id.nickname, content, category:plaza.cat }, "return=representation");
     postBtn.disabled = false; postBtn.textContent = "发布";
     if (!res.ok) return toast("发布失败：" + (res.error || "请稍后重试"));
@@ -1021,8 +1053,13 @@ function renderPlaza(){
     if (!content && !plaza.commentImgs[pid]) return toast("写点评论内容");
     if (content.length > 1000) return toast("评论太长，请精简");
     const bad = checkBadWord(content); if (bad) return toast("内容包含不合适词语：" + bad);
-    if (plaza.commentImgs[pid]) content += "\n![图片](" + plaza.commentImgs[pid] + ")";
     const id = getIdentity(); btn.disabled = true; btn.textContent = "发送中...";
+    if (plaza.commentImgs[pid]) {
+      btn.textContent = "上传图片中...";
+      try { const imgUrl = await uploadDataURLToHost(plaza.commentImgs[pid]); content += "\n[图片](" + imgUrl + ")"; }
+      catch(e) { btn.disabled = false; btn.textContent = "发送评论"; return toast(e.message || "图片上传失败"); }
+      btn.textContent = "发送中...";
+    }
     const res = await sbRest("comments", "POST", { post_id:pid, user_id:id.userId, nickname:id.nickname, content }, "return=representation");
     btn.disabled = false; btn.textContent = "发送评论";
     if (!res.ok) return toast("评论失败：" + (res.error || "请稍后重试"));
