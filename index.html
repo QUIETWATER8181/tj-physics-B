@@ -1058,6 +1058,18 @@ function dataURLtoBlob(dataURL){
 }
 async function uploadDataURLToHost(dataURL){
   const blob = dataURLtoBlob(dataURL);
+  // 优先上传到 Supabase Storage 公共桶 physics-images，返回可直接内嵌的图片直链
+  try {
+    const ext = (blob.type === "image/png") ? "png" : "jpg";
+    const path = "physics-" + Date.now() + "-" + Math.random().toString(36).slice(2,8) + "." + ext;
+    const res = await fetch(SB_URL + "/storage/v1/object/physics-images/" + path, {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": blob.type || "image/jpeg", "x-upsert": "false" },
+      body: blob
+    });
+    if (res.ok) return { url: SB_URL + "/storage/v1/object/public/physics-images/" + path, inline: true };
+  } catch(e) {}
+  // 备用：Gofile 图床（返回下载页链接，不能直接内嵌）
   const servers = ["store-na-phx-4","store3","store6","store-na-phx-3","store-na-phx-5","store-eu-par-6","store-eu-par-11"];
   let lastErr = "";
   for (const srv of servers) {
@@ -1067,7 +1079,7 @@ async function uploadDataURLToHost(dataURL){
       const res = await fetch("https://" + srv + ".gofile.io/uploadFile", {method:"POST", body:fd});
       if (!res.ok) { lastErr = "HTTP " + res.status; continue; }
       const j = await res.json();
-      if (j.status === "ok" && j.data && j.data.downloadPage) return j.data.downloadPage;
+      if (j.status === "ok" && j.data && j.data.downloadPage) return { url: j.data.downloadPage, inline: false };
       lastErr = (j && j.status) || "upload failed";
     } catch(e) { lastErr = e.message; }
   }
@@ -1093,7 +1105,7 @@ function renderPlaza(){
   const st = SETS.find(x => x.id === "PLAZA");
   const me = getIdentity();
   let h = sectionHead(st, "COMMUNITY");
-  h += `<div class="plaza-form"><h3>发一条讨论</h3><div class="plaza-me">当前昵称：<b id="plazaMe">${esc(me.nickname)}</b><button type="button" id="plazaNickBtn">改昵称</button></div><div class="plaza-row"><select id="plazaCat">${PLAZA_CATS.map(c => `<option value="${esc(c)}" ${plaza.cat === c ? "selected" : ""}>${esc(c.replace("大物B·",""))}</option>`).join("")}</select><span class="plaza-note">匿名发帖，不需要注册</span></div><textarea id="plazaContent" class="plaza-textarea" placeholder="写下你的问题、解题思路或复习心得...">${esc(plaza.draft)}</textarea><div class="plaza-row"><label class="plaza-file">添加图片<input type="file" id="plazaImg" accept="image/*"></label>${plaza.img ? `<button type="button" id="plazaImgClear" class="danger">移除图片</button>` : `<span class="plaza-note">可选：一张图片</span>`}</div>${plaza.img ? `<img class="plaza-preview" src="${plaza.img}" alt="图片预览">` : ""}<div class="plaza-row"><button type="button" id="plazaPostBtn" class="primary">发布</button><button type="button" id="plazaRefresh">刷新广场</button></div><div class="plaza-note">图片会自动压缩后上传到图床，帖子里保存图片链接（点击查看）；请勿发布无关广告。讨论区数据与 tjkb 共用同一套公开后端，按“大物B”分区展示。</div></div>`;
+  h += `<div class="plaza-form"><h3>发一条讨论</h3><div class="plaza-me">当前昵称：<b id="plazaMe">${esc(me.nickname)}</b><button type="button" id="plazaNickBtn">改昵称</button></div><div class="plaza-row"><select id="plazaCat">${PLAZA_CATS.map(c => `<option value="${esc(c)}" ${plaza.cat === c ? "selected" : ""}>${esc(c.replace("大物B·",""))}</option>`).join("")}</select><span class="plaza-note">匿名发帖，不需要注册</span></div><textarea id="plazaContent" class="plaza-textarea" placeholder="写下你的问题、解题思路或复习心得...">${esc(plaza.draft)}</textarea><div class="plaza-row"><label class="plaza-file">添加图片<input type="file" id="plazaImg" accept="image/*"></label>${plaza.img ? `<button type="button" id="plazaImgClear" class="danger">移除图片</button>` : `<span class="plaza-note">可选：一张图片</span>`}</div>${plaza.img ? `<img class="plaza-preview" src="${plaza.img}" alt="图片预览">` : ""}<div class="plaza-row"><button type="button" id="plazaPostBtn" class="primary">发布</button><button type="button" id="plazaRefresh">刷新广场</button></div><div class="plaza-note">图片会自动压缩后上传到图床，正常会在帖子里直接显示；请勿发布无关广告。讨论区数据与 tjkb 共用同一套公开后端，按“大物B”分区展示。</div></div>`;
   if (plaza.error) h += `<div class="plaza-empty">${esc(plaza.error)}</div>`;
   else if (plaza.loading && !plaza.loaded) h += `<div class="plaza-empty">正在加载广场...</div>`;
   else if (!plaza.posts.length) h += `<div class="plaza-empty">还没有帖子，来发第一条吧。</div>`;
@@ -1122,7 +1134,7 @@ function renderPlaza(){
     postBtn.disabled = true; postBtn.textContent = "发布中...";
     if (plaza.img) {
       postBtn.textContent = "上传图片中...";
-      try { const imgUrl = await uploadDataURLToHost(plaza.img); content += "\n[查看图片](" + imgUrl + ")"; }
+      try { const img = await uploadDataURLToHost(plaza.img); content += img.inline ? "\n![图片](" + img.url + ")" : "\n[查看图片](" + img.url + ")"; }
       catch(e) { postBtn.disabled = false; postBtn.textContent = "发布"; return toast(e.message || "图片上传失败"); }
       postBtn.textContent = "发布中...";
     }
@@ -1150,7 +1162,7 @@ function renderPlaza(){
     const id = getIdentity(); btn.disabled = true; btn.textContent = "发送中...";
     if (plaza.commentImgs[pid]) {
       btn.textContent = "上传图片中...";
-      try { const imgUrl = await uploadDataURLToHost(plaza.commentImgs[pid]); content += "\n[查看图片](" + imgUrl + ")"; }
+      try { const img = await uploadDataURLToHost(plaza.commentImgs[pid]); content += img.inline ? "\n![图片](" + img.url + ")" : "\n[查看图片](" + img.url + ")"; }
       catch(e) { btn.disabled = false; btn.textContent = "发送评论"; return toast(e.message || "图片上传失败"); }
       btn.textContent = "发送中...";
     }
