@@ -631,29 +631,26 @@ qz93:{s:"热学计算",ty:"calc",q:"如图，器壁与活塞均绝热的容器�
 });
 const ids = a => a.split(" ");
 const SETS = [
-  {id:"S1", n:"专项1 力学", desc:"运动学、牛顿定律、动量与能量 · 27 题", ids:ids("m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16 m17 x1 x2 x3 x4 qy1 qy2 qy11 qm2 qm4 qm15")},
-  {id:"S2", n:"专项2 刚体", desc:"转动惯量、定轴转动、角动量守恒 · 35 题", ids:ids("r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 x5 x6 x7 x8 x9 x10 qy3 qy13 qy14 qy21 qm1 qm3 qm6 qm7 qm8 qm16 qm17")},
-  {id:"S3", n:"专项3 振动波动", desc:"简谐振动、机械波、驻波、多普勒 · 45 题", ids:ids("v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 x11 x12 x13 x14 x15 x16 x17 x18 qy4 qy5 qy6 qy12 qy15 qy16 qy22 qm5")},
-  {id:"S4", n:"专项4 相对论", desc:"洛伦兹变换、时间延缓、质能关系 · 27 题", ids:ids("l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 x19 x20 x21 x22 qy7 qy18 qy23 qm9 qm11 qm12 qm13 qm14 qm20")},
-  {id:"S5", n:"专项5 热学概念", desc:"气体动理论、热力学概念与过程判断 · 33 题", ids:ids("h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 x23 qy8 qy9 qy10 qy17 qy20")},
-  {id:"S6", n:"专项6 热学计算", desc:"循环、速率分布、复摆、拍与能流密度 · 25 题", ids:ids("c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 x24 x25 x26 x27 x28 x29 x30 qy19 qy24 qm10 qm18 qm19")},
-  {id:"S7", n:"专项7 综合补漏", desc:"力学、刚体、振动波动综合补漏 · 13 题", ids:ids("e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13")},
-  {id:"K", n:"老师划重点", desc:"按 12-29 答疑口径整理的公式与知识点", knowledge:true},
+  {id:"S1", n:"专项1 力学", desc:"运动学、牛顿定律、动量与能量 · 52 题", ids:ids("m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16 m17 x1 x2 x3 x4 qy1 qy2 qy11 qm2 qm4 qm15 qz8 qz9 qz11 qz12 qz50 qz51 qz52 qz53 qz54 qz55 qz56 qz57 qz58 qz60 qz61 qz62 qz63 e1 e2 e3 e4 e5 e6 e7 e13")},
+  {id:"S2", n:"专项2 刚体", desc:"转动惯量、定轴转动、角动量守恒 · 61 题", ids:ids("r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 x5 x6 x7 x8 x9 x10 qy3 qy13 qy14 qy21 qm1 qm3 qm6 qm7 qm8 qm16 qm17 qz2 qz3 qz14 qz21 qz35 qz36 qz44 qz45 qz59 qz64 qz65 qz66 qz67 qz68 qz69 qz70 qz71 qz72 qz73 qz74 qz75 qz76 qz77 qz78 e8 e9")},
+  {id:"S3", n:"专项3 振动波动", desc:"简谐振动、机械波、驻波、多普勒 · 72 题", ids:ids("v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 x11 x12 x13 x14 x15 x16 x17 x18 qy4 qy5 qy6 qy12 qy15 qy16 qy22 qm5 qz5 qz6 qz10 qz17 qz23 qz24 qz27 qz28 qz29 qz33 qz34 qz38 qz39 qz40 qz47 qz48 qz49 qz81 qz84 qz85 qz88 qz89 qz91 qz92 e10 e11 e12")},
+  {id:"S4", n:"专项4 相对论", desc:"洛伦兹变换、时间延缓、质能关系 · 32 题", ids:ids("l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 x19 x20 x21 x22 qy7 qy18 qy23 qm9 qm11 qm12 qm13 qm14 qm20 qz4 qz15 qz16 qz37 qz46")},
+  {id:"S5", n:"专项5 热学概念", desc:"气体动理论、热力学概念与过程判断 · 50 题", ids:ids("h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 x23 qy8 qy9 qy10 qy17 qy20 qz1 qz7 qz13 qz18 qz20 qz22 qz25 qz26 qz30 qz31 qz41 qz42 qz43 qz79 qz80 qz86 qz87")},
+  {id:"S6", n:"专项6 热学计算", desc:"循环、速率分布、复摆、拍与能流密度 · 31 题", ids:ids("c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 x24 x25 x26 x27 x28 x29 x30 qy19 qy24 qm10 qm18 qm19 qz19 qz32 qz82 qz83 qz90 qz93")},
+  {id:"K1", n:"力学", desc:"运动学与质点动力学 · 6 条公式与易错点", knowledge:true, ksec:0},
+  {id:"K2", n:"刚体", desc:"转动惯量、转动定律、角动量守恒 · 7 条", knowledge:true, ksec:1},
+  {id:"K3", n:"振动与波动", desc:"简谐运动、机械波、驻波、多普勒 · 9 条", knowledge:true, ksec:2},
+  {id:"K4", n:"狭义相对论", desc:"洛伦兹变换、时间延缓与长度收缩、相对论动力学 · 6 条", knowledge:true, ksec:3},
+  {id:"K5", n:"热学", desc:"气体动理论、热力学第一定律、循环与分布 · 13 条", knowledge:true, ksec:4},
+  {id:"K6", n:"综合·题型与卷面", desc:"四道大题格局、三禁令、卷面得分 · 3 条", knowledge:true, ksec:5},
   {id:"M1", n:"模拟卷 1", desc:"10 单选 + 6 填空 + 4 计算 · 120 分钟", mock:1, mc:ids("h1 h2 h3 h4 h5 h6 h7 h8 h9 v10"), fb:ids("m2 m4 r5 r8 v7 v9"), calc:ids("r6 v8 l9 c1")},
   {id:"M2", n:"模拟卷 2", desc:"10 单选 + 6 填空 + 4 计算 · 120 分钟", mock:1, mc:ids("h12 h13 h14 h15 h16 h17 h18 m15 m16 l2"), fb:ids("m5 m9 m12 r7 r9 v4"), calc:ids("r13 v6 l1 c7")},
   {id:"M3", n:"回忆卷 2025-2026第一学期A卷", desc:"10 单选 + 10 填空 + 4 计算 · 回忆版限时模考", mock:1, mc:ids("qy1 qy2 qy3 qy4 qy5 qy6 qy7 qy8 qy9 qy10"), fb:ids("qy11 qy12 qy13 qy14 qy15 qy16 qy17 qy18 qy19 qy20"), calc:ids("qy21 qy22 qy23 qy24")},
-  {id:"R1", n:"回忆卷 2024-2025第一学期期末", desc:"21 题 · 回忆版 · 不限时刷", ids:ids("qz1 qz2 qz3 qz4 qz5 qz6 qz7 qz8 qz9 qz10 qz11 qz12 qz13 qz14 qz15 qz16 qz17 qz18 qz19 qz20 qz21")},
-  {id:"R2", n:"回忆卷 2022-2023第一学期期末", desc:"13 题 · 回忆版 · 不限时刷", ids:ids("qz22 qz23 qz24 qz25 qz26 qz27 qz28 qz29 qz30 qz31 qz32 qz33 qz34")},
-  {id:"R3", n:"回忆卷 2013-2014第二学期期末重考B卷", desc:"15 题 · 回忆版 · 不限时刷", ids:ids("qz35 qz36 qz37 qz38 qz39 qz40 qz41 qz42 qz43 qz44 qz45 qz46 qz47 qz48 qz49")},
-  {id:"R4", n:"回忆卷 2014-2015第二学期期中", desc:"17 题 · 回忆版 · 不限时刷", ids:ids("qz50 qz51 qz52 qz53 qz54 qz55 qz56 qz57 qz58 qz59 qz60 qz61 qz62 qz63 qz64 qz65 qz66")},
-  {id:"R5", n:"回忆卷 2012-2013第一学期期末A卷", desc:"12 题 · 回忆版 · 不限时刷", ids:ids("qz67 qz68 qz69 qz70 qz71 qz72 qz73 qz74 qz75 qz76 qz77 qz78")},
-  {id:"R6", n:"回忆卷 2020-2021第一学期期末A卷", desc:"7 题 · 回忆版 · 不限时刷", ids:ids("qz79 qz80 qz81 qz82 qz83 qz84 qz85")},
-  {id:"R7", n:"回忆卷 2013-2014第一学期期末A卷", desc:"8 题 · 回忆版 · 不限时刷", ids:ids("qz86 qz87 qz88 qz89 qz90 qz91 qz92 qz93")},
   {id:"PLAZA", n:"广场", desc:"同学们的大物B讨论区 · 支持文字和图片", plaza:true}
 ];
 const AREAS = [
-  {id:"learn", n:"学习", ids:["K"], desc:"知识点 / 理论 / 公式"},
-  {id:"practice", n:"专题", ids:["S1","S2","S3","S4","S5","S6","S7", "R1", "R2", "R3", "R4", "R5", "R6", "R7"], desc:"按板块专项练习"},
+  {id:"learn", n:"学习", ids:["K1","K2","K3","K4","K5","K6"], desc:"知识点 / 理论 / 公式"},
+  {id:"practice", n:"专题", ids:["S1","S2","S3","S4","S5","S6"], desc:"按板块专项练习"},
   {id:"mock", n:"模拟卷", ids:["M1","M2","M3"], desc:"整卷计时模拟"},
   {id:"plaza", n:"广场", ids:["PLAZA"], desc:"同学讨论"}
 ];
@@ -881,8 +878,9 @@ function renderCues(st){
 function renderKnowledge(st){
   const m = $("#main");
   let h = sectionHead(st);
-  KNOW.forEach((sec, si) => {
-    h += `<details class="know-sec" ${si === 0 ? "open" : ""}><summary><span>${esc(sec.h)}</span><span class="know-count">${sec.items.length} 条</span></summary><div class="know-body">`;
+  const klist = KNOW.map((sec, si) => [sec, si]).filter(([sec, si]) => typeof st.ksec !== "number" || si === st.ksec);
+  klist.forEach(([sec, si]) => {
+    h += `<details class="know-sec" open><summary><span>${esc(sec.h)}</span><span class="know-count">${sec.items.length} 条</span></summary><div class="know-body">`;
     sec.items.forEach(it => {
       h += `<div class="kitem"><div class="klabel">${esc(it.t)}</div>${it.f ? `<div class="kformula">${esc(it.f)}</div>` : ""}${it.d ? `<div class="kdesc">${esc(it.d)}</div>` : ""}${it.long ? `<details class="fig"><summary>详解（小白版）</summary><div class="kdesc">${esc(it.long)}</div></details>` : ""}${figHtml("know:" + si + ":" + it.t, "图")}</div>`;
     });
