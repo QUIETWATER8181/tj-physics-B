@@ -39,6 +39,12 @@ nav::-webkit-scrollbar{height:4px}
 .tab{appearance:none;border:2px solid transparent;background:transparent;color:var(--ink);font:700 13px/1 var(--font-sans);padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
 .tab:hover{border-color:var(--ink);background:var(--card)}
 .tab.on{background:var(--ink);color:var(--lime);border-color:var(--ink);box-shadow:2px 2px 0 var(--blue)}
+#nav.areanav .tab{font-size:15px;padding:10px 16px}
+.subnav{max-width:var(--max);margin:0 auto;padding:0 14px 10px;display:flex;gap:6px;flex-wrap:wrap;overflow-x:auto;scrollbar-width:thin}
+.subnav::-webkit-scrollbar{height:4px}
+.subtab{appearance:none;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 12.5px/1 var(--font-sans);padding:6px 11px;cursor:pointer;white-space:nowrap;box-shadow:2px 2px 0 var(--ink);transition:background .15s,color .15s,transform .12s}
+.subtab:hover{background:var(--paper-2);transform:translate(1px,1px)}
+.subtab.on{background:var(--blue);color:#fff;border-color:var(--ink)}
 main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:6px 0 14px;flex-wrap:wrap}
 .section-head > *{min-width:0}
@@ -202,6 +208,7 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
   .brand-sub{font-size:9px}
   .top-meta{display:none}
   nav{padding:6px 8px 8px;flex-wrap:nowrap}
+  .subnav{padding:0 8px 8px;flex-wrap:nowrap}
   .tab{font-size:12px;padding:7px 10px}
   main{padding:12px 10px 60px}
   .section-head{display:block;margin-top:2px}
@@ -248,7 +255,8 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
       <span class="count" id="totalCount"></span>
     </div>
   </div>
-  <nav id="nav" aria-label="题库分组"></nav>
+  <nav id="nav" class="areanav" aria-label="学习区域"></nav>
+  <div id="subnav" class="subnav" aria-label="子区块"></div>
 </header>
 <main id="main"></main>
 <footer class="foot">本地离线可用 · 公式由本地 KaTeX 渲染 · 仅供学习参考</footer>
@@ -470,6 +478,19 @@ const SETS = [
   ]},
   {id:"PLAZA", n:"广场", desc:"同学们的大物B讨论区 · 支持文字和图片", plaza:true}
 ];
+const AREAS = [
+  {id:"learn", n:"学习", ids:["K","CUE"], desc:"知识点 / 理论 / 公式"},
+  {id:"practice", n:"专题", ids:["S1","S2","S3","S4","S5","S6","S7"], desc:"按板块专项练习"},
+  {id:"mock", n:"模拟卷", ids:["M1","M2"], desc:"整卷计时模拟"},
+  {id:"plaza", n:"广场", ids:["PLAZA"], desc:"同学讨论"}
+];
+const PLAZA_FILTERS = [
+  {id:"all", n:"全部"},
+  {id:"提问", n:"提问"},
+  {id:"解题", n:"解题"},
+  {id:"分享", n:"分享"},
+  {id:"mine", n:"我的帖子"}
+];
 const KNOW = [
   {h:"力学（运动学与质点动力学）", items:[
     {t:"必量代换", f:"$a=\\frac{dv}{dt}=v\\frac{dv}{dx}$；$\\int\\frac{v\\,dv}{a(v)}=\\int dx$", d:"已知 $a(v)$ 或 $a(x)$ 求 $v(x)$ 时用；分离变量后把初值放在积分下限。"},
@@ -537,9 +558,11 @@ S.notes = typeof S.notes === "string" ? S.notes : "";
 S.userAns = S.userAns && typeof S.userAns === "object" ? S.userAns : {};
 S.self = S.self && typeof S.self === "object" ? S.self : {};
 let CUR = SETS[0].id;
+let CUR_AREA = "practice";
+let lastByArea = {learn:"K", practice:"S1", mock:"M1", plaza:"PLAZA"};
 let F = { q:"", w:false };
 let tmr = null, left = 7200;
-const plaza = {posts:[], loading:false, error:"", loaded:false, draft:"", img:null, cat:PLAZA_CATS[0], open:{}, comments:{}, commentDrafts:{}, commentImgs:{}};
+const plaza = {posts:[], loading:false, error:"", loaded:false, draft:"", img:null, cat:PLAZA_CATS[0], filter:"all", open:{}, comments:{}, commentDrafts:{}, commentImgs:{}};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const fmtTime = s => String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
@@ -1108,9 +1131,12 @@ function renderPlaza(){
   h += `<div class="plaza-form"><h3>发一条讨论</h3><div class="plaza-me">当前昵称：<b id="plazaMe">${esc(me.nickname)}</b><button type="button" id="plazaNickBtn">改昵称</button></div><div class="plaza-row"><select id="plazaCat">${PLAZA_CATS.map(c => `<option value="${esc(c)}" ${plaza.cat === c ? "selected" : ""}>${esc(c.replace("大物B·",""))}</option>`).join("")}</select><span class="plaza-note">匿名发帖，不需要注册</span></div><textarea id="plazaContent" class="plaza-textarea" placeholder="写下你的问题、解题思路或复习心得...">${esc(plaza.draft)}</textarea><div class="plaza-row"><label class="plaza-file">添加图片<input type="file" id="plazaImg" accept="image/*"></label>${plaza.img ? `<button type="button" id="plazaImgClear" class="danger">移除图片</button>` : `<span class="plaza-note">可选：一张图片</span>`}</div>${plaza.img ? `<img class="plaza-preview" src="${plaza.img}" alt="图片预览">` : ""}<div class="plaza-row"><button type="button" id="plazaPostBtn" class="primary">发布</button><button type="button" id="plazaRefresh">刷新广场</button></div><div class="plaza-note">图片会自动压缩后上传到图床，正常会在帖子里直接显示；请勿发布无关广告。讨论区数据与 tjkb 共用同一套公开后端，按“大物B”分区展示。</div></div>`;
   if (plaza.error) h += `<div class="plaza-empty">${esc(plaza.error)}</div>`;
   else if (plaza.loading && !plaza.loaded) h += `<div class="plaza-empty">正在加载广场...</div>`;
-  else if (!plaza.posts.length) h += `<div class="plaza-empty">还没有帖子，来发第一条吧。</div>`;
   else {
-    plaza.posts.forEach(p => {
+    let posts = plaza.posts;
+    if (plaza.filter === "mine") posts = posts.filter(p => p.user_id === me.userId);
+    else if (plaza.filter !== "all") posts = posts.filter(p => (p.category || "").replace("大物B·","") === plaza.filter);
+    if (!posts.length) h += `<div class="plaza-empty">当前筛选下还没有帖子。</div>`;
+    else posts.forEach(p => {
       const open = !!plaza.open[p.id];
       const cs = plaza.comments[p.id] || [];
       const color = AVATAR_COLORS[hashStr(p.user_id || p.nickname || "x") % AVATAR_COLORS.length];
@@ -1189,20 +1215,50 @@ function renderPlaza(){
   const catSel = document.getElementById("plazaCat"); if (catSel) catSel.onchange = () => { plaza.cat = catSel.value; };
   m.querySelectorAll(".plaza-c-input").forEach(ta => ta.oninput = () => { plaza.commentDrafts[ta.dataset.post] = ta.value; });
 }
-SETS.forEach(st => {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "tab"; b.textContent = st.n;
-  b.onclick = () => {
-    if (tmr) { clearInterval(tmr); tmr = null; }
-    left = 7200; CUR = st.id;
-    [...$("#nav").children].forEach(x => x.classList.toggle("on", x === b));
-    render();
-  };
-  $("#nav").appendChild(b);
-});
-$("#nav").children[0].classList.add("on");
+function renderAreaNav(){
+  const nav = $("#nav"); nav.innerHTML = "";
+  AREAS.forEach(a => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.textContent = a.n;
+    if (a.id === CUR_AREA) b.classList.add("on");
+    b.onclick = () => {
+      if (tmr) { clearInterval(tmr); tmr = null; }
+      left = 7200; CUR_AREA = a.id; CUR = lastByArea[a.id] || a.ids[0];
+      renderAreaNav(); render();
+    };
+    nav.appendChild(b);
+  });
+  renderSubnav();
+}
+function renderSubnav(){
+  const sub = $("#subnav"); sub.innerHTML = "";
+  const area = AREAS.find(a => a.id === CUR_AREA);
+  if (!area) return;
+  if (area.id === "plaza") {
+    PLAZA_FILTERS.forEach(f => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "subtab" + (plaza.filter === f.id ? " on" : "");
+      b.textContent = f.n;
+      b.onclick = () => { plaza.filter = f.id; renderSubnav(); render(); };
+      sub.appendChild(b);
+    });
+    return;
+  }
+  area.ids.forEach(id => {
+    const st = SETS.find(x => x.id === id); if (!st) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "subtab" + (id === CUR ? " on" : "");
+    b.textContent = st.n;
+    b.onclick = () => {
+      if (tmr) { clearInterval(tmr); tmr = null; }
+      left = 7200; CUR = id; lastByArea[CUR_AREA] = id;
+      renderSubnav(); render();
+    };
+    sub.appendChild(b);
+  });
+}
 $("#totalCount").textContent = Object.keys(Q).length + " 题";
-render();
+renderAreaNav(); render();
 </script>
 </body>
 </html>
