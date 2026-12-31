@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skc1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aic1" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+</defs>
+<g filter="url(#skc1)" fill="none" stroke="#11110f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 250 L410 250" marker-end="url(#aic1)"/>
+<path d="M60 250 L60 40" marker-end="url(#aic1)"/>
+<path d="M140 70 Q180 140 220 160" stroke-width="2" marker-end="url(#aic1)"/>
+<path d="M220 160 L220 190" stroke-width="2" marker-end="url(#aic1)"/>
+<path d="M220 190 Q180 185 140 130" stroke-width="2" marker-end="url(#aic1)"/>
+<path d="M140 130 L140 70" stroke-width="2" marker-end="url(#aic1)"/>
+<circle cx="140" cy="70" r="3" fill="#11110f" stroke="none"/>
+<circle cx="220" cy="160" r="3" fill="#11110f" stroke="none"/>
+<circle cx="220" cy="190" r="3" fill="#11110f" stroke="none"/>
+<circle cx="140" cy="130" r="3" fill="#11110f" stroke="none"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="48" y="48">p</text>
+<text x="400" y="270">V</text>
+<text x="124" y="64">A</text>
+<text x="228" y="156">B</text>
+<text x="228" y="204">C</text>
+<text x="120" y="138">D</text>
+<text x="146" y="88" fill="#0f7a3d">Q吸</text>
+<text x="230" y="178" fill="#ff7357">Q放</text>
+<text x="146" y="200" fill="#ff7357">Q放</text>
+<text x="132" y="104" fill="#0f7a3d" text-anchor="end">Q吸</text>
+</g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skv10" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="43" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aiv10" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+</defs>
+<g filter="url(#skv10)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 130 L415 130" stroke="#11110f" stroke-width="1.6" marker-end="url(#aiv10)"/>
+<polyline points="40,112 50,130 60,148 70,160 80,165 90,160 100,148 110,130 120,112 130,100 140,95 150,100 160,112 170,130 180,148 190,160 200,165 210,160 220,148 230,130 240,112 250,100 260,95 270,100 280,130 290,148" stroke="#11110f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/>
+<polyline points="40,148 50,130 60,112 70,100 80,95 90,100 100,112 110,130 120,148 130,160 140,165 150,160 160,148 170,130 180,112 190,100 200,95 210,100 220,112 230,130 240,148 250,160 260,165 270,160 280,130 290,112" stroke="#11110f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/>
+<polyline points="40,120 50,130 60,140 70,148 80,151 90,148 100,140 110,130 120,120 130,112 140,109 150,112 160,120 170,130 180,140 190,148 200,151 210,148 220,140 230,130 240,120 250,112 260,109 270,112 280,130 290,140" stroke="#11110f" stroke-width="2.5"/>
+<circle cx="110" cy="130" r="4" stroke="#11110f" stroke-width="1.8"/>
+<circle cx="170" cy="130" r="4" stroke="#11110f" stroke-width="1.8"/>
+<circle cx="230" cy="130" r="4" stroke="#11110f" stroke-width="1.8"/>
+<circle cx="80" cy="151" r="4" fill="#3655ff" stroke="none"/>
+<circle cx="140" cy="109" r="4" fill="#3655ff" stroke="none"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="402" y="122" font-size="13">x</text>
+<text x="70" y="184" fill="#3655ff">a</text>
+<text x="126" y="128" fill="#3655ff">b</text>
+<text x="128" y="246">a、b 分居波节两侧</text>
+</g>
+</svg>

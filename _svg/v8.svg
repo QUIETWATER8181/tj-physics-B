@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skv8" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="29" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aiv8" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+<marker id="abv8" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker>
+<marker id="acv8" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#ff7357"/></marker>
+</defs>
+<g filter="url(#skv8)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 150 L420 150" stroke="#11110f" stroke-width="1.6" marker-end="url(#aiv8)"/>
+<path d="M60 143 L60 157" stroke="#11110f" stroke-width="1.6"/>
+<polyline points="60,170 80,154 100,135 120,125 140,130 160,154 180,165 200,175 220,170 240,154 260,135 280,125 300,130 320,147 340,165 360,175 380,170" stroke="#3655ff" stroke-width="1.4"/>
+<polyline points="60,130 80,125 100,135 120,154 140,170 160,167 180,165 200,147 220,130 240,125 260,135 280,154 300,170 320,175 340,165 360,147 380,130" stroke="#ff7357" stroke-width="1.4"/>
+<polyline points="60,150 80,114 100,100 120,114 140,150 160,186 180,200 200,186 220,150 240,114 260,100 280,114 300,150 320,186 340,200 360,186 380,150" stroke="#11110f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/>
+<polyline points="60,150 80,186 100,200 120,186 140,150 160,114 180,100 200,114 220,150 240,186 260,200 280,186 300,150 320,114 340,100 360,114 380,150" stroke="#11110f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/>
+<polyline points="60,150 80,129 100,120 120,129 140,150 160,171 180,180 200,171 220,150 240,129 260,120 280,129 300,150 320,171 340,180 360,171 380,150" stroke="#11110f" stroke-width="2.5"/>
+<path d="M386 162 L402 158" stroke="#3655ff" stroke-width="1.4" marker-end="url(#abv8)"/>
+<path d="M402 140 L386 144" stroke="#ff7357" stroke-width="1.4" marker-end="url(#acv8)"/>
+<circle cx="60" cy="150" r="3.5" fill="#11110f" stroke="none"/>
+<circle cx="220" cy="150" r="3.5" fill="#11110f" stroke="none"/>
+<circle cx="380" cy="150" r="3.5" fill="#11110f" stroke="none"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="288" y="110" fill="#3655ff">y1</text>
+<text x="284" y="192" fill="#ff7357">y2</text>
+<text x="88" y="104">驻波</text>
+<text x="50" y="172" font-size="13">0</text>
+<text x="230" y="278" font-size="13">波节处始终静止</text>
+<text x="408" y="170" font-size="13">x</text>
+</g>
+</svg>

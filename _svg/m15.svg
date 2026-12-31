@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skm15" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="61" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<g filter="url(#skm15)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 45 L170 45 M270 45 L370 45"/>
+<path d="M80 45 l-8 -10 M100 45 l-8 -10 M120 45 l-8 -10 M140 45 l-8 -10 M160 45 l-8 -10 M280 45 l-8 -10 M300 45 l-8 -10 M320 45 l-8 -10 M340 45 l-8 -10 M360 45 l-8 -10" stroke-width="1.2"/>
+<path d="M120 45 L120 88 M320 45 L320 88"/>
+<path d="M114 58 l12 12 M126 58 l-12 12 M314 58 l12 12 M326 58 l-12 12" stroke="#ff7357" stroke-width="1.6"/>
+<rect x="104" y="88" width="32" height="22"/>
+<rect x="304" y="88" width="32" height="22"/>
+<path d="M120 110 l-12 10 l24 12 l-24 12 l24 12 l-24 12 l24 12 l-12 10 L120 195"/>
+<path d="M320 110 L320 195"/>
+<rect x="104" y="195" width="32" height="22"/>
+<rect x="304" y="195" width="32" height="22"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="120" y="104" font-size="13" text-anchor="middle">A</text>
+<text x="320" y="104" font-size="13" text-anchor="middle">A</text>
+<text x="120" y="211" font-size="13" text-anchor="middle">B</text>
+<text x="320" y="211" font-size="13" text-anchor="middle">B</text>
+<text x="120" y="248" font-size="13" text-anchor="middle">情形(1) 弹簧</text>
+<text x="320" y="248" font-size="13" text-anchor="middle">情形(2) 直绳</text>
+<text x="160" y="24">剪断悬绳瞬时</text>
+</g>
+</svg>

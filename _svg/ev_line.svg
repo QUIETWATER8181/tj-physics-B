@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skevl" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aievl" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+</defs>
+<g filter="url(#skevl)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 240 L410 240" stroke-width="1.8" marker-end="url(#aievl)"/>
+<path d="M70 240 L70 45" stroke-width="1.8" marker-end="url(#aievl)"/>
+<path d="M70 240 L340 90" stroke-width="2.2" marker-end="url(#aievl)"/>
+<circle cx="70" cy="240" r="3.5" fill="#11110f" stroke="none"/>
+<circle cx="340" cy="90" r="3.5" fill="#11110f" stroke="none"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="56" y="52">E</text>
+<text x="400" y="262">V</text>
+<text x="52" y="260">A</text>
+<text x="348" y="84">B</text>
+<text x="140" y="284" font-size="13">直线过原点→可判过程</text>
+</g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skm3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aim3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+<marker id="abm3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker>
+<marker id="acm3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#ff7357"/></marker>
+</defs>
+<g filter="url(#skm3)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 230 Q230 -50 400 230"/>
+<circle cx="60" cy="230" r="3.2" fill="#11110f" stroke="none"/>
+<circle cx="230" cy="88" r="3.2" fill="#11110f" stroke="none"/>
+<circle cx="400" cy="230" r="3.2" fill="#11110f" stroke="none"/>
+<path d="M60 230 L108 230" stroke-dasharray="4 4" stroke-width="1.2"/>
+<path d="M60 230 L140 207" marker-end="url(#aim3)"/>
+<path d="M95 230 A35 35 0 0 0 94 220" stroke-width="1.5"/>
+<path d="M60 230 L22 241" stroke="#ff7357" marker-end="url(#acm3)"/>
+<path d="M60 230 L75 283" stroke="#3655ff" marker-end="url(#abm3)"/>
+<path d="M230 88 L230 146" stroke="#3655ff" marker-end="url(#abm3)"/>
+<path d="M400 230 L440 242" stroke="#3655ff" marker-end="url(#abm3)"/>
+<path d="M400 230 L385 283" stroke="#3655ff" marker-end="url(#abm3)"/>
+<path d="M185 110 Q207 130 228 112" stroke-dasharray="5 4" stroke-width="1.5"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="44" y="250">A</text>
+<text x="222" y="76">B</text>
+<text x="390" y="250">C</text>
+<text x="146" y="202">v0</text>
+<text x="102" y="224">α</text>
+<text x="6" y="258" fill="#ff7357">aτ</text>
+<text x="80" y="294" fill="#3655ff">an</text>
+<text x="238" y="160" fill="#3655ff">an=g</text>
+<text x="248" y="84">aτ=0</text>
+<text x="424" y="262" fill="#3655ff">aτ</text>
+<text x="356" y="292" fill="#3655ff">an</text>
+<text x="192" y="148">ρ</text>
+</g>
+</svg>

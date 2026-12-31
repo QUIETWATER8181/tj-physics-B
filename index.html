@@ -66,7 +66,8 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .timer{font:800 15px/1 var(--font-mono);color:var(--blue)}
 .progress{width:100%;height:8px;border:2px solid var(--ink);border-radius:999px;background:var(--card);overflow:hidden;margin-top:2px}
 .progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s cubic-bezier(.2,.7,.2,1)}
-.q{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px 14px;margin-bottom:16px;animation:rise .28s both}
+.q{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px 14px;margin-bottom:16px}
+.q.anim{animation:rise .28s both}
 .q-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .qno{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);font:800 14px/1 var(--font-display);box-shadow:2px 2px 0 var(--ink)}
 .tag{display:inline-block;padding:2px 8px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--muted);font:11px/1.5 var(--font-mono)}
@@ -88,10 +89,10 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .btn-confirm{border:2px solid var(--ink);border-radius:999px;background:var(--blue);color:#fff;font:700 13px/1 var(--font-sans);padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
 .btn-confirm:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .btn-confirm:disabled{opacity:.55;cursor:default}
-.answer-inline{display:none;margin-top:12px;padding:12px 14px;border:2px solid var(--ink);border-left:6px solid var(--blue);border-radius:12px;background:#fbf8ec;font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.answer-inline{display:none;margin-top:12px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fbf8ec;font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
 .answer-inline.show{display:block}
-.answer-inline.ok{border-left-color:var(--ok);background:var(--ok-bg)}
-.answer-inline.no{border-left-color:var(--bad);background:var(--bad-bg)}
+.answer-inline.ok{border-left:6px solid var(--ok);background:var(--ok-bg)}
+.answer-inline.no{border-left:6px solid var(--bad);background:var(--bad-bg)}
 .answer-inline .katex{font-size:1.05em}
 .self-input{width:100%;min-height:64px;border:2px solid #d6d0c1;border-radius:12px;padding:9px 12px;font:15px/1.75 var(--font-sans);background:#fff;color:var(--ink);resize:vertical;margin:8px 0 2px;outline:none}
 .self-input:focus{border-color:var(--blue);box-shadow:3px 3px 0 var(--blue)}
@@ -104,6 +105,8 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .full-sheet{margin-top:0}
 .fs-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #d6d0c1}
 .fs-row:last-child{border-bottom:0}
+.fs-row[data-jump]{cursor:pointer}
+.fs-row[data-jump]:hover{background:#fbf8ec}
 .fs-no{display:inline-grid;place-items:center;min-width:30px;height:30px;border:2px solid var(--ink);border-radius:999px;background:var(--paper-2);font:800 12px/1 var(--font-display);flex:0 0 auto}
 .fs-main{min-width:0;flex:1}
 .fs-q{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:3px}
@@ -124,7 +127,7 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .ans-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 .ans-body{padding:4px 16px 14px 16px;border-top:1px dashed #d6d0c1}
 .sol-block{margin:10px 0}
-.sol-label{display:inline-block;font:800 11px/1.5 var(--font-mono);letter-spacing:.04em;color:var(--blue);border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px;background:var(--paper-2);margin-bottom:4px}
+.sol-label{display:inline-block;font:800 11px/1.5 var(--font-mono);letter-spacing:.04em;color:var(--blue);margin-bottom:2px}
 .sol-text{font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
 .sol-steps{margin:4px 0 0 20px;padding:0;font-size:15px;line-height:1.9}
 .sol-steps li{margin:5px 0}
@@ -141,6 +144,9 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .sheet-btn.done{background:var(--paper-2);border-color:var(--ink)}
 .sheet-btn.correct{background:var(--ok-bg);border-color:var(--ok);color:#0b5a2e}
 .sheet-btn.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.sheet-btn.flagged{outline:2px solid var(--yellow);outline-offset:1px}
+.btn-mark{border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 12.5px/1 var(--font-sans);padding:7px 11px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.btn-mark.on{background:var(--yellow)}
 .score-banner{background:var(--lime);border:2px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:10px 14px;margin-bottom:14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
 .score-banner strong{font:800 22px/1 var(--font-display)}
 .know-sec{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);margin-bottom:14px;overflow:hidden}
@@ -173,6 +179,11 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .plaza-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .plaza-preview{display:block;max-width:180px;max-height:180px;border:2px solid var(--ink);border-radius:12px;margin:8px 0;object-fit:cover}
 .plaza-post{display:flex;gap:12px}
+.plaza-post[data-post]{cursor:pointer}
+.plaza-me button{border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 12px/1 var(--font-sans);padding:5px 10px;cursor:pointer}
+.plaza-me button.primary{background:var(--blue);color:#fff}
+.plaza-me input{border:2px solid var(--ink);border-radius:999px;padding:6px 10px;font:13px var(--font-sans);background:var(--card);color:var(--ink);outline:none;width:150px}
+.plaza-me input:focus{box-shadow:2px 2px 0 var(--blue)}
 .plaza-avatar{width:40px;height:40px;flex:0 0 40px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:800 16px/1 var(--font-display);box-shadow:2px 2px 0 var(--ink)}
 .plaza-main{min-width:0;flex:1}
 .plaza-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:4px}
@@ -192,9 +203,22 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 .plaza-comment span{font-size:11px;color:var(--muted);margin-left:6px}
 .plaza-empty{padding:22px;text-align:center;color:var(--muted);border:2px dashed #c9c3b3;border-radius:14px;background:var(--card)}
 .plaza-note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:8px}
+.plaza-post.skel{pointer-events:none}
+.sk{position:relative;overflow:hidden;background:var(--paper-2)}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:skl 1.3s infinite}
+@keyframes skl{to{transform:translateX(100%)}}
+.sk-line{height:12px;margin:7px 0;border-radius:6px}
+.sk-pill{height:24px;width:64px;border-radius:999px}
 .cue{font-size:16px;line-height:2}
 .cue div{padding:8px 0;border-bottom:1px dashed #d6d0c1}
 .cue div:last-child{border-bottom:0}
+.fig{margin:8px 0 2px;text-align:center}
+.fig summary{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);font:700 12px/1 var(--font-sans);padding:6px 11px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);list-style:none}
+.fig summary::-webkit-details-marker{display:none}
+.fig summary::before{content:"▸ ";color:var(--blue)}
+.fig[open] summary::before{content:"▾ "}
+.fig[open] summary{margin-bottom:6px}
+.fig svg{display:block;max-width:min(100%,360px);height:auto;margin:0 auto}
 .empty{padding:24px;text-align:center;color:var(--muted);border:2px dashed #c9c3b3;border-radius:16px;background:var(--card)}
 .foot{max-width:var(--max);margin:0 auto;padding:0 16px 30px;color:var(--muted);font:11px/1.8 var(--font-mono)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--lime);padding:9px 16px;border-radius:999px;font:700 13px/1 var(--font-sans);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
@@ -259,7 +283,7 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
   <div id="subnav" class="subnav" aria-label="子区块"></div>
 </header>
 <main id="main"></main>
-<footer class="foot">本地离线可用 · 公式由本地 KaTeX 渲染 · 仅供学习参考</footer>
+<footer class="foot">本地离线可用 · 仅供学习参考</footer>
 <div class="toast" id="toast"></div>
 <script src="katex/katex.min.js"></script>
 <script src="katex/auto-render.min.js"></script>
@@ -267,9 +291,9 @@ main{max-width:var(--max);margin:0 auto;padding:18px 16px 80px}
 const Q={
 m1:{s:"力学",ty:"fb",q:"质点位矢 $r(t)=2t\\,\\vec i+(19-2t^2)\\,\\vec j$（国际单位制）。(1) 轨道方程；(2) $t=2\\,\\mathrm s$ 时的位置、速度、加速度；(3) 哪些时刻位矢与速度垂直？\n答：________",a:"(1) $y=19-x^2/2$；(2) $r=(4,11)\\,\\mathrm m$，$v=(2,-8)\\,\\mathrm{m/s}$，$a=(0,-4)\\,\\mathrm{m/s^2}$；(3) $t=0$ 与 $t=3\\,\\mathrm s$。",e:"答案：(1) y=19−x²/2；(2) 位置(4,11)、速度(2,−8)、加速度(0,−4)；(3) 0 秒和 3 秒。大白话：把 t=x/2 代进 y 式得轨道；求导得 v、a；垂直就是点乘为 0，即 8t(t²−9)=0，别漏 t=0。",src:"力学课件 p7–8｜40题01"},
 m2:{s:"力学",ty:"fb",q:"质点初速 $v_0=100\\,\\mathrm{m/s}$ 沿直线运动，加速度 $a=-10v$（国际单位制）。求停止前的总路程。\n答：________",a:"$x=10\\,\\mathrm m$",e:"答案：10 米。大白话：老师说的必量代换 a=v·dv/dx=−10v，约掉 v 得 dv/dx=−10，两边积分 x=100/10=10 米。",src:"力学课件 p9–10｜40题02"},
-m3:{s:"力学",ty:"calc",q:"斜抛：速率 $v_0$、仰角 $\\alpha$，经过最高点 $B$ 落到与 $A$ 等高的 $C$。求 $A$、$B$、$C$ 三点的切向加速度 $a_\\tau$、法向加速度 $a_n$、曲率半径 $\\rho$（切向以运动方向为正）。",a:"$A$：$a_\\tau=-g\\sin\\alpha$，$a_n=g\\cos\\alpha$，$\\rho=v_0^2/(g\\cos\\alpha)$；$B$：$a_\\tau=0$，$a_n=g$，$\\rho=v_0^2\\cos^2\\alpha/g$；$C$：$a_\\tau=+g\\sin\\alpha$，$a_n=g\\cos\\alpha$，$\\rho=v_0^2/(g\\cos\\alpha)$。",e:"答案：见左。大白话：全程加速度只有 g；把它拆到切向和法向就行——上升段切向拖慢(负)、下降段切向加快(正)、最高点只有法向；曲率半径一律 ρ=v²/an。",src:"力学课件 p11–13｜40题03"},
+m3:{s:"力学",ty:"calc",q:"斜抛：速率 $v_0$、仰角 $\\alpha$，经过最高点 $B$ 落到与 $A$ 等高的 $C$。求 $A$、$B$、$C$ 三点的切向加速度 $a_\\tau$、法向加速度 $a_n$、曲率半径 $\\rho$（切向以运动方向为正），轨迹与三点分解如图。",a:"$A$：$a_\\tau=-g\\sin\\alpha$，$a_n=g\\cos\\alpha$，$\\rho=v_0^2/(g\\cos\\alpha)$；$B$：$a_\\tau=0$，$a_n=g$，$\\rho=v_0^2\\cos^2\\alpha/g$；$C$：$a_\\tau=+g\\sin\\alpha$，$a_n=g\\cos\\alpha$，$\\rho=v_0^2/(g\\cos\\alpha)$。",e:"答案：见左。大白话：全程加速度只有 g；把它拆到切向和法向就行——上升段切向拖慢(负)、下降段切向加快(正)、最高点只有法向；曲率半径一律 ρ=v²/an。",src:"力学课件 p11–13｜40题03"},
 m4:{s:"力学",ty:"fb",q:"飞船从地面竖直上发，脱离地球引力所需的最小初速度？（$R=6.378\\times10^6\\,\\mathrm m$，$g=9.8\\,\\mathrm{m/s^2}$）\n答：________",a:"$v_0=\\sqrt{2gR}\\approx11.2\\,\\mathrm{km/s}$",e:"答案：约 11.2 千米/秒（第二宇宙速度）。大白话：能量守恒加必量代换积分，末速为 0 时解出 √(2gR)；别和第一宇宙速度 7.9 搞混。",src:"力学课件 p24–25｜40题04"},
-m5:{s:"力学",ty:"fb",q:"小球在水中由静止下沉：浮力常量 $B$、黏滞阻力 $kv$。求任意时刻速度 $v(t)$ 与终极速度；并解释雨滴为何不会无限加速。\n答：________",a:"$v(t)=\\frac{mg-B}{k}(1-e^{-kt/m})$；$v_T=\\frac{mg-B}{k}$；阻力随 v 增大→加速度减小→三力平衡后匀速。",e:"答案：v(t)=(mg−B)/k·(1−e^(−kt/m))，终极速度 (mg−B)/k。大白话：一阶微分方程分离变量积分；速度越大阻力越大，最后重力=浮力+阻力，就匀速了（所以雨滴不无限加速）。",src:"力学课件 p26–27｜40题05"},
+m5:{s:"力学",ty:"fb",q:"小球在水中由静止下沉：浮力常量 $B$、黏滞阻力 $kv$。求任意时刻速度 $v(t)$ 与终极速度；并解释雨滴为何不会无限加速。受力如图。\n答：________",a:"$v(t)=\\frac{mg-B}{k}(1-e^{-kt/m})$；$v_T=\\frac{mg-B}{k}$；阻力随 v 增大→加速度减小→三力平衡后匀速。",e:"答案：v(t)=(mg−B)/k·(1−e^(−kt/m))，终极速度 (mg−B)/k。大白话：一阶微分方程分离变量积分；速度越大阻力越大，最后重力=浮力+阻力，就匀速了（所以雨滴不无限加速）。",src:"力学课件 p26–27｜40题05"},
 m6:{s:"力学",ty:"mc",q:"水平圆盘以 $\\omega$ 转，小球经弹簧连轴心、相对盘静止。转盘上的观察者（非惯性系）解释“小球合力为零”是因为：",o:["弹簧弹力提供向心力","离心惯性力 $m\\omega^2 r$ 与弹力平衡","小球不受力","桌面摩擦平衡弹力"],a:1,e:"答案：选 B。大白话：地面看是弹力当向心力；盘上看（非惯性系）要补一个向外的离心惯性力，二者抵消所以“看起来”平衡。老师直播说惯性力必考。",src:"力学课件 p28–29｜40题06"},
 m7:{s:"力学",ty:"calc",q:"电梯以 $a$ 竖直向上加速，厢内轻滑轮跨轻绳挂 $m_1>m_2$。求两物相对电梯的加速度与绳张力。",a:"$a_r=\\frac{(m_1-m_2)(g+a)}{m_1+m_2}$，$T=\\frac{2m_1m_2(g+a)}{m_1+m_2}$。",e:"答案：把阿特伍德机结果里的 g 换成 g+a 就是答案。大白话：电梯向上加速等效重力变大(g+a)，直接套现成公式；电梯向下加速则换 g−a。",src:"力学课件 p30 例2-6｜40题07"},
 m8:{s:"力学",ty:"fb",q:"枪筒内 $F(t)=400-\\frac{4\\times10^5}{3}t$，出口速率 $300\\,\\mathrm{m/s}$ 且此时 $F=0$。求筒内时间、合力冲量、子弹质量。\n答：________",a:"$t=0.003\\,\\mathrm s$；$I=0.6\\,\\mathrm{N\\cdot s}$；$m=0.002\\,\\mathrm{kg}$",e:"答案：0.003 秒、0.6 牛·秒、2 克。大白话：F=0 解出 t；积分 F 得冲量；冲量=mv 解出 m。",src:"力学课件 p35｜40题08"},
@@ -286,10 +310,10 @@ r2:{s:"刚体",ty:"fb",q:"质量 $m$、半径 $R$ 的细圆环与薄圆盘：绕
 r3:{s:"刚体",ty:"fb",q:"实心圆柱($m_1,R_1$)与薄圆盘($m_2,R_2$)同轴固连，绕公共轴 $J=$？\n答：________",a:"$J=\\frac12 m_1R_1^2+\\frac12 m_2R_2^2$",e:"答案：½m₁R₁²+½m₂R₂²。大白话：轴垂直盘面、两部分质心都在轴上，直接相加，不用平行轴。",src:"力学课件 p59｜40题15"},
 r4:{s:"刚体",ty:"calc",q:"甲：外半径 $R_1$ 内半径 $R_2$ 的圆环板（面密度 $\\sigma$）绕过 $O$ 垂直轴 $J=$？乙：半径 $R$ 的圆盘挖去一个直径 $R$ 的孔（孔边过 $O$ 且与外圆内切），$J=$？",a:"甲 $\\frac12\\sigma\\pi(R_1^4-R_2^4)$；乙 $\\frac{13}{32}\\pi\\sigma R^4$",e:"答案：甲 ½σπ(R₁⁴−R₂⁴)；乙 13/32 πσR⁴。大白话：挖补法——先算整块再减去挖去块；挖去块质量用 σ 算（¼σπR²），它绕 O 还要平行轴移 R/2；老师红字提醒：先换密度再算。",src:"力学课件 p60｜40题16"},
 r5:{s:"刚体",ty:"fb",q:"均匀正方形薄片（边长 $a$、质量 $m$）：对角线轴 $J_1$ 与过中心平行于一边的轴 $J_2$ 的大小关系？并求 $J_1$。\n答：________",a:"$J_1=J_2=\\frac1{12}ma^2$",e:"答案：相等，都是 (1/12)ma²。大白话：正方形中心面内任意轴都一样（对称），垂直轴 Jz=⅙ma²，垂直轴定理平分得 1/12ma²；分母是 12 不是 6。",src:"力学课件 p63｜40题17"},
-r6:{s:"刚体",ty:"calc",q:"实心滑轮 $M=16\\,\\mathrm{kg}$、$R=0.15\\,\\mathrm m$，绳端挂 $m=8\\,\\mathrm{kg}$ 由静止释放。求 1 s 内重物下落距离与绳张力（$g=10$）。",a:"$a=\\frac{mg}{m+M/2}=5\\,\\mathrm{m/s^2}$；$h=2.5\\,\\mathrm m$；$T=40\\,\\mathrm N$",e:"答案：5 m/s²、2.5 米、40 牛。大白话：滑轮有质量→两侧张力不等：mg−T=ma 和 TR=½MR²·(a/R) 联立；a=mg/(m+M/2)。",src:"力学课件 p65 例4｜40题18"},
+r6:{s:"刚体",ty:"calc",q:"实心滑轮 $M=16\\,\\mathrm{kg}$、$R=0.15\\,\\mathrm m$，绳端挂 $m=8\\,\\mathrm{kg}$ 由静止释放。求 1 s 内重物下落距离与绳张力（$g=10$），装置与绳张力如图。",a:"$a=\\frac{mg}{m+M/2}=5\\,\\mathrm{m/s^2}$；$h=2.5\\,\\mathrm m$；$T=40\\,\\mathrm N$",e:"答案：5 m/s²、2.5 米、40 牛。大白话：绳绕轮放绕、只有单一张力 T：mg−T=ma 与 TR=½MR²·(a/R) 联立；a=mg/(m+M/2)。",src:"力学课件 p65 例4｜40题18"},
 r7:{s:"刚体",ty:"calc",q:"均匀细杆($m,l$)绕端点 $A$ 的水平轴从水平位置静止释放。求释放瞬间支点对杆的作用力。",a:"$\\beta=\\frac{3g}{2l}$；$F=\\frac{mg}{4}$（向上）",e:"答案：mg/4 向上。大白话：释放瞬间 ω=0，只能用转动定律：重力矩 mg·l/2=Jβ（J=⅓ml²）得 β=3g/2l；质心加速度 β·l/2=3g/4，再用 mg−F=mac 解出 F。",src:"力学课件 p69–70 例5｜40题20"},
 r8:{s:"刚体",ty:"calc",q:"均匀圆盘($m,R$)平放粗糙水平面，绕中心竖直轴以 $\\omega_0$ 旋转（压强均匀、摩擦系数 $\\mu$）。求停转时间。",a:"$M_f=\\frac23\\mu mgR$；$t=\\frac{3R\\omega_0}{4\\mu g}$",e:"答案：t=3Rω₀/(4μg)。大白话：摩擦力不能当成集中在边缘的 μmg——取半径 r 处细环积分得 Mf=⅔μmgR；β=Mf/J，ω₀/β 就是停转时间。",src:"力学课件 p71–72 例7｜40题21"},
-r9:{s:"刚体",ty:"calc",q:"转台($m_0,R$)可绕中心光滑竖直轴自由转，边缘站人 $m$，原均静止。人沿边缘相对转台走一周，求人与转台相对地面各转过的角度。",a:"$\\theta_人=\\frac{2\\pi m_0}{m_0+2m}$，$\\phi_台=\\frac{4\\pi m}{m_0+2m}$，且 $\\theta_人+\\phi_台=2\\pi$",e:"答案：人 2πm₀/(m₀+2m)、台 4πm/(m₀+2m)，加起来正好一圈 2π。大白话：人对轴角动量守恒+“相对走一周”的几何条件，两个方程解两个角。",src:"力学课件 p74–76 例8｜40题22"},
+r9:{s:"刚体",ty:"calc",q:"转台($m_0,R$)可绕中心光滑竖直轴自由转，边缘站人 $m$，原均静止。人沿边缘相对转台走一周，求人与转台相对地面各转过的角度，转角关系如图。",a:"$\\theta_人=\\frac{2\\pi m_0}{m_0+2m}$，$\\phi_台=\\frac{4\\pi m}{m_0+2m}$，且 $\\theta_人+\\phi_台=2\\pi$",e:"答案：人 2πm₀/(m₀+2m)、台 4πm/(m₀+2m)，加起来正好一圈 2π。大白话：人对轴角动量守恒+“相对走一周”的几何条件，两个方程解两个角。",src:"力学课件 p74–76 例8｜40题22"},
 r10:{s:"刚体",ty:"calc",q:"圆盘($M,R$)绕水平中心轴无摩擦转，盘上绕轻绳挂 $m$。求物体下落高度 $h$ 时的速率。",a:"$v=\\sqrt{\\frac{2mgh}{m+M/2}}=2\\sqrt{\\frac{mgh}{M+2m}}$",e:"答案：v=√(2mgh/(m+M/2))。大白话：机械能守恒 mgh=½mv²+½(½MR²)(v/R)²；绳不滑动所以 v=Rω。",src:"力学课件 p80 例10｜40题23"},
 r11:{s:"刚体",ty:"mc",q:"子弹水平射入绳悬沙袋（甲）/铰接固定轴杆（乙）并留在其中。碰撞瞬间判断正确的是：",o:["两者水平动量都守恒","沙袋情形动量守恒、杆情形不守恒（轴有水平冲力）","两者机械能都守恒","杆情形对轴角动量也不守恒"],a:1,e:"答案：选 B。大白话：绳吊的袋——水平方向没有外力冲量，动量守恒；铰接的杆——轴会给一个水平反冲力，动量不守恒；但两种情形对悬点/轴的力矩都为零→角动量都守恒；嵌入生热→机械能都不守恒。",src:"力学课件 p81–83｜40题24"},
 r12:{s:"刚体",ty:"calc",q:"棒($M$，全长 $2l$)绕中心 $O$ 转，初始水平静止。球 $m$ 以 $u$ 竖直撞向右端，弹性碰撞。求碰后球速与棒角速度。",a:"$v_球=u\\frac{M-3m}{M+3m}$（$M>3m$ 时回跳）；$\\omega=\\frac{6mu}{(M+3m)l}$",e:"答案：球速 u(M−3m)/(M+3m)、ω=6mu/[(M+3m)l]。大白话：J=⅓Ml²（全长 2l！）；碰瞬角动量守恒+弹性碰撞机械能守恒，两段联立。M=3m 时球停下。",src:"力学课件 p84 例11｜40题25"},
@@ -351,7 +375,7 @@ l5:{s:"相对论",ty:"fb",q:"【清华4176】粒子动能等于静止能量时�
 l6:{s:"相对论",ty:"fb",q:"【清华4240】电子 0.99c：总能量？经典动能与相对论动能之比？\n答：________",a:"$E=\\gamma m_0c^2\\approx5.8\\times10^{-13}\\,\\mathrm J$；比值 $\\approx0.887$",e:"答案：约 5.8×10⁻¹³ J；比约 0.89。大白话：γ=7.09；m₀c²=8.2×10⁻¹⁴ J；经典动能 ½m₀v² 除以相对论动能 (γ−1)m₀c²。",src:"清华题库 p34"},
 l7:{s:"相对论",ty:"fb",q:"【清华4734】棒静止质量 m₀、原长 l₀；沿棒长高速运动测得长 l。求 v 与动能 Ek。\n答：________",a:"$v=c\\sqrt{1-(l/l_0)^2}$；$E_k=(\\gamma-1)m_0c^2$，$\\gamma=l_0/l$",e:"答案：v=c√(1−(l/l₀)²)；Ek=(γ−1)m₀c²。大白话：长度收缩反解 v；动能=总能量减静止能量。",src:"清华题库 p34"},
 l8:{s:"相对论",ty:"calc",q:"【大题模板】地面系测两事件 Δx=600 m、Δt=2 μs；飞船沿 +x 以 u=0.6c 飞。求飞船系两间隔。",a:"$\\gamma=1.25$；$\\Delta x'=300\\,\\mathrm m$；$\\Delta t'=1.0\\,\\mu\\mathrm s$",e:"答案：300 米、1.0 微秒。大白话：洛伦兹四步法：找两事件→定 S/S′ 与 u 方向→列表→代 Δx′=γ(Δx−uΔt)、Δt′=γ(Δt−uΔx/c²)；算出负号只表示先后顺序反了。",src:"缺口补题包(一)｜相对论课件 p3"},
-l9:{s:"相对论",ty:"calc",q:"【Canvas 相对论1-13·10分】A、B 两接收站距 2L₀，中点发射台向两侧发同一讯号；飞机以 v 沿连线飞行。求飞机上测两站收到讯号的时间间隔。",a:"地面系 $\\Delta t=0$、$\\Delta x=2L_0$ → $\\Delta t'=-\\frac{2\\gamma vL_0}{c^2}$，大小 $\\frac{2\\gamma vL_0}{c^2}$",e:"答案：大小 2γvL₀/c²。大白话：地面看两事件同时（中点发、等距收）；换到飞机系用洛伦兹时间变换，Δt=0 只剩 −uΔx/c² 项。老师点名“这个题目非常重要”。",src:"03 相对论1 p9"},
+l9:{s:"相对论",ty:"calc",q:"【Canvas 相对论1-13·10分】A、B 两接收站距 2L₀，中点发射台向两侧发同一讯号；飞机以 v 沿连线飞行。求飞机上测两站收到讯号的时间间隔，讯号发射与接收示意如图（地面系两事件同时）。",a:"地面系 $\\Delta t=0$、$\\Delta x=2L_0$ → $\\Delta t'=-\\frac{2\\gamma vL_0}{c^2}$，大小 $\\frac{2\\gamma vL_0}{c^2}$",e:"答案：大小 2γvL₀/c²。大白话：地面看两事件同时（中点发、等距收）；换到飞机系用洛伦兹时间变换，Δt=0 只剩 −uΔx/c² 项。老师点名“这个题目非常重要”。",src:"03 相对论1 p9"},
 l10:{s:"相对论",ty:"mc",q:"光的多普勒效应（真空中）：",o:["$\\nu=\\nu_0\\sqrt{\\frac{c+v}{c-v}}$，只取决于光源与观察者的相对速度","$\\nu=\\nu_0(1+v/c)$","与机械波多普勒公式完全相同","取决于介质运动"],a:0,e:"答案：选 A。大白话：真空光多普勒只看相对速度（谁动都一样），接近频移增大；别套机械波那套“介质+谁动”的公式。",src:"相对论课件 p8–10"},
 h1:{s:"热学概念",ty:"mc",q:"【Canvas45802-1】做功计算式 $W=\\int p\\,\\mathrm dV$ 适用于：",o:["理想气体","膨胀过程","准静态过程","任何过程"],a:2,e:"答案：选 C。大白话：只有准静态过程每时刻 p 才有定义，积分才有意义。",src:"Canvas 热学测试2"},
 h2:{s:"热学概念",ty:"mc",q:"【Canvas45802-2】关于气体的摩尔热容量，正确的是：",o:["同一种气体不同准静态过程摩尔热容相等","不同气体相同准静态过程摩尔热容必相等","同气体始末态相同则中间过程摩尔热容必相等","同一种气体的摩尔热容数值可以有无限多个"],a:3,e:"答案：选 D。大白话：摩尔热容跟过程走（等体、等压、斜线…各不相同），不是状态量，所以同气体可以有无穷多个值。",src:"Canvas 热学测试2"},
@@ -439,27 +463,39 @@ v2:{think:"沿碗内切向列牛顿第二定律，支持力沿法向无切向分
 v4:{think:"偏离平衡位置 x 时多排开体积，浮力增量提供线性回复力。",steps:["平衡时 $mg=\\rho gV_0$。","下移 x，多排开 $\\Delta V=\\frac{\\pi d^2}{4}x$，回复力 $F=-\\rho g\\Delta V=-\\frac{\\pi d^2\\rho g}{4}x$。","$m\\ddot x=-\\frac{\\pi d^2\\rho g}{4}x$，$\\omega=\\frac d2\\sqrt{\\frac{\\pi\\rho g}{m}}$，$T=\\frac4d\\sqrt{\\frac{\\pi m}{\\rho g}}$。"],formulas:["$F=-kx$","$T=2\\pi\\sqrt{m/k}$"]},
 v6:{think:"由两时刻波形平移定波速；$T>1\\,\\mathrm s$ 排除多走整数个波长；再由 $t=0$ 原点振动方向定初相。",steps:["读图 $A=0.01\\,\\mathrm m$，$\\lambda=0.04\\,\\mathrm m$；$0.5\\,\\mathrm s$ 平移 $0.01\\,\\mathrm m$，$u=0.02\\,\\mathrm{m/s}$。","$T=\\lambda/u=2\\,\\mathrm s$，$\\omega=2\\pi/T=\\pi\\,\\mathrm{rad/s}$。","$t=0$ 原点 $y=0$ 且向负方向运动，得初相 $\\pi/2$；$y=0.01\\cos[\\pi(t-x/0.02)+\\pi/2]$。","$x=0.01\\,\\mathrm m$ 代入得 $y_A=0.01\\cos\\pi t$。"],formulas:["$y=A\\cos[\\omega(t-x/u)+\\varphi]$","$u=\\lambda/T$"]},
 v7:{think:"相邻干涉静止点间距为半波长；再列相位差条件求两源初相差。",steps:["$x_2-x_1=3\\,\\mathrm m=\\lambda/2$，所以 $\\lambda=6\\,\\mathrm m$。","静止点相位差 $(2k+1)\\pi$；两式相减得相邻静止点间隔对应 $\\lambda/2$。","代回得 $\\varphi_2-\\varphi_1=(2k+5)\\pi$，最小为 $\\pi$。"],formulas:["$\\Delta\\varphi=(\\varphi_2-\\varphi_1)-\\frac{2\\pi}{\\lambda}(r_2-r_1)$","$\\Delta\\varphi=(2k+1)\\pi$"]},
-v8:{think:"驻波由两列同幅同频反向波叠加；已知 $x=0$ 为波节，则两波在该点始终反相。",steps:["另一列波沿 $-x$ 传播，只需把 $y_1$ 中 $x$ 项变号：$y_2=A\\cos[2\\pi(t/0.02+x/20)+\\varphi_2]$。","$x=0$ 为波节要求 $\\varphi_2-\\varphi_1=(2k+1)\\pi$。","取 $\\varphi_1=\\pi/3$，得 $\\varphi_2=4\\pi/3$（或 $-2\\pi/3$）。"],formulas:["$y_2=A\\cos[\\omega(t+x/u)+\\varphi_2]$","$\\varphi_2-\\varphi_1=(2k+1)\\pi$"]},
+v8:{think:"驻波由两列同幅同频反向波叠加；已知 $x=0$ 为波节，则两波在该点始终反相。叠加情形如图（两虚线为行波、实线为驻波包络）。",steps:["另一列波沿 $-x$ 传播，只需把 $y_1$ 中 $x$ 项变号：$y_2=A\\cos[2\\pi(t/0.02+x/20)+\\varphi_2]$。","$x=0$ 为波节要求 $\\varphi_2-\\varphi_1=(2k+1)\\pi$。","取 $\\varphi_1=\\pi/3$，得 $\\varphi_2=4\\pi/3$（或 $-2\\pi/3$）。"],formulas:["$y_2=A\\cos[\\omega(t+x/u)+\\varphi_2]$","$\\varphi_2-\\varphi_1=(2k+1)\\pi$"]},
 v9:{think:"机械波多普勒公式，先判断相互接近还是远离，再代符号。",steps:["甲靠近前方静止观察者：$\\nu'=\\frac{u}{u-v_s}\\nu=\\frac{340}{320}\\times500\\approx531\\,\\mathrm{Hz}$。","甲远离后方静止观察者：$\\nu'=\\frac{340}{340+20}\\times500\\approx472\\,\\mathrm{Hz}$。","乙驶近：$\\nu'=\\frac{340+10}{340-20}\\times500\\approx547\\,\\mathrm{Hz}$；驶离：$\\nu'=\\frac{340-10}{340+20}\\times500\\approx458\\,\\mathrm{Hz}$。"],formulas:["$\\nu'=\\frac{u+v_o}{u-v_s}\\nu$"]},
 l1:{think:"刻痕相对车厢静止，所以车厢系测得的是原长；站台系同时刻痕，对应车厢系不同时。用洛伦兹变换 $\\Delta x'=\\gamma(\\Delta x-u\\Delta t)$，站台系 $\\Delta t=0$。",steps:["站台系 $\\Delta x=1\\,\\mathrm m$，$\\Delta t=0$。","$\\Delta x'=\\gamma(\\Delta x-u\\Delta t)=\\gamma\\cdot1\\,\\mathrm m=\\frac1{\\sqrt{1-u^2/c^2}}\\,\\mathrm m$。","结果大于 1 m，即车厢系测得的原长。"],formulas:["$\\Delta x'=\\gamma(\\Delta x-u\\Delta t)$","$\\gamma=\\frac1{\\sqrt{1-u^2/c^2}}$"]},
 l8:{think:"洛伦兹变换四步法：找两个事件→定 $S/S'$ 和 $u$ 方向→列 $\\Delta x,\\Delta t,\\Delta x',\\Delta t'$→代公式。",steps:["$u=0.6c$，$\\gamma=1/\\sqrt{1-0.36}=1.25$。","$\\Delta x'=\\gamma(\\Delta x-u\\Delta t)=1.25(600-1.8\\times10^8\\times2\\times10^{-6})=300\\,\\mathrm m$。","$\\Delta t'=\\gamma(\\Delta t-u\\Delta x/c^2)=1.25(2\\times10^{-6}-1.2\\times10^{-6})=1.0\\,\\mu\\mathrm s$。"],formulas:["$\\Delta x'=\\gamma(\\Delta x-u\\Delta t)$","$\\Delta t'=\\gamma(\\Delta t-u\\Delta x/c^2)$"]},
 l9:{think:"地面系两接收站同时收到讯号：$\\Delta t=0$，$\\Delta x=2L_0$；换到飞机系用洛伦兹时间变换。",steps:["取 A、B 两站收到讯号为两个事件，地面系 $\\Delta x=2L_0$，$\\Delta t=0$。","$\\Delta t'=\\gamma(\\Delta t-u\\Delta x/c^2)=-\\frac{2\\gamma vL_0}{c^2}$。","时间间隔大小为 $\\frac{2\\gamma vL_0}{c^2}$，负号只表示先后顺序。"],formulas:["$\\Delta t'=\\gamma(\\Delta t-u\\Delta x/c^2)$","$\\gamma=\\frac1{\\sqrt{1-v^2/c^2}}$"]},
-c1:{think:"斯特林循环由两段等温和两段等体组成；分别算四段 $Q$，吸热求和、放热取绝对值求和，再代效率/制冷系数。",steps:["AB 等温膨胀：$Q_{AB}=\\nu RT_1\\ln2$（吸）；BC 等体降温：$Q_{BC}=-\\frac52\\nu R(T_1-T_2)$（放）。","CD 等温压缩：$Q_{CD}=-\\nu RT_2\\ln2$（放）；DA 等体升温：$Q_{DA}=\\frac52\\nu R(T_1-T_2)$（吸）。","$\\eta=1-\\frac{\\frac52(T_1-T_2)+T_2\\ln2}{\\frac52(T_1-T_2)+T_1\\ln2}\\approx15\\%$。","逆循环 $e=\\frac{Q_2}{Q_1-Q_2}\\approx5.61$（课件印 5.67）。"],formulas:["$\\eta=1-\\frac{Q_{\\text{放}}}{Q_{\\text{吸}}}$","$e=\\frac{Q_{\\text{吸}}}{Q_{\\text{放}}-Q_{\\text{吸}}}$","$Q_{\\text{等温}}=\\nu RT\\ln\\frac{V_2}{V_1}$"]},
-c2:{think:"归一化定 $C$，再按定义积分求 $\\bar v$、$\\sqrt{\\overline{v^2}}$；区间平均要除以区间概率。",steps:["$\\int_0^{v_0}C\\,dv=Cv_0=1\\Rightarrow C=1/v_0$。","$\\bar v=\\int_0^{v_0}vC\\,dv=\\frac{v_0}{2}$，$\\overline{v^2}=\\int_0^{v_0}v^2C\\,dv=\\frac{v_0^2}{3}$，$v_{rms}=v_0/\\sqrt3$。","区间 $0<v<v_0/2$ 条件平均：$\\frac{\\int_0^{v_0/2}vC\\,dv}{\\int_0^{v_0/2}C\\,dv}=\\frac{v_0}{4}$。"],formulas:["$\\int_0^\\infty f(v)dv=1$","$\\bar v=\\int vf(v)dv$","$\\overline{\\varphi}_{[v_1,v_2]}=\\frac{\\int_{v_1}^{v_2}\\varphi f\\,dv}{\\int_{v_1}^{v_2}f\\,dv}$"]},
+c1:{think:"斯特林循环由两段等温和两段等体组成；分别算四段 $Q$，吸热求和、放热取绝对值求和，再代效率/制冷系数。循环四过程与吸/放热方向如 p-V 图所示。",steps:["AB 等温膨胀：$Q_{AB}=\\nu RT_1\\ln2$（吸）；BC 等体降温：$Q_{BC}=-\\frac52\\nu R(T_1-T_2)$（放）。","CD 等温压缩：$Q_{CD}=-\\nu RT_2\\ln2$（放）；DA 等体升温：$Q_{DA}=\\frac52\\nu R(T_1-T_2)$（吸）。","$\\eta=1-\\frac{\\frac52(T_1-T_2)+T_2\\ln2}{\\frac52(T_1-T_2)+T_1\\ln2}\\approx15\\%$。","逆循环 $e=\\frac{Q_2}{Q_1-Q_2}\\approx5.61$（课件印 5.67）。"],formulas:["$\\eta=1-\\frac{Q_{\\text{放}}}{Q_{\\text{吸}}}$","$e=\\frac{Q_{\\text{吸}}}{Q_{\\text{放}}-Q_{\\text{吸}}}$","$Q_{\\text{等温}}=\\nu RT\\ln\\frac{V_2}{V_1}$"]},
+c2:{think:"归一化定 $C$，再按定义积分求 $\\bar v$、$\\sqrt{\\overline{v^2}}$；区间平均要除以区间概率。",steps:["归一化即图中矩形面积等于 1：$\\int_0^{v_0}C\\,dv=Cv_0=1\\Rightarrow C=1/v_0$。","$\\bar v=\\int_0^{v_0}vC\\,dv=\\frac{v_0}{2}$，$\\overline{v^2}=\\int_0^{v_0}v^2C\\,dv=\\frac{v_0^2}{3}$，$v_{rms}=v_0/\\sqrt3$。","区间 $0<v<v_0/2$ 条件平均：$\\frac{\\int_0^{v_0/2}vC\\,dv}{\\int_0^{v_0/2}C\\,dv}=\\frac{v_0}{4}$。"],formulas:["$\\int_0^\\infty f(v)dv=1$","$\\bar v=\\int vf(v)dv$","$\\overline{\\varphi}_{[v_1,v_2]}=\\frac{\\int_{v_1}^{v_2}\\varphi f\\,dv}{\\int_{v_1}^{v_2}f\\,dv}$"]},
 c3:{think:"由 $\\delta W/\\delta Q=\\beta$ 与热一律 $\\delta Q=dE+\\delta W$ 联立，得到 $\\delta W$ 与 $dE$ 的比例关系，再积分求 $\\beta$。",steps:["单原子 $E=\\frac32pV$，$dE=\\frac32(p\\,dV+V\\,dp)$。","由 $\\delta W=\\beta\\delta Q=\\beta(dE+\\delta W)$，得 $(1-\\beta)\\delta W=\\beta\\,dE$。","过程 $pV^{3/2}=$ 常量，积分得 $W=-2p_0V_0$、$Q=-0.5p_0V_0$，故 $\\beta=W/Q=4$。"],formulas:["$\\delta Q=dE+\\delta W$","$E=\\frac32pV$","$pV^n=\\text{常量}$"]},
 c4:{think:"由 $p=\\frac13\\rho\\overline{v^2}$ 求方均根速率；由 $M=\\rho RT/p$ 判断气体；平动动能密度 $=3p/2$；内能 $=\\nu\\frac52RT$。",steps:["$v_{rms}=\\sqrt{\\frac{3p}{\\rho}}=\\sqrt{\\frac{3\\times1.013\\times10^3}{1.24\\times10^{-2}}}\\approx496\\,\\mathrm{m/s}$。","$M=\\frac{\\rho RT}{p}\\approx27.8\\,\\mathrm{g/mol}$，判断为 $N_2$。","单位体积平动动能 $=\\frac32p\\approx1520\\,\\mathrm{J/m^3}$。","$E=\\nu\\frac52RT=0.4\\times2.5\\times8.31\\times273\\approx2.27\\times10^3\\,\\mathrm J$。"],formulas:["$p=\\frac13\\rho\\overline{v^2}$","$M=\\frac{\\rho RT}{p}$","$E=\\nu\\frac i2RT$"]},
 c6:{think:"斜线过程功为 $p-V$ 图梯形面积；初末 $pV$ 相等则同温，$\\Delta E=0$；热一律求 $Q$。",steps:["$W=$ 梯形面积 $=405.2\\,\\mathrm J$。","初末 $p_aV_a=p_cV_c$，所以 $T_a=T_c$，$\\Delta E=0$。","$Q=\\Delta E+W=405.2\\,\\mathrm J$。"],formulas:["$W=\\int p\\,dV$","$Q=\\Delta E+W$","$pV=\\nu RT$"]},
 c7:{think:"三段混合过程：先确定各段初末状态温度，再分段算功和热，最后求和；$\\Delta E$ 只看总初末温度差。",steps:["等压膨胀到 $2V$：$W_1=p\\Delta V=RT_1$，$Q_1=\\frac72RT_1$。","等体升压到 $2p$：$W_2=0$，$Q_2=\\frac52R\\Delta T$；等温膨胀到 $p$：$W_3=Q_3=RT\\ln2$。","各段求和得 $W\\approx9.41\\times10^3\\,\\mathrm J$，$\\Delta E\\approx1.87\\times10^4\\,\\mathrm J$，$Q\\approx2.81\\times10^4\\,\\mathrm J$。"],formulas:["$W=p\\Delta V$","$Q=\\Delta E+W$","$W_{等温}=\\nu RT\\ln\\frac{V_2}{V_1}$"]},
 e13:{think:"水平方向动量守恒；上升最大高度时物体与车共速；离开时再用一次动量守恒和机械能守恒。",steps:["最高点共速：$mv_0=(M+m)V$，$h=\\frac{Mv_0^2}{2g(M+m)}$。","离开时：$mv_0=mv+MV$，$\\frac12mv_0^2=\\frac12mv^2+\\frac12MV^2$。","解得 $v=\\frac{m-M}{m+M}v_0$，$V=\\frac{2m}{m+M}v_0$。"],formulas:["$p=\\text{常量}$","$E_k+E_p=\\text{常量}$"]}
 };
+Object.assign(Q,{
+v28:{s:"振动波动",ty:"calc",q:"【Canvas45795-3】弦上已有 $y_1=2.0\\times10^{-2}\\cos[2\\pi(\\frac{t}{0.02}-\\frac{x}{20})+\\frac{\\pi}{3}]$。求与它叠加形成驻波且 $x=0$ 为波腹的另一列波。\n答：________",a:"$y_2=2.0\\times10^{-2}\\cos[2\\pi(\\frac{t}{0.02}+\\frac{x}{20})+\\frac{\\pi}{3}]$（初相取相差 $2k\\pi$ 的任何值）",e:"答案：y₂=2.0×10⁻²cos[2π(t/0.02+x/20)+π/3]。大白话：反向波只把 x 项变号；x=0 是波腹→该点两波始终同相→初相差 2kπ，取 φ₂=π/3。与 v8（x=0 波节、初相差 (2k+1)π）成一对，老师押的大题模板两种边界都覆盖。",src:"Canvas 机械波测试3｜原题为图片占位，按课件例5.7同源还原"},
+v29:{s:"振动波动",ty:"fb",q:"【清华3441】设沿弦线传播的一入射波 $y_1=A\\cos[\\omega t-\\frac{2\\pi x}{\\lambda}]$，波在 $x=L$ 处（B 点）发生反射，反射点为自由端。设波在传播和反射过程中振幅不变，求反射波 $y_2$。\n答：________",a:"$y_2=A\\cos[\\omega t+\\frac{2\\pi x}{\\lambda}-\\frac{4\\pi L}{\\lambda}]$（即 $A\\cos[2\\pi(\\frac tT-\\frac{2L-x}{\\lambda})]$）",e:"答案：y₂=A cos(ωt+2πx/λ−4πL/λ)。大白话：自由端反射无半波损失、不加 π；反射波在反射点相位等于入射波在该点的相位 ωt−2πL/λ，反向传播把 x 变号整理即得，自由端处是波腹。与 v19（清华3442 固定端、加 π）正好成一对。",src:"清华题库 p56（详解版页码；全量题库 PDF p61、详解 p343）｜已核原题，修正：删去还原版擅加的初相 φ（原题无 φ，φ 形式属 3442）"},
+m17:{s:"力学",ty:"calc",q:"【清华0037】质量 $m$ 的子弹以速度 $v_0$ 水平射入沙土中，设子弹所受阻力与速度反向、大小与速度成正比，比例系数为 $k$，忽略子弹的重力。求：(1) 子弹射入沙土后，速度随时间变化的函数式；(2) 子弹进入沙土的最大深度。\n答：________",a:"(1) $v=v_0e^{-\\frac{k}{m}t}$；(2) $d=\\frac{mv_0}{k}$",e:"答案：(1) v=v₀e^(−kt/m)；(2) d=mv₀/k。大白话：m dv/dt=−kv 分离变量积分即得 v(t)；再用 a=v dv/dx 得 m dv/dx=−k，v 从 v₀ 到 0 积分即 d=mv₀/k。与 m2（a=−10v 定减速）同族，这题阻力跟速度成正比。",src:"清华题库 p20（详解版页码；全量题库 PDF p25、详解 p222-223）｜已核原题，修正：补回原题第(1)问"},
+r17:{s:"刚体",ty:"calc",q:"【清华0241】一轴承光滑的定滑轮，质量 $M=2.00$ kg、半径 $R=0.100$ m，一根不能伸长的轻绳一端固定在定滑轮上，另一端系一质量 $m=5.00$ kg 的物体。已知定滑轮转动惯量 $J=\\frac12MR^2$，其初角速度 $\\omega_0=10.0$ rad/s，方向垂直纸面向里。求：(1) 定滑轮角加速度的大小和方向；(2) 角速度变化到 $\\omega=0$ 时物体上升的高度；(3) 物体回到原来位置时定滑轮角速度的大小和方向。\n答：________",a:"(1) $\\beta=\\frac{2mg}{(M+2m)R}\\approx 81.7$ rad/s²，方向与 $\\omega_0$ 相反；(2) $h\\approx 0.0612$ m；(3) $\\omega=10.0$ rad/s，方向垂直纸面向外（与初方向相反）",e:"答案：mg−T=ma、TR=Jβ、a=Rβ 三式联立得 β=2mg/[(M+2m)R]=81.7 rad/s²，与 ω₀ 反向（先匀减速至静止再反向匀加速）；物体实为“加速度 a=Rβ 的竖直上抛”，h=(Rω₀)²/(2Rβ)=0.0612 m；全程只有重力做功、机械能守恒，回到原位速度等值反向→ω=10.0 rad/s 向外。符号版通式 β=2mg/[(2m+M)R]、T=Mmg/(2m+M) 同解。",src:"清华题库 p28（详解版页码；全量题库 PDF p33、详解 p246-248）｜已核原题，修正：还原版为‘由静止释放’符号题，与原题数值三问不符，按原题改写"},
+r18:{s:"刚体",ty:"mc",q:"【清华0294】刚体角动量守恒的充分且必要的条件是：",o:["刚体不受外力矩的作用","刚体所受合外力矩为零","刚体所受的合外力和合外力矩均为零","刚体的转动惯量和角速度均保持不变"],a:1,e:"答案：选 B。大白话：由定轴转动定律 M_z=dL/dt，对轴的合外力矩为零则 L 不变；‘不受外力矩’（A）是充分不必要条件；合外力为零也不代表力矩为零（力偶合力为零但力矩不为零）。",src:"清华题库 p26（详解版页码；全量题库 PDF p31、详解 p241）｜已核原题，修正：题干与 A/D 选项按原题恢复（答案 B 不变）"},
+c12:{s:"热学计算",ty:"calc",q:"【清华4111】0.02 kg 的氦气（视为理想气体，摩尔质量 4 g/mol），温度由 17℃ 升为 27℃。若在升温过程中 (1) 体积保持不变；(2) 压强保持不变；(3) 不与外界交换热量。试分别求出气体内能的改变、吸收的热量、外界对气体所作的功。（普适气体常量 $R=8.31$ J·mol⁻¹·K⁻¹）\n答：________",a:"$\\Delta E$ 均 $=\\frac32 nR\\Delta T\\approx 623$ J；(1) $Q\\approx623$ J，外界对气体做功 $W=0$；(2) 气体对外做功 $415.5$ J（即外界对气体做功 $-415.5$ J），$Q\\approx1039$ J；(3) $Q=0$，气体对外做功 $-623$ J（即外界对气体做功 $+623$ J）",e:"答案：n=5 mol、ΔT=10 K。内能是态函数：ΔE=3/2·nRΔT=623.25 J，三过程相同。(1) 等体 W(对外)=0→Q=ΔE；(2) 等压 W(对外)=nRΔT=415.5 J→Q=ΔE+W=1038.65 J；(3) 绝热 Q=0→W(对外)=−ΔE。注意原题问‘外界对气体所作的功’，与‘气体对外做功’符号相反。",src:"清华题库 p79（详解版页码；全量题库 PDF p102、详解 p473-474）｜已核原题，修正：还原版改为 1 mol 符号题，数值与设问均不符，按原题数值题改写"},
+c13:{s:"热学计算",ty:"calc",q:"【清华4324】3 mol 温度为 $T_0=273$ K 的理想气体，先经等温过程体积膨胀到原来的 5 倍，然后等体加热，使其末态的压强刚好等于初始压强，整个过程传给气体的热量 $Q=8\\times10^4$ J。试画出此过程的 $p$–$V$ 图，并求这种气体的比热容比 $\\gamma$ 值。（普适气体常量 $R=8.31$ J·mol⁻¹·K⁻¹）\n答：________",a:"过程：等温膨胀 a→b（$V_0\\to 5V_0$，$T_0$ 不变）+ 等体升压 b→c（$p_0/5\\to p_0$，$T_0\\to 5T_0$）；$\\gamma\\approx1.39$",e:"答案：γ≈1.39。大白话：等温段 Q₁=nRT₀ln5≈1.10×10⁴ J；等体段末态压强回到 p₀→温度升到 5T₀，Q₂=4nC_V,mT₀；由 Q₁+Q₂=8×10⁴ J 解出 C_V,m=(Q−nRT₀ln5)/(4nT₀)≈21.1 J/(mol·K)，γ=1+R/C_V,m≈1.39，为双原子分子。原题要求画 p-V 图，入库时可配简图或文字描述两过程。",src:"清华题库 p80（详解版页码；全量题库 PDF p103、详解 p474-475）｜已核原题，修正：还原版为 1 mol 单原子求 W、Q，与原题 3 mol 求 γ 不符，按原题改写"},
+l12:{s:"相对论",ty:"mc",q:"【清华5614】两个惯性系 S 和 S′ 沿 $x(x')$ 轴方向作匀速相对运动。设在 S′ 系中某点先后发生两个事件，用静止于该系的钟测出两事件的时间间隔为 $\\tau_0$，而用固定在 S 系的钟测出这两个事件的时间间隔为 $\\tau$。又在 S′ 系 $x'$ 轴上放置一静止于该系、长度为 $l_0$ 的细杆，从 S 系测得此杆的长度为 $l$，则：",o:["$\\tau<\\tau_0$；$l<l_0$","$\\tau<\\tau_0$；$l>l_0$","$\\tau>\\tau_0$；$l>l_0$","$\\tau>\\tau_0$；$l<l_0$"],a:3,e:"答案：选 D。大白话：S′ 系同地两事件的 τ₀ 是原时，任何系中原时最短，S 系测得 τ=τ₀/√(1−v²/c²)>τ₀（钟慢）；杆静止在 S′，S 系测长 l=l₀√(1−v²/c²)<l₀（尺缩）。",src:"清华题库 p32（详解版页码；全量题库 PDF p37、详解 p257-258）｜已核原题，修正：还原版只问时间比且缺细杆部分，按原题四选项恢复"},
+l13:{s:"相对论",ty:"mc",q:"【清华5613】关于同时性的以下结论中，正确的是：",o:["在一惯性系同时发生的两个事件，在另一惯性系一定不同时发生","在一惯性系不同地点同时发生的两个事件，在另一惯性系一定同时发生","在一惯性系同一地点同时发生的两个事件，在另一惯性系一定同时发生","在一惯性系不同地点不同时发生的两个事件，在另一惯性系一定不同时发生"],a:2,e:"答案：选 C。大白话：Δx=0、Δt=0 的两事件经洛伦兹变换得 Δx′=Δt′=0——“同时同地”是绝对的；只有“不同地”或“有先后”的事件才具有同时的相对性。与 l14（清华4359 两问版）对照记。",src:"清华题库 p32（详解版页码；全量题库 PDF p37、详解 p257）｜已核原题，修正：还原版为自编‘同时不同地’题（答案字母恰同但内容不同），按原题恢复"},
+l14:{s:"相对论",ty:"mc",q:"【清华4359】(1) 对某观察者来说，发生在某惯性系中同一地点、同一时刻的两个事件，对于相对该惯性系作匀速直线运动的其它惯性系中的观察者来说，它们是否同时发生？ (2) 在某惯性系中发生于同一时刻、不同地点的两个事件，它们在其它惯性系中是否同时发生？关于上述两个问题的正确答案是：",o:["(1) 同时，(2) 不同时","(1) 不同时，(2) 同时","(1) 同时，(2) 同时","(1) 不同时，(2) 不同时","(1) 同时，(2) 可能同时，也可能不同时"],a:4,e:"答案：选 E。详解原注：本题答案的选项有问题，正确答案应为 (1) 同时，(2) 可能同时，也可能不同时。大白话：同地同时→洛伦兹变换下 Δx′=Δt′=0，绝对同时；同时不同地→Δt′=−γv·Δx/c² 取决于 S′ 运动方向与两事件连线关系，可能同时也可能不同时。与 l13 对照记。",src:"清华题库 p31（详解版页码；全量题库 PDF p36、详解 p255）｜已核原题，修正：还原版只取第(1)问，按原题两问五选项恢复，并保留官方‘选项有问题’注记"}
+});
 const ids = a => a.split(" ");
 const SETS = [
-  {id:"S1", n:"专项1 力学", desc:"运动学、牛顿定律、动量与能量 · 20 题", ids:ids("m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16 x1 x2 x3 x4")},
-  {id:"S2", n:"专项2 刚体", desc:"转动惯量、定轴转动、角动量守恒 · 22 题", ids:ids("r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 x5 x6 x7 x8 x9 x10")},
-  {id:"S3", n:"专项3 振动波动", desc:"简谐振动、机械波、驻波、多普勒 · 35 题", ids:ids("v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 x11 x12 x13 x14 x15 x16 x17 x18")},
-  {id:"S4", n:"专项4 相对论", desc:"洛伦兹变换、时间延缓、质能关系 · 15 题", ids:ids("l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 x19 x20 x21 x22")},
+  {id:"S1", n:"专项1 力学", desc:"运动学、牛顿定律、动量与能量 · 21 题", ids:ids("m1 m2 m3 m4 m5 m6 m7 m8 m9 m10 m11 m12 m13 m14 m15 m16 m17 x1 x2 x3 x4")},
+  {id:"S2", n:"专项2 刚体", desc:"转动惯量、定轴转动、角动量守恒 · 24 题", ids:ids("r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18 x5 x6 x7 x8 x9 x10")},
+  {id:"S3", n:"专项3 振动波动", desc:"简谐振动、机械波、驻波、多普勒 · 37 题", ids:ids("v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13 v14 v15 v16 v17 v18 v19 v20 v21 v22 v23 v24 v25 v26 v27 v28 v29 x11 x12 x13 x14 x15 x16 x17 x18")},
+  {id:"S4", n:"专项4 相对论", desc:"洛伦兹变换、时间延缓、质能关系 · 18 题", ids:ids("l1 l2 l3 l4 l5 l6 l7 l8 l9 l10 l11 l12 l13 l14 x19 x20 x21 x22")},
   {id:"S5", n:"专项5 热学概念", desc:"气体动理论、热力学概念与过程判断 · 28 题", ids:ids("h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27 x23")},
-  {id:"S6", n:"专项6 热学计算", desc:"循环、速率分布、复摆、拍与能流密度 · 18 题", ids:ids("c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 x24 x25 x26 x27 x28 x29 x30")},
+  {id:"S6", n:"专项6 热学计算", desc:"循环、速率分布、复摆、拍与能流密度 · 20 题", ids:ids("c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 x24 x25 x26 x27 x28 x29 x30")},
   {id:"S7", n:"专项7 综合补漏", desc:"力学、刚体、振动波动综合补漏 · 13 题", ids:ids("e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13")},
   {id:"K", n:"老师划重点", desc:"按 12-29 答疑口径整理的公式与知识点", knowledge:true},
   {id:"M1", n:"模拟卷 1", desc:"10 单选 + 6 填空 + 4 计算 · 120 分钟", mock:1, mc:ids("h1 h2 h3 h4 h5 h6 h7 h8 h9 v10"), fb:ids("m2 m4 r5 r8 v7 v9"), calc:ids("r6 v8 l9 c1")},
@@ -494,14 +530,14 @@ const PLAZA_FILTERS = [
 const KNOW = [
   {h:"力学（运动学与质点动力学）", items:[
     {t:"必量代换", f:"$a=\\frac{dv}{dt}=v\\frac{dv}{dx}$；$\\int\\frac{v\\,dv}{a(v)}=\\int dx$", d:"已知 $a(v)$ 或 $a(x)$ 求 $v(x)$ 时用；分离变量后把初值放在积分下限。"},
-    {t:"非惯性系惯性力", f:"平动系 $\\vec F_{\\text{惯}}=-m\\vec a_0$；转动系离心力 $m\\omega^2r$ 向外", d:"电梯向上加速取等效重力 $g'=g+a$，向下取 $g'=g-a$。滑轮题：$a_r=\\frac{(m_1-m_2)g'}{m_1+m_2}$，$T=\\frac{2m_1m_2g'}{m_1+m_2}$。"},
+    {t:"非惯性系惯性力", f:"平动系 $\\vec F_{\\text{惯}}=-m\\vec a_0$；转动系离心力 $m\\omega^2r$ 向外", d:"如图电梯受力：向上加速取等效重力 $g'=g+a$，向下取 $g'=g-a$。滑轮题：$a_r=\\frac{(m_1-m_2)g'}{m_1+m_2}$，$T=\\frac{2m_1m_2g'}{m_1+m_2}$。"},
     {t:"自然坐标系与曲率半径", f:"$a_\\tau=\\frac{dv}{dt}$，$a_n=\\frac{v^2}{\\rho}$；斜抛任意点 $a_n=g\\cos\\theta$", d:"曲率半径 $\\rho=v^2/a_n$；斜抛最高点 $\\rho=v_0^2\\cos^2\\alpha/g$。"},
     {t:"冲量与动量定理", f:"$\\vec I=\\int\\vec F\\,dt=\\Delta\\vec p$", d:"变质量/链条问题用 $F=\\frac{dp}{dt}$；提链时要加上新链段被加速的动量流项。"},
     {t:"做功与能量", f:"$W=\\int F\\,dx=\\int Fv\\,dt$；$W_{\\text{保}}=-\\Delta E_p$；$W=\\Delta E_k$", d:"力是时间的函数时用 $dx=v\\,dt$ 换元；最远处速度为零，不是平衡位置。"},
     {t:"三个宇宙速度", f:"$v_1=\\sqrt{gR}\\approx7.9\\,\\mathrm{km/s}$；$v_2=\\sqrt{2gR}\\approx11.2\\,\\mathrm{km/s}$", d:"第一宇宙速度是近地圆轨道发射速度；第二宇宙速度是脱离地球引力最小初速度。"}
   ]},
   {h:"刚体", items:[
-    {t:"转动惯量常用值", f:"细杆：过质心 $\\frac1{12}mL^2$，过端点 $\\frac13mL^2$；圆盘/圆柱过中心轴 $\\frac12mR^2$；圆环 $mR^2$", d:"薄板用垂直轴定理 $J_z=J_x+J_y$：圆环绕直径 $\\frac12mR^2$，圆盘绕直径 $\\frac14mR^2$。"},
+    {t:"转动惯量常用值", f:"细杆：过质心 $\\frac1{12}mL^2$，过端点 $\\frac13mL^2$；圆盘/圆柱过中心轴 $\\frac12mR^2$；圆环 $mR^2$", d:"薄板用垂直轴定理 $J_z=J_x+J_y$：圆环绕直径 $\\frac12mR^2$，圆盘绕直径 $\\frac14mR^2$。（如图，轴均垂直纸面。）"},
     {t:"平行轴定理与挖补", f:"$J=J_C+md^2$", d:"挖补先按面密度/体密度算整块与挖去块；挖去块要移轴到目标轴。"},
     {t:"定轴转动定律", f:"$M=J\\beta$；$a=R\\beta$；$v=R\\omega$；$E_k=\\frac12J\\omega^2$；$W=\\int M\\,d\\varphi$", d:"有质量滑轮两侧张力不等；同轴双轮半径不同时 $a_1=R_1\\beta$、$a_2=R_2\\beta$。"},
     {t:"角动量守恒", f:"$L=J\\omega$；对轴 $M_z=0$ 时 $L$ 守恒", d:"子弹打绳悬沙袋：水平动量守恒；打固定轴杆：动量不守恒、对轴角动量守恒；嵌入生热，机械能不守恒。"},
@@ -515,7 +551,7 @@ const KNOW = [
     {t:"平面简谐波", f:"$y=A\\cos[\\omega(t\\mp x/u)+\\varphi]$；$u=\\lambda\\nu=\\lambda/T$；$k=2\\pi/\\lambda$", d:"沿 $+x$ 取 $t-x/u$，沿 $-x$ 取 $t+x/u$；已知 $(t_0,x_0)$ 处相位可写 $y=A\\cos[\\omega(t-t_0)\\mp\\frac{2\\pi}{\\lambda}(x-x_0)+\\varphi_0]$。"},
     {t:"干涉", f:"$\\Delta\\varphi=(\\varphi_2-\\varphi_1)-\\frac{2\\pi}{\\lambda}(r_2-r_1)$；加强 $2k\\pi$，减弱 $(2k+1)\\pi$", d:"相邻干涉静止点间距为 $\\lambda/2$。"},
     {t:"驻波", f:"两列同幅同频反向波叠加；弦驻波 $L=n\\lambda/2$，$\\nu_n=\\frac{nu}{2L}$", d:"相邻波节间同相，波节两侧反相；任意两点相位差只有 $0$ 或 $\\pi$；最大位移处能量全为势能。"},
-    {t:"半波损失", f:"波疏→波密（或固定端）反射：相位突变 $\\pi$，形成波节；波密→波疏（自由端）无半波损失，形成波腹", d:"以老师课件 p40 为准。"},
+    {t:"半波损失", f:"波疏→波密（或固定端）反射：相位突变 $\\pi$，形成波节；波密→波疏（自由端）无半波损失，形成波腹", d:"以老师课件 p40 为准；如图：固定端反射相位突变 π 成波节。"},
     {t:"多普勒效应", f:"机械波：$\\nu'=\\nu\\frac{u+v_o}{u-v_s}$；光：$\\nu=\\nu_0\\sqrt{\\frac{c+v}{c-v}}$", d:"接近时频率变大；光多普勒只取决于相对速度。"},
     {t:"波的能量", f:"平均能流密度 $I=\\frac12\\rho A^2\\omega^2u$", d:"行波质元 $E_k=E_p$ 时刻相等、机械能不守恒；驻波最大位移处能量全为势能。"}
   ]},
@@ -568,6 +604,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", 
 const fmtTime = s => String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
 let tt;
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
+function toTop(){ const h = document.documentElement, prev = h.style.scrollBehavior; h.style.scrollBehavior = "auto"; window.scrollTo(0,0); h.style.scrollBehavior = prev; }
 function plainMath(s){
   return s.replace(/\$([^$]+)\$/g, (m, tex) => {
     let t = tex;
@@ -630,13 +667,14 @@ function solutionHtml(id, q){
   const p = solutionParts(q, id);
   let h = `<div class="sol-block"><span class="sol-label">答案</span><div class="sol-text">${esc(answerText(q))}</div></div>`;
   h += `<div class="sol-block"><span class="sol-label">思路</span><div class="sol-text">${esc(p.think)}</div></div>`;
+  h += figHtml("sol:" + id, "解图");
   h += `<div class="sol-block"><span class="sol-label">步骤</span><ol class="sol-steps">${p.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>`;
   if (p.formulas && p.formulas.length) h += `<div class="sol-block"><span class="sol-label">用到的公式</span><div class="sol-formulas">${p.formulas.map(f => `<span class="formula-chip">${esc(f)}</span>`).join("")}</div></div>`;
   if (q.ty === "fb" || q.ty === "calc") h += selfJudgeHtml(id);
   return h;
 }
 function answersHtml(list){
-  return `<section class="answers" id="answers"><div class="answers-head"><div><div class="eyebrow">ANSWER KEY</div><h2>答案与详解</h2></div><p class="section-note">共 ${list.length} 题 · 点开看思路、步骤和公式</p></div>${list.map((id, idx) => {
+  return `<section class="answers" id="answers"><div class="answers-head"><div><h2>答案与详解</h2></div><p class="section-note">共 ${list.length} 题 · 点开看思路、步骤和公式</p></div>${list.map((id, idx) => {
     const q = Q[id]; if (!q) return "";
     return `<details class="ans-item" id="ans-${id}"><summary><span class="ans-no">${String(idx+1).padStart(2,"0")}</span><span class="ans-title">${esc(stripPrefix(q.q).slice(0,90))}</span></summary><div class="ans-body">${solutionHtml(id, q)}</div></details>`;
   }).join("")}</section>`;
@@ -685,21 +723,21 @@ function render(){
   if (st.mock) { renderMock(st); return; }
   renderPractice(st);
 }
-function sectionHead(st, eyebrow){
-  return `<div class="section-head"><div><div class="eyebrow">${eyebrow}</div><h2>${esc(st.n)}</h2></div><p class="section-note">${esc(st.desc || "")}</p></div>`;
+function sectionHead(st){
+  return `<div class="section-head"><div><h2>${esc(st.n)}</h2></div><p class="section-note">${esc(st.desc || "")}</p></div>`;
 }
 function renderCues(st){
   const m = $("#main");
-  m.innerHTML = sectionHead(st, "FINAL CUE") + `<div class="q"><div class="cue">${st.cues.map(c => `<div>· ${esc(c)}</div>`).join("")}</div></div>`;
+  m.innerHTML = sectionHead(st) + `<div class="q"><div class="cue">${st.cues.map(c => `<div>· ${esc(c)}</div>`).join("")}</div></div>`;
   renderMath(m);
 }
 function renderKnowledge(st){
   const m = $("#main");
-  let h = sectionHead(st, "KEY POINTS");
+  let h = sectionHead(st);
   KNOW.forEach((sec, si) => {
     h += `<details class="know-sec" ${si === 0 ? "open" : ""}><summary><span>${esc(sec.h)}</span><span class="know-count">${sec.items.length} 条</span></summary><div class="know-body">`;
     sec.items.forEach(it => {
-      h += `<div class="kitem"><div class="klabel">${esc(it.t)}</div>${it.f ? `<div class="kformula">${esc(it.f)}</div>` : ""}${it.d ? `<div class="kdesc">${esc(it.d)}</div>` : ""}</div>`;
+      h += `<div class="kitem"><div class="klabel">${esc(it.t)}</div>${it.f ? `<div class="kformula">${esc(it.f)}</div>` : ""}${it.d ? `<div class="kdesc">${esc(it.d)}</div>` : ""}${figHtml("know:" + si + ":" + it.t, "图")}</div>`;
     });
     h += `</div></details>`;
   });
@@ -708,26 +746,67 @@ function renderKnowledge(st){
   renderMath(m);
   const ta = $("#knowNotes"); if (ta) ta.oninput = () => { S.notes = ta.value; LS.set(S); };
 }
-function renderPractice(st){
-  const m = $("#main");
-  const all = st.ids;
+function practiceQuestionsHtml(st, anim){
   const list = filterList(st);
-  let an = 0, ac = 0;
-  for (const k of all) { const r = S.p[k]; if (r) { an++; ac += r.c; } }
-  const pct = all.length ? Math.round(an/all.length*100) : 0;
-  let h = sectionHead(st, "PRACTICE SET") + practiceToolbar(all, an, ac, pct);
-  if (!list.length) h += `<div class="empty">当前筛选没有题。</div>`;
+  if (!list.length) return `<div class="empty">当前筛选没有题。</div>`;
+  let h = "";
   list.forEach((id, idx) => {
     const q = Q[id]; if (!q) return;
     const type = q.ty === "mc" ? "单选" : q.ty === "msq" ? "多选" : q.ty === "fb" ? "填空" : "计算";
-    h += `<div class="q" data-id="${id}" id="q-${id}"><div class="q-head"><span class="qno">${String(idx+1).padStart(2,"0")}</span><span class="tag type">${type}</span></div><div class="stem">${fmtStem(q.q)}</div>`;
+    h += `<div class="q${anim ? " anim" : ""}" data-id="${id}" id="q-${id}"><div class="q-head"><span class="qno">${String(idx+1).padStart(2,"0")}</span><span class="tag type">${type}</span></div><div class="stem">${fmtStem(q.q)}</div>${figHtml(id, "题图")}`;
     if (q.o) h += `<div class="options">${q.o.map((o,k) => `<button type="button" class="opt" data-k="${k}">${String.fromCharCode(65+k)}. ${esc(o)}</button>`).join("")}</div>`;
     if (!q.o) h += `<textarea class="self-input" data-id="${id}" placeholder="输入你的答案...">${esc(S.userAns[id] || "")}</textarea>`;
     h += `<div class="answer-inline" data-ans="${id}"></div><div class="actions"><button type="button" class="btn-answer rv" data-id="${id}">看答案</button>${q.o ? `<button type="button" class="btn-confirm confirm" data-id="${id}">确认</button>` : `<button type="button" class="btn-confirm submit-self" data-id="${id}">提交答案</button>`}</div></div>`;
   });
-  m.innerHTML = h;
+  return h;
+}
+function renderPractice(st){
+  const m = $("#main");
+  const all = st.ids;
+  let an = 0, ac = 0;
+  for (const k of all) { const r = S.p[k]; if (r) { an++; ac += r.c; } }
+  const pct = all.length ? Math.round(an/all.length*100) : 0;
+  m.innerHTML = sectionHead(st) + practiceToolbar(all, an, ac, pct) + `<div id="qwrap">${practiceQuestionsHtml(st, true)}</div>`;
   renderMath(m);
   updHud();
+}
+let fqTimer = null;
+const FIG = {
+  "m3": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skm3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aim3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> <marker id="abm3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker> <marker id="acm3" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#ff7357"/></marker> </defs> <g filter="url(#skm3)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M60 230 Q230 -50 400 230"/> <circle cx="60" cy="230" r="3.2" fill="#11110f" stroke="none"/> <circle cx="230" cy="88" r="3.2" fill="#11110f" stroke="none"/> <circle cx="400" cy="230" r="3.2" fill="#11110f" stroke="none"/> <path d="M60 230 L108 230" stroke-dasharray="4 4" stroke-width="1.2"/> <path d="M60 230 L140 207" marker-end="url(#aim3)"/> <path d="M95 230 A35 35 0 0 0 94 220" stroke-width="1.5"/> <path d="M60 230 L22 241" stroke="#ff7357" marker-end="url(#acm3)"/> <path d="M60 230 L75 283" stroke="#3655ff" marker-end="url(#abm3)"/> <path d="M230 88 L230 146" stroke="#3655ff" marker-end="url(#abm3)"/> <path d="M400 230 L440 242" stroke="#3655ff" marker-end="url(#abm3)"/> <path d="M400 230 L385 283" stroke="#3655ff" marker-end="url(#abm3)"/> <path d="M185 110 Q207 130 228 112" stroke-dasharray="5 4" stroke-width="1.5"/> </g> <g fill="#11110f" stroke="none"> <text x="44" y="250">A</text> <text x="222" y="76">B</text> <text x="390" y="250">C</text> <text x="146" y="202">v0</text> <text x="102" y="224">α</text> <text x="6" y="258" fill="#ff7357">aτ</text> <text x="80" y="294" fill="#3655ff">an</text> <text x="238" y="160" fill="#3655ff">an=g</text> <text x="248" y="84">aτ=0</text> <text x="424" y="262" fill="#3655ff">aτ</text> <text x="356" y="292" fill="#3655ff">an</text> <text x="192" y="148">ρ</text> </g> </svg>`,
+  "m5": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skm5" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aim5" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> <marker id="abm5" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker> </defs> <g filter="url(#skm5)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M30 70 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/> <circle cx="220" cy="185" r="38"/> <path d="M220 185 L220 278" marker-end="url(#aim5)"/> <path d="M206 185 L206 133" stroke="#3655ff" marker-end="url(#abm5)"/> <path d="M234 185 L234 163" stroke="#3655ff" marker-end="url(#abm5)"/> <path d="M192 218 L192 265" marker-end="url(#aim5)"/> </g> <g fill="#11110f" stroke="none"> <text x="228" y="282">mg</text> <text x="200" y="104" fill="#3655ff" text-anchor="end">B</text> <text x="242" y="124" fill="#3655ff">kv</text> <text x="168" y="262">v</text> <text x="382" y="62">水</text> </g> </svg>`,
+  "v6": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skv6" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aiv6" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> <marker id="abv6" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker> </defs> <g filter="url(#skv6)" fill="none" stroke="#11110f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M50 150 L420 150" marker-end="url(#aiv6)"/> <path d="M50 230 L50 55" marker-end="url(#aiv6)"/> <polyline points="50,150 62,122 74,110 86,122 98,150 110,178 122,190 134,178 146,150 158,122 170,110 182,122 194,150 206,178 218,190 230,178 242,150 254,122 266,110 278,122 290,150"/> <polyline points="74,150 86,122 98,110 110,122 122,150 134,178 146,190 158,178 170,150 182,122 194,110 206,122 218,150 230,178 242,190 254,178 266,150 278,122 290,110 302,122 314,150 326,178 338,190 350,178 362,150 374,122 386,110 398,122 410,150" stroke="#ff7357" stroke-width="1.8" stroke-dasharray="7 5" opacity="0.8"/> <path d="M170 112 L170 148" stroke-width="1.2"/> <path d="M50 222 L146 222" stroke-width="1.2" marker-start="url(#aiv6)" marker-end="url(#aiv6)"/> <path d="M50 216 L50 228 M146 216 L146 228" stroke-width="1.2"/> <path d="M180 252 L260 252" stroke="#3655ff" marker-end="url(#abv6)"/> </g> <g fill="#11110f" stroke="none"> <text x="396" y="170">x/m</text> <text x="60" y="64">y/m</text> <text x="56" y="170">t=0</text> <text x="376" y="100" fill="#ff7357">t=0.5s</text> <text x="176" y="102">A=0.01m</text> <text x="58" y="244">λ=0.04m</text> <text x="266" y="258" fill="#3655ff">u</text> </g> </svg>`,
+  "r6": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skr6" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="air6" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> <marker id="acr6" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#ff7357"/></marker> </defs> <g filter="url(#skr6)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M100 30 L340 30"/> <path d="M115 30 l-9 -11 M145 30 l-9 -11 M175 30 l-9 -11 M205 30 l-9 -11 M235 30 l-9 -11 M265 30 l-9 -11 M295 30 l-9 -11 M325 30 l-9 -11" stroke-width="1.3"/> <path d="M220 30 L220 50"/> <circle cx="220" cy="90" r="40"/> <circle cx="220" cy="90" r="32"/> <circle cx="220" cy="90" r="4" fill="#11110f" stroke="none"/> <path d="M180 90 A40 40 0 0 1 260 90 L260 200"/> <circle cx="180" cy="90" r="2.5" fill="#11110f" stroke="none"/> <rect x="238" y="200" width="44" height="44"/> <path d="M260 130 L260 176" stroke="#ff7357" marker-end="url(#acr6)"/> <path d="M258 54 A52 52 0 0 1 272 90" marker-end="url(#air6)"/> <path d="M260 244 L260 278" marker-end="url(#air6)"/> </g> <g fill="#11110f" stroke="none"> <text x="268" y="152" fill="#ff7357">T</text> <text x="260" y="227" font-size="13" text-anchor="middle">m=8kg</text> <text x="268" y="284">a</text> <text x="282" y="62">β</text> </g> </svg>`,
+  "r9": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skr9" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="abr9" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker> <marker id="acr9" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#ff7357"/></marker> </defs> <g filter="url(#skr9)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="220" cy="150" r="100"/> <circle cx="220" cy="150" r="3" fill="#11110f" stroke="none"/> <path d="M220 150 L320 150" stroke-dasharray="4 4" stroke-width="1.2"/> <path d="M220 150 L220 50" stroke-width="1.5"/> <circle cx="220" cy="50" r="4" fill="#11110f" stroke="none"/> <path d="M250 150 A30 30 0 0 0 220 120" stroke-width="1.5"/> <path d="M220 50 L158 50" stroke="#3655ff" marker-end="url(#abr9)"/> <path d="M300 68 A115 115 0 0 1 335 150" stroke="#ff7357" marker-end="url(#acr9)"/> </g> <g fill="#11110f" stroke="none"> <text x="230" y="44">人(m)</text> <text x="220" y="240" text-anchor="middle">转台(m0,R)</text> <text x="146" y="44" fill="#3655ff">v</text> <text x="236" y="136">θ</text> <text x="322" y="100" fill="#ff7357">φ</text> <text x="146" y="286">θ+φ=2π</text> </g> </svg>`,
+  "l9": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skl9" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="abl9" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker> </defs> <g filter="url(#skl9)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M40 240 L400 240"/> <path d="M60 240 l-8 10 M100 240 l-8 10 M140 240 l-8 10 M180 240 l-8 10 M220 240 l-8 10 M260 240 l-8 10 M300 240 l-8 10 M340 240 l-8 10 M380 240 l-8 10" stroke-width="1.2"/> <circle cx="120" cy="240" r="3" fill="#11110f" stroke="none"/> <circle cx="320" cy="240" r="3" fill="#11110f" stroke="none"/> <circle cx="220" cy="240" r="3" fill="#11110f" stroke="none"/> <path d="M220 240 L220 226" stroke-width="1.5"/> <path d="M182 80 L256 68 L208 62 Z"/> <path d="M262 66 L330 66" stroke="#3655ff" marker-end="url(#abl9)"/> <path d="M212 74 L120 240" stroke-dasharray="5 5" stroke-width="1.4"/> <path d="M212 74 L320 240" stroke-dasharray="5 5" stroke-width="1.4"/> <path d="M120 272 L320 272 M120 266 L120 278 M320 266 L320 278" stroke-width="1.2"/> </g> <g fill="#11110f" stroke="none"> <text x="106" y="260">A</text> <text x="312" y="260">B</text> <text x="200" y="292">2L0</text> <text x="336" y="70" fill="#3655ff">v</text> <text x="156" y="192" font-size="13">Δt=0(地面系)</text> <text x="228" y="230" font-size="13">发射台</text> </g> </svg>`,
+  "sol:c1": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skc1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aic1" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> </defs> <g filter="url(#skc1)" fill="none" stroke="#11110f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M60 250 L410 250" marker-end="url(#aic1)"/> <path d="M60 250 L60 40" marker-end="url(#aic1)"/> <path d="M140 70 Q180 140 220 160" stroke-width="2" marker-end="url(#aic1)"/> <path d="M220 160 L220 190" stroke-width="2" marker-end="url(#aic1)"/> <path d="M220 190 Q180 185 140 130" stroke-width="2" marker-end="url(#aic1)"/> <path d="M140 130 L140 70" stroke-width="2" marker-end="url(#aic1)"/> <circle cx="140" cy="70" r="3" fill="#11110f" stroke="none"/> <circle cx="220" cy="160" r="3" fill="#11110f" stroke="none"/> <circle cx="220" cy="190" r="3" fill="#11110f" stroke="none"/> <circle cx="140" cy="130" r="3" fill="#11110f" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="48" y="48">p</text> <text x="400" y="270">V</text> <text x="124" y="64">A</text> <text x="228" y="156">B</text> <text x="228" y="204">C</text> <text x="120" y="138">D</text> <text x="146" y="88" fill="#0f7a3d">Q吸</text> <text x="230" y="178" fill="#ff7357">Q放</text> <text x="146" y="200" fill="#ff7357">Q放</text> <text x="132" y="104" fill="#0f7a3d" text-anchor="end">Q吸</text> </g> </svg>`,
+  "sol:c2": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skc2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aic2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> </defs> <g filter="url(#skc2)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <rect x="70" y="100" width="100" height="140" fill="#ff7357" fill-opacity="0.12" stroke="none"/> <path d="M70 240 L410 240" stroke-width="1.8" marker-end="url(#aic2)"/> <path d="M70 240 L70 50" stroke-width="1.8" marker-end="url(#aic2)"/> <path d="M70 240 L70 100 L270 100 L270 240" stroke-width="2"/> <path d="M170 100 L170 240" stroke-width="1.4" stroke-dasharray="5 4"/> <path d="M170 240 L170 247 M270 240 L270 247" stroke-width="1.4"/> </g> <g fill="#11110f" stroke="none"> <text x="78" y="58">f(v)</text> <text x="400" y="260">v</text> <text x="262" y="262">v0</text> <text x="144" y="262">v0/2</text> <text x="180" y="126">C=1/v0</text> <text x="182" y="218">面积=1</text> <text x="78" y="170" fill="#ff7357" font-size="13">条件平均 v0/4</text> </g> </svg>`,
+  "sol:v8": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skv8" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="29" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aiv8" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> <marker id="abv8" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker> <marker id="acv8" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#ff7357"/></marker> </defs> <g filter="url(#skv8)" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path d="M40 150 L420 150" stroke="#11110f" stroke-width="1.6" marker-end="url(#aiv8)"/> <path d="M60 143 L60 157" stroke="#11110f" stroke-width="1.6"/> <polyline points="60,170 80,154 100,135 120,125 140,130 160,154 180,165 200,175 220,170 240,154 260,135 280,125 300,130 320,147 340,165 360,175 380,170" stroke="#3655ff" stroke-width="1.4"/> <polyline points="60,130 80,125 100,135 120,154 140,170 160,167 180,165 200,147 220,130 240,125 260,135 280,154 300,170 320,175 340,165 360,147 380,130" stroke="#ff7357" stroke-width="1.4"/> <polyline points="60,150 80,114 100,100 120,114 140,150 160,186 180,200 200,186 220,150 240,114 260,100 280,114 300,150 320,186 340,200 360,186 380,150" stroke="#11110f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/> <polyline points="60,150 80,186 100,200 120,186 140,150 160,114 180,100 200,114 220,150 240,186 260,200 280,186 300,150 320,114 340,100 360,114 380,150" stroke="#11110f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/> <polyline points="60,150 80,129 100,120 120,129 140,150 160,171 180,180 200,171 220,150 240,129 260,120 280,129 300,150 320,171 340,180 360,171 380,150" stroke="#11110f" stroke-width="2.5"/> <path d="M386 162 L402 158" stroke="#3655ff" stroke-width="1.4" marker-end="url(#abv8)"/> <path d="M402 140 L386 144" stroke="#ff7357" stroke-width="1.4" marker-end="url(#acv8)"/> <circle cx="60" cy="150" r="3.5" fill="#11110f" stroke="none"/> <circle cx="220" cy="150" r="3.5" fill="#11110f" stroke="none"/> <circle cx="380" cy="150" r="3.5" fill="#11110f" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="288" y="110" fill="#3655ff">y1</text> <text x="284" y="192" fill="#ff7357">y2</text> <text x="88" y="104">驻波</text> <text x="50" y="172" font-size="13">0</text> <text x="230" y="278" font-size="13">波节处始终静止</text> <text x="408" y="170" font-size="13">x</text> </g> </svg>`,
+  "know:2:半波损失": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skhw" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aihw" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> <marker id="achw" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#ff7357"/></marker> </defs> <g filter="url(#skhw)" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path d="M30 160 L380 160" stroke="#11110f" stroke-width="1.8"/> <path d="M380 70 L380 250" stroke="#11110f" stroke-width="2.5"/> <path d="M380 84 l12 -12 M380 108 l12 -12 M380 132 l12 -12 M380 156 l12 -12 M380 180 l12 -12 M380 204 l12 -12 M380 228 l12 -12" stroke="#11110f" stroke-width="1.3"/> <path d="M85 160 Q130 85 175 160" stroke="#11110f" stroke-width="2"/> <path d="M105 208 L165 208" stroke="#11110f" stroke-width="1.8" marker-end="url(#aihw)"/> <path d="M225 160 Q270 235 315 160" stroke="#ff7357" stroke-width="2"/> <path d="M300 208 L240 208" stroke="#ff7357" stroke-width="1.8" marker-end="url(#achw)"/> <circle cx="380" cy="160" r="3.5" fill="#11110f" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="112" y="230">入射</text> <text x="248" y="230" fill="#ff7357">反射</text> <text x="238" y="66">波节·相位突变π</text> <text x="342" y="58" font-size="13">固定端</text> </g> </svg>`,
+  "know:1:转动惯量常用值": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skim" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="37" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> </defs> <g filter="url(#skim)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <path d="M35 130 L135 130" stroke-width="2.5"/> <circle cx="85" cy="130" r="6" stroke-width="1.5"/> <circle cx="85" cy="130" r="1.8" fill="#11110f" stroke="none"/> <circle cx="220" cy="130" r="48" stroke-width="2"/> <circle cx="220" cy="130" r="6" stroke-width="1.5"/> <circle cx="220" cy="130" r="1.8" fill="#11110f" stroke="none"/> <circle cx="355" cy="130" r="48" stroke-width="2"/> <circle cx="355" cy="130" r="37" stroke-width="2"/> <circle cx="355" cy="130" r="6" stroke-width="1.5"/> <circle cx="355" cy="130" r="1.8" fill="#11110f" stroke="none"/> </g> <g fill="#11110f" stroke="none" text-anchor="middle"> <text x="85" y="52" font-size="15">细杆</text> <text x="220" y="52" font-size="15">圆盘</text> <text x="355" y="52" font-size="15">圆环</text> <text x="85" y="206">J=ml²/12</text> <text x="220" y="206">J=mR²/2</text> <text x="355" y="206">J=mR²</text> <text x="220" y="256" font-size="13">⊙：轴垂直纸面</text> </g> </svg>`,
+  "know:0:非惯性系惯性力": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skin" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="41" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="abin" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker> <marker id="aain" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> <marker id="acin" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#ff7357"/></marker> </defs> <g filter="url(#skin)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M150 45 L310 45 L310 265 L150 265 Z"/> <circle cx="230" cy="195" r="17"/> <path d="M230 45 L230 178" stroke-width="1.5"/> <path d="M330 160 L330 92" stroke="#3655ff" marker-end="url(#abin)"/> <path d="M242 178 L242 126" stroke="#3655ff" marker-end="url(#abin)"/> <path d="M230 212 L230 242" marker-end="url(#aain)"/> <path d="M212 202 L212 224" stroke="#ff7357" stroke-dasharray="5 4" marker-end="url(#acin)"/> </g> <g fill="#11110f" stroke="none"> <text x="338" y="120" fill="#3655ff">a</text> <text x="250" y="134" fill="#3655ff">T</text> <text x="238" y="258">mg</text> <text x="142" y="264" fill="#ff7357">−ma0</text> <text x="238" y="200" font-size="13">m</text> <text x="46" y="288" font-size="13">地面系无此力</text> </g> </svg>`,
+  "v10": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skv10" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="43" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aiv10" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> </defs> <g filter="url(#skv10)" fill="none" stroke-linecap="round" stroke-linejoin="round"> <path d="M30 130 L415 130" stroke="#11110f" stroke-width="1.6" marker-end="url(#aiv10)"/> <polyline points="40,112 50,130 60,148 70,160 80,165 90,160 100,148 110,130 120,112 130,100 140,95 150,100 160,112 170,130 180,148 190,160 200,165 210,160 220,148 230,130 240,112 250,100 260,95 270,100 280,130 290,148" stroke="#11110f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/> <polyline points="40,148 50,130 60,112 70,100 80,95 90,100 100,112 110,130 120,148 130,160 140,165 150,160 160,148 170,130 180,112 190,100 200,95 210,100 220,112 230,130 240,148 250,160 260,165 270,160 280,130 290,112" stroke="#11110f" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/> <polyline points="40,120 50,130 60,140 70,148 80,151 90,148 100,140 110,130 120,120 130,112 140,109 150,112 160,120 170,130 180,140 190,148 200,151 210,148 220,140 230,130 240,120 250,112 260,109 270,112 280,130 290,140" stroke="#11110f" stroke-width="2.5"/> <circle cx="110" cy="130" r="4" stroke="#11110f" stroke-width="1.8"/> <circle cx="170" cy="130" r="4" stroke="#11110f" stroke-width="1.8"/> <circle cx="230" cy="130" r="4" stroke="#11110f" stroke-width="1.8"/> <circle cx="80" cy="151" r="4" fill="#3655ff" stroke="none"/> <circle cx="140" cy="109" r="4" fill="#3655ff" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="402" y="122" font-size="13">x</text> <text x="70" y="184" fill="#3655ff">a</text> <text x="126" y="128" fill="#3655ff">b</text> <text x="128" y="246">a、b 分居波节两侧</text> </g> </svg>`,
+  "h5": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skh5" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="47" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aih5" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> </defs> <g filter="url(#skh5)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <path d="M60 250 L410 250" stroke-width="1.8" marker-end="url(#aih5)"/> <path d="M60 250 L60 40" stroke-width="1.8" marker-end="url(#aih5)"/> <path d="M120 220 Q230 60 340 80" stroke-width="2.2" marker-end="url(#aih5)"/> <path d="M120 220 L340 80" stroke-width="2" marker-end="url(#aih5)"/> <circle cx="120" cy="220" r="3.5" fill="#11110f" stroke="none"/> <circle cx="340" cy="80" r="3.5" fill="#11110f" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="48" y="48">p</text> <text x="400" y="268">V</text> <text x="104" y="236">a</text> <text x="348" y="72">b</text> <text x="220" y="88">①</text> <text x="226" y="170">②</text> <text x="138" y="282" font-size="13">Q①>Q② (靠围面积)</text> </g> </svg>`,
+  "h10": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skevl" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aievl" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> </defs> <g filter="url(#skevl)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <path d="M70 240 L410 240" stroke-width="1.8" marker-end="url(#aievl)"/> <path d="M70 240 L70 45" stroke-width="1.8" marker-end="url(#aievl)"/> <path d="M70 240 L340 90" stroke-width="2.2" marker-end="url(#aievl)"/> <circle cx="70" cy="240" r="3.5" fill="#11110f" stroke="none"/> <circle cx="340" cy="90" r="3.5" fill="#11110f" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="56" y="52">E</text> <text x="400" y="262">V</text> <text x="52" y="260">A</text> <text x="348" y="84">B</text> <text x="140" y="284" font-size="13">直线过原点→可判过程</text> </g> </svg>`,
+  "h14": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skevl" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="53" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aievl" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> </defs> <g filter="url(#skevl)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <path d="M70 240 L410 240" stroke-width="1.8" marker-end="url(#aievl)"/> <path d="M70 240 L70 45" stroke-width="1.8" marker-end="url(#aievl)"/> <path d="M70 240 L340 90" stroke-width="2.2" marker-end="url(#aievl)"/> <circle cx="70" cy="240" r="3.5" fill="#11110f" stroke="none"/> <circle cx="340" cy="90" r="3.5" fill="#11110f" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="56" y="52">E</text> <text x="400" y="262">V</text> <text x="52" y="260">A</text> <text x="348" y="84">B</text> <text x="140" y="284" font-size="13">直线过原点→可判过程</text> </g> </svg>`,
+  "h27": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skh27" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="59" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aih27" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> </defs> <g filter="url(#skh27)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <path d="M140 250 L140 120 L280 200 L280 250 Z" fill="#3655ff" fill-opacity="0.12" stroke="none"/> <path d="M60 250 L410 250" stroke-width="1.8" marker-end="url(#aih27)"/> <path d="M60 250 L60 50" stroke-width="1.8" marker-end="url(#aih27)"/> <path d="M54 200 L66 200 M54 120 L66 120 M140 244 L140 256 M280 244 L280 256" stroke-width="1.4"/> <path d="M140 122 L140 244 M280 202 L280 244" stroke-width="1.1" stroke-dasharray="4 4"/> <path d="M62 120 L136 120" stroke-width="1.1" stroke-dasharray="4 4"/> <path d="M140 120 L280 200" stroke-width="2.2" marker-end="url(#aih27)"/> <circle cx="140" cy="120" r="3.5" fill="#11110f" stroke="none"/> <circle cx="280" cy="200" r="3.5" fill="#11110f" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="46" y="56">p</text> <text x="400" y="268">V</text> <text x="50" y="205" font-size="13" text-anchor="end">p₁</text> <text x="50" y="125" font-size="13" text-anchor="end">2p₁</text> <text x="140" y="270" font-size="13" text-anchor="middle">V₁</text> <text x="280" y="270" font-size="13" text-anchor="middle">2V₁</text> <text x="126" y="112">A</text> <text x="288" y="192">B</text> <text x="166" y="230" font-size="13">W=梯形面积</text> </g> </svg>`,
+  "m15": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skm15" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="61" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> </defs> <g filter="url(#skm15)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M70 45 L170 45 M270 45 L370 45"/> <path d="M80 45 l-8 -10 M100 45 l-8 -10 M120 45 l-8 -10 M140 45 l-8 -10 M160 45 l-8 -10 M280 45 l-8 -10 M300 45 l-8 -10 M320 45 l-8 -10 M340 45 l-8 -10 M360 45 l-8 -10" stroke-width="1.2"/> <path d="M120 45 L120 88 M320 45 L320 88"/> <path d="M114 58 l12 12 M126 58 l-12 12 M314 58 l12 12 M326 58 l-12 12" stroke="#ff7357" stroke-width="1.6"/> <rect x="104" y="88" width="32" height="22"/> <rect x="304" y="88" width="32" height="22"/> <path d="M120 110 l-12 10 l24 12 l-24 12 l24 12 l-24 12 l24 12 l-12 10 L120 195"/> <path d="M320 110 L320 195"/> <rect x="104" y="195" width="32" height="22"/> <rect x="304" y="195" width="32" height="22"/> </g> <g fill="#11110f" stroke="none"> <text x="120" y="104" font-size="13" text-anchor="middle">A</text> <text x="320" y="104" font-size="13" text-anchor="middle">A</text> <text x="120" y="211" font-size="13" text-anchor="middle">B</text> <text x="320" y="211" font-size="13" text-anchor="middle">B</text> <text x="120" y="248" font-size="13" text-anchor="middle">情形(1) 弹簧</text> <text x="320" y="248" font-size="13" text-anchor="middle">情形(2) 直绳</text> <text x="160" y="24">剪断悬绳瞬时</text> </g> </svg>`,
+  "e13": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="ske13" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="67" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="abe13" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker> </defs> <g filter="url(#ske13)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <path d="M40 251 L400 251" stroke-width="2"/> <path d="M60 251 l-8 10 M100 251 l-8 10 M140 251 l-8 10 M180 251 l-8 10 M220 251 l-8 10 M260 251 l-8 10 M300 251 l-8 10 M340 251 l-8 10 M380 251 l-8 10" stroke-width="1.2"/> <rect x="130" y="205" width="180" height="35"/> <circle cx="165" cy="240" r="11"/> <circle cx="275" cy="240" r="11"/> <circle cx="165" cy="240" r="2" fill="#11110f" stroke="none"/> <circle cx="275" cy="240" r="2" fill="#11110f" stroke="none"/> <path d="M130 205 Q190 145 300 170 L300 205" stroke-width="2"/> <rect x="136" y="180" width="14" height="14"/> <path d="M100 190 L130 190" stroke="#3655ff" marker-end="url(#abe13)"/> </g> <g fill="#11110f" stroke="none"> <text x="82" y="184" fill="#3655ff">v₀</text> <text x="140" y="284" font-size="13">最高点共速求 h</text> </g> </svg>`,
+  "r4": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skr4" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="71" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> </defs> <g filter="url(#skr4)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <circle cx="180" cy="150" r="100" stroke-width="2.2"/> <circle cx="230" cy="150" r="50" fill="#ff7357" fill-opacity="0.08" stroke="#ff7357" stroke-width="2"/> <path d="M180 150 L230 150" stroke-width="1.2" stroke-dasharray="4 4"/> <path d="M180 150 L180 50" stroke-width="1.2"/> <circle cx="180" cy="150" r="3" fill="#11110f" stroke="none"/> <circle cx="230" cy="150" r="3" fill="#ff7357" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="164" y="142">O</text> <text x="192" y="140">R/2</text> <text x="186" y="100">R</text> <text x="128" y="280" font-size="13">挖补：整块减孔块</text> </g> </svg>`,
+  "e7": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="ske7" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="73" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="abe7" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker> </defs> <g filter="url(#ske7)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <ellipse cx="210" cy="150" rx="140" ry="95" stroke-width="2"/> <circle cx="313" cy="150" r="13" fill="#3655ff" fill-opacity="0.15" stroke-width="2"/> <circle cx="350" cy="150" r="3" fill="#11110f" stroke="none"/> <circle cx="70" cy="150" r="3" fill="#11110f" stroke="none"/> <path d="M350 146 L350 91" stroke="#3655ff" stroke-width="2" marker-end="url(#abe7)"/> <path d="M70 154 L70 176" stroke="#3655ff" stroke-width="2" marker-end="url(#abe7)"/> </g> <g fill="#11110f" stroke="none"> <text x="356" y="142">A</text> <text x="54" y="142">B</text> <text x="298" y="182" font-size="13">地心</text> <text x="118" y="274" font-size="13">角动量守恒/近地点快</text> </g> </svg>`,
+  "know:2:简谐运动": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skjm2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="79" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aijm2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> <marker id="abjm2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker> </defs> <g filter="url(#skjm2)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <path d="M100 150 L400 150" stroke-width="1.6" marker-end="url(#aijm2)"/> <circle cx="220" cy="150" r="90" stroke-width="2"/> <circle cx="220" cy="150" r="2.5" fill="#11110f" stroke="none"/> <path d="M220 150 L272 76" stroke="#3655ff" stroke-width="2" marker-end="url(#abjm2)"/> <path d="M250 150 A30 30 0 0 0 237 125" stroke-width="1.4"/> <path d="M272 78 L272 150" stroke-width="1.2" stroke-dasharray="4 4"/> <path d="M220 150 L272 150" stroke-width="3"/> <circle cx="272" cy="150" r="3" fill="#11110f" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="234" y="104" fill="#3655ff">A</text> <text x="256" y="134" font-size="13">ωt+φ</text> <text x="238" y="172">x</text> </g> </svg>`,
+  "know:4:热力学第一定律": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skrd1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="83" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aird1" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> </defs> <g filter="url(#skrd1)" fill="none" stroke="#11110f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"> <path d="M55 255 L415 255" stroke-width="1.8" marker-end="url(#aird1)"/> <path d="M55 255 L55 40" stroke-width="1.8" marker-end="url(#aird1)"/> <path d="M95 95 L365 95" marker-start="url(#aird1)" marker-end="url(#aird1)"/> <path d="M95 185 L365 185" marker-start="url(#aird1)" marker-end="url(#aird1)"/> <path d="M140 225 L140 65" marker-start="url(#aird1)" marker-end="url(#aird1)"/> <path d="M290 225 L290 65" marker-start="url(#aird1)" marker-end="url(#aird1)"/> <path d="M95 70 Q190 140 355 215" marker-start="url(#aird1)" marker-end="url(#aird1)"/> <path d="M95 62 Q150 145 235 240" marker-start="url(#aird1)" marker-end="url(#aird1)"/> </g> <g fill="#11110f" stroke="none"> <text x="45" y="50">p</text> <text x="402" y="272">V</text> <text x="296" y="58" font-size="13">等体</text> <text x="376" y="99" font-size="13">等压</text> <text x="340" y="240" font-size="13">等温</text> <text x="250" y="250" font-size="13">绝热</text> </g> </svg>`,
+  "know:4:斜线过程": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skzx4" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="89" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aizx4" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> </defs> <g filter="url(#skzx4)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <path d="M60 250 L410 250" stroke-width="1.8" marker-end="url(#aizx4)"/> <path d="M60 250 L60 45" stroke-width="1.8" marker-end="url(#aizx4)"/> <path d="M70 87 L360 230" stroke-width="2.2" marker-end="url(#aizx4)"/> <polyline points="186,54 200,74 228,103 270,133 340,162 380,173" stroke-width="1.4"/> <polyline points="130,46 165,114 200,148 230,166 270,182 340,199 380,205" stroke-width="1.4"/> <polyline points="99,79 106,105 130,154 165,186 200,202 270,218 340,226 355,227 380,229" stroke-width="1.4"/> <circle cx="230" cy="166" r="4" fill="#0f7a3d" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="48" y="52">p</text> <text x="402" y="268">V</text> <text x="238" y="156" fill="#0f7a3d" font-size="13">切点</text> <text x="118" y="280" font-size="13">切点前吸热、切点后放热（示意）</text> </g> </svg>`,
+  "know:4:速率分布": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="slsd4" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="97" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aisd4" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> </defs> <g filter="url(#slsd4)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <path d="M60 250 L410 250" stroke-width="1.8" marker-end="url(#aisd4)"/> <path d="M60 250 L60 50" stroke-width="1.8" marker-end="url(#aisd4)"/> <polyline points="60,250 90,228 120,192 150,150 180,116 205,96 230,88 255,94 280,104 305,117 330,131 355,144 380,156 405,167" stroke-width="2.2"/> <path d="M230 250 L230 90" stroke-width="1.2" stroke-dasharray="4 4"/> <path d="M252 250 L252 94" stroke-width="1.2" stroke-dasharray="4 4"/> <path d="M268 250 L268 99" stroke-width="1.2" stroke-dasharray="4 4"/> <circle cx="230" cy="88" r="3" fill="#11110f" stroke="none"/> </g> <g fill="#11110f" stroke="none"> <text x="68" y="56">f(v)</text> <text x="400" y="268">v</text> <text x="216" y="268" font-size="13">v<tspan dy="3" font-size="11">p</tspan></text> <text x="244" y="282" font-size="13">v̄</text> <text x="256" y="296" font-size="13">v<tspan dy="3" font-size="11">rms</tspan></text> </g> </svg>`,
+  "know:4:循环与制冷": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14"> <defs> <filter id="skxn4" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="101" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter> <marker id="aign4" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker> <marker id="agn4" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#0f7a3d"/></marker> <marker id="acn4" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#ff7357"/></marker> </defs> <g filter="url(#skxn4)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round"> <path d="M60 250 L410 250" stroke-width="1.8" marker-end="url(#aign4)"/> <path d="M60 250 L60 45" stroke-width="1.8" marker-end="url(#aign4)"/> <path d="M120 75 Q210 160 330 145" stroke-width="2" marker-end="url(#aign4)"/> <path d="M330 145 Q305 195 240 235" stroke-width="2" marker-end="url(#aign4)"/> <path d="M240 235 Q165 240 110 180" stroke-width="2" marker-end="url(#aign4)"/> <path d="M110 180 Q95 130 120 75" stroke-width="2" marker-end="url(#aign4)"/> <circle cx="120" cy="75" r="3" fill="#11110f" stroke="none"/> <circle cx="330" cy="145" r="3" fill="#11110f" stroke="none"/> <circle cx="240" cy="235" r="3" fill="#11110f" stroke="none"/> <circle cx="110" cy="180" r="3" fill="#11110f" stroke="none"/> <path d="M205 108 L205 122" stroke="#0f7a3d" stroke-width="1.8" marker-end="url(#agn4)"/> <path d="M139 212 L139 230" stroke="#ff7357" stroke-width="1.8" marker-end="url(#acn4)"/> </g> <g fill="#11110f" stroke="none"> <text x="48" y="52">p</text> <text x="402" y="268">V</text> <text x="106" y="68">A</text> <text x="338" y="140">B</text> <text x="248" y="242">C</text> <text x="92" y="176">D</text> <text x="186" y="100" fill="#0f7a3d" font-size="13">Q₁吸</text> <text x="116" y="246" fill="#ff7357" font-size="13">Q₂放</text> </g> </svg>`,
+};
+function figHtml(key, label){ return FIG[key] ? `<details class="fig"><summary>${label || "图"}</summary>${FIG[key]}</details>` : ""; }
+function applySearch(){
+  const wrap = document.getElementById("qwrap");
+  if (!wrap) return;
+  const st = SETS.find(x => x.id === CUR);
+  if (!st || st.mock) return;
+  wrap.innerHTML = practiceQuestionsHtml(st, false);
+  renderMath(wrap);
 }
 function getMock(st){ if (!S.mock[st.id]) S.mock[st.id] = {ans:{}, marked:{}, text:{}, submitted:false}; if (!S.mock[st.id].text) S.mock[st.id].text = {}; return S.mock[st.id]; }
 function mockAnswered(st, ms, id){
@@ -763,7 +842,7 @@ function fullSheetHtml(st, ms, all){
       if (cur === true) { cls = "correct"; badge = "对"; }
       else if (cur === false) { cls = "wrong"; badge = "错"; }
     }
-    h += `<div class="fs-row"><span class="fs-no">${String(idx+1).padStart(2,"0")}</span><div class="fs-main"><div class="fs-q">${esc(type)} · ${esc(stripPrefix(q.q).slice(0,70))}</div><div class="fs-your"><b>你的答案：</b>${esc(mockYourAnswer(q, ms, id))}</div><div class="fs-right"><b>正确答案：</b>${esc(mockCorrectAnswer(q))}</div></div><span class="fs-badge ${cls}" data-fs-id="${id}">${badge}</span></div>`;
+    h += `<div class="fs-row" data-jump="${id}"><span class="fs-no">${String(idx+1).padStart(2,"0")}</span><div class="fs-main"><div class="fs-q">${esc(type)} · ${esc(stripPrefix(q.q).slice(0,70))}</div><div class="fs-your"><b>你的答案：</b>${esc(mockYourAnswer(q, ms, id))}</div><div class="fs-right"><b>正确答案：</b>${esc(mockCorrectAnswer(q))}</div></div><span class="fs-badge ${cls}" data-fs-id="${id}">${badge}</span></div>`;
   });
   h += `</div>`;
   return h;
@@ -775,8 +854,8 @@ function renderMock(st){
   const list = filterList(st);
   let done = 0; for (const id of all) if (mockAnswered(st, ms, id)) done++;
   const pct = all.length ? Math.round(done/all.length*100) : 0;
-  let h = sectionHead(st, "MOCK EXAM");
-  h += `<div class="toolbar"><span class="stat">已答 <b id="hAn">${done}</b>/${all.length}</span><span class="stat">错题 <b id="hW">${S.wrong.length}</b></span><span class="sp"></span>${ms.submitted ? `<button type="button" id="bResetMock" class="danger">重做本卷</button>` : `<button type="button" id="bSubmit" class="primary">提交试卷</button><span class="timer" id="tm">${fmtTime(left)}</span><button type="button" id="bT">开始计时</button><button type="button" id="bResetMock" class="danger">重做</button>`}<div class="progress"><i id="bar" style="width:${pct}%"></i></div></div>`;
+  let h = sectionHead(st);
+  h += `<div class="toolbar"><span class="stat">已答 <b id="hAn">${done}</b>/${all.length}</span><span class="stat">已标记 <b id="hM">${all.filter(id => ms.marked[id]).length}</b></span><span class="stat">错题 <b id="hW">${S.wrong.length}</b></span><span class="sp"></span>${ms.submitted ? `<button type="button" id="bResetMock" class="danger">重做本卷</button>` : `<button type="button" id="bSubmit" class="primary">提交试卷</button><span class="timer" id="tm">${fmtTime(left)}</span><button type="button" id="bT">开始计时</button><button type="button" id="bResetMock" class="danger">重做</button>`}<div class="progress"><i id="bar" style="width:${pct}%"></i></div></div>`;
   if (ms.submitted) {
     let correct = 0;
     for (const id of st.mc) {
@@ -787,7 +866,7 @@ function renderMock(st){
     h += `<div class="score-banner"><div><b>已提交</b> · 客观题得分 <strong>${correct * 3}</strong> / ${st.mc.length * 3}</div><div>填空/计算题请对照题下答案自评</div></div>`;
     h += fullSheetHtml(st, ms, all);
   }
-  h += `<div class="sheet-card"><div class="sheet-head"><h3>答题卡</h3><span>点击题号跳转${ms.submitted ? " · 已显示判分" : " · 选择后直接记录，最后统一提交"}</span></div><div class="sheet">`;
+  h += `<div class="sheet-card"><div class="sheet-head"><h3>答题卡</h3><span>点击题号跳转${ms.submitted ? " · 已显示判分" : " · 选择后直接记录，标记按钮标出想回看的题，最后统一提交"}</span></div><div class="sheet">`;
   all.forEach((id, idx) => {
     const q = Q[id];
     let cls = "";
@@ -799,8 +878,10 @@ function renderMock(st){
         else ok = Array.isArray(a) && a.length === q.a.length && a.every(k => q.a.includes(k));
         cls = ok ? "correct" : "wrong";
       } else cls = ms.marked[id] ? "done" : "";
+      if (ms.marked[id]) cls += " flagged";
     } else {
       cls = mockAnswered(st, ms, id) ? (q.ty === "mc" || q.ty === "msq" ? "answered" : "done") : "";
+      if (ms.marked[id]) cls += " flagged";
     }
     h += `<button type="button" class="sheet-btn ${cls}" data-jump="${id}">${idx+1}</button>`;
   });
@@ -809,7 +890,7 @@ function renderMock(st){
   list.forEach((id, idx) => {
     const q = Q[id]; if (!q) return;
     const type = q.ty === "mc" ? "单选" : q.ty === "msq" ? "多选" : q.ty === "fb" ? "填空" : "计算";
-    h += `<div class="q" data-id="${id}" id="q-${id}"><div class="q-head"><span class="qno">${String(all.indexOf(id)+1).padStart(2,"0")}</span><span class="tag type">${type}</span></div><div class="stem">${fmtStem(q.q)}</div>`;
+    h += `<div class="q anim" data-id="${id}" id="q-${id}"><div class="q-head"><span class="qno">${String(all.indexOf(id)+1).padStart(2,"0")}</span><span class="tag type">${type}</span></div><div class="stem">${fmtStem(q.q)}</div>${figHtml(id, "题图")}`;
     if (q.o) {
       h += `<div class="options">${q.o.map((o,k) => {
         let cls = "";
@@ -826,6 +907,7 @@ function renderMock(st){
     if (q.ty === "fb" || q.ty === "calc") h += `<textarea class="self-input" data-id="${id}" ${ms.submitted ? "disabled" : ""} placeholder="输入你的答案...">${esc((ms.text && ms.text[id]) || "")}</textarea>`;
     h += `<div class="actions">`;
     if (ms.submitted) h += `<span class="tag">已提交</span>`;
+    else h += `<button type="button" class="mark btn-mark ${ms.marked[id] ? "on" : ""}" data-id="${id}">${ms.marked[id] ? "已标记" : "标记已做"}</button>`;
     h += `</div>`;
     if (ms.submitted) h += `<div class="answer-inline show">${solutionHtml(id,q)}</div>`;
     h += `</div>`;
@@ -842,6 +924,7 @@ function updateMockUI(st){
   let done = 0; for (const id of all) if (mockAnswered(st, ms, id)) done++;
   const e = id => document.getElementById(id);
   if (e("hAn")) e("hAn").textContent = done;
+  if (e("hM")) e("hM").textContent = all.filter(id => ms.marked[id]).length;
   if (e("bar")) e("bar").style.width = (all.length ? Math.round(done/all.length*100) : 0) + "%";
   document.querySelectorAll(".sheet-btn").forEach(btn => {
     const id = btn.dataset.jump, q = Q[id];
@@ -852,8 +935,10 @@ function updateMockUI(st){
         if (q.ty === "mc") ok = a === q.a; else ok = Array.isArray(a) && a.length === q.a.length && a.every(k => q.a.includes(k));
         cls = ok ? "correct" : "wrong";
       } else cls = ms.marked[id] ? "done" : "";
+      if (ms.marked[id]) cls += " flagged";
     } else {
       cls = mockAnswered(st, ms, id) ? (q.ty === "mc" || q.ty === "msq" ? "answered" : "done") : "";
+      if (ms.marked[id]) cls += " flagged";
     }
     btn.className = "sheet-btn " + cls;
   });
@@ -892,8 +977,15 @@ $("#main").addEventListener("click", ev => {
   if (!card) {
     if (ev.target.id === "bW") { F.w = !F.w; render(); return; }
     if (ev.target.id === "bReset") {
-      if (!confirm("清空所有已练记录和错题本？")) return;
-      S.p = {}; S.wrong = []; LS.set(S); render(); toast("已清空练习记录"); return;
+      const b = ev.target;
+      if (b.dataset.armed) {
+        delete b.dataset.armed;
+        S.p = {}; S.wrong = []; LS.set(S); render(); toast("已清空练习记录");
+      } else {
+        b.dataset.armed = "1"; const old = b.textContent; b.textContent = "确认清空？";
+        setTimeout(() => { if (b.isConnected && b.dataset.armed) { delete b.dataset.armed; b.textContent = old; } }, 3000);
+      }
+      return;
     }
     if (ev.target.id === "bT") {
       if (tmr) return; if (left <= 0) left = 7200;
@@ -903,21 +995,34 @@ $("#main").addEventListener("click", ev => {
     if (ev.target.id === "bSubmit") {
       const ms = getMock(st);
       if (ms.submitted) return;
+      const b = ev.target;
       const all = [...st.mc, ...st.fb, ...st.calc];
       let unanswered = 0; for (const id of all) if (!mockAnswered(st, ms, id)) unanswered++;
-      if (unanswered && !confirm(`还有 ${unanswered} 题未答，确定提交吗？`)) return;
-      ms.submitted = true; LS.set(S);
-      if (tmr) { clearInterval(tmr); tmr = null; }
-      render(); toast("已提交，答案见页尾");
+      const doSubmit = () => {
+        ms.submitted = true; LS.set(S);
+        if (tmr) { clearInterval(tmr); tmr = null; }
+        render(); toast("已提交，答案见页尾");
+      };
+      if (!unanswered) return doSubmit();
+      if (b.dataset.armed) { delete b.dataset.armed; return doSubmit(); }
+      b.dataset.armed = "1"; b.textContent = `还有${unanswered}题未答，确认提交？`;
+      setTimeout(() => { if (b.isConnected && b.dataset.armed) { delete b.dataset.armed; b.textContent = "提交试卷"; } }, 3000);
       return;
     }
     if (ev.target.id === "bResetMock") {
-      if (!confirm("清空本卷答案并重做？")) return;
-      S.mock[st.id] = {ans:{}, marked:{}, submitted:false}; LS.set(S);
-      if (tmr) { clearInterval(tmr); tmr = null; } left = 7200; render(); return;
+      const b = ev.target;
+      const doReset = () => {
+        S.mock[st.id] = {ans:{}, marked:{}, submitted:false}; LS.set(S);
+        if (tmr) { clearInterval(tmr); tmr = null; } left = 7200; render();
+      };
+      if (b.dataset.armed) { delete b.dataset.armed; return doReset(); }
+      b.dataset.armed = "1"; const old = b.textContent; b.textContent = "确认重做？";
+      setTimeout(() => { if (b.isConnected && b.dataset.armed) { delete b.dataset.armed; b.textContent = old; } }, 3000);
+      return;
     }
-    if (ev.target.closest(".sheet-btn")) {
-      const id = ev.target.closest(".sheet-btn").dataset.jump;
+    const jumpEl = ev.target.closest(".sheet-btn, .fs-row");
+    if (jumpEl) {
+      const id = jumpEl.dataset.jump;
       let el = document.getElementById("q-" + id);
       if (!el) { F.q = ""; render(); el = document.getElementById("q-" + id); }
       if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
@@ -946,6 +1051,7 @@ $("#main").addEventListener("click", ev => {
     if (ev.target.closest(".mark")) {
       ms.marked[id] = !ms.marked[id]; LS.set(S);
       const btn = ev.target.closest(".mark"); btn.textContent = ms.marked[id] ? "已标记" : "标记已做";
+      btn.classList.toggle("on", ms.marked[id]);
       updateMockUI(st); return;
     }
     return;
@@ -992,13 +1098,12 @@ $("#main").addEventListener("input", ev => {
     return;
   }
   if (ev.target.id === "fq") {
-    F.q = ev.target.value.trim(); render();
-    const f = $("#fq"); if (f) { f.focus(); const v = F.q; f.setSelectionRange(v.length, v.length); }
+    F.q = ev.target.value.trim();
+    clearTimeout(fqTimer); fqTimer = setTimeout(applySearch, 120);
     return;
   }
   if (ev.target.id === "plazaContent") { plaza.draft = ev.target.value; return; }
   if (ev.target.id === "plazaCat") { plaza.cat = ev.target.value; return; }
-  if (ev.target.id === "plazaNick") { const id = getIdentity(); id.nickname = ev.target.value.trim() || id.nickname; id.customName = id.nickname; localStorage.setItem("community_identity", JSON.stringify(id)); return; }
   if (ev.target.classList && ev.target.classList.contains("plaza-c-input")) { plaza.commentDrafts[ev.target.dataset.post] = ev.target.value; return; }
 });
 $("#main").addEventListener("change", ev => {
@@ -1123,14 +1228,19 @@ async function loadComments(postId){
   const res = await sbRest("comments?select=*&post_id=eq." + encodeURIComponent(postId) + "&order=created_at.asc");
   if (res.ok) plaza.comments[postId] = Array.isArray(res.data) ? res.data : [];
 }
+function plazaSkeleton(){
+  let h = "";
+  for (let i = 0; i < 3; i++) h += `<div class="plaza-post skel"><div class="plaza-avatar sk"></div><div class="plaza-main"><div class="plaza-meta"><span class="sk sk-line" style="width:84px"></span><span class="sk sk-line" style="width:52px"></span></div><div class="sk sk-line" style="width:92%"></div><div class="sk sk-line" style="width:68%"></div><div class="plaza-actions"><span class="sk sk-pill"></span></div></div></div>`;
+  return h + `<div class="plaza-note" style="text-align:center">正在加载广场…</div>`;
+}
 function renderPlaza(){
   const m = $("#main");
   const st = SETS.find(x => x.id === "PLAZA");
   const me = getIdentity();
-  let h = sectionHead(st, "COMMUNITY");
-  h += `<div class="plaza-form"><h3>发一条讨论</h3><div class="plaza-me">当前昵称：<b id="plazaMe">${esc(me.nickname)}</b><button type="button" id="plazaNickBtn">改昵称</button></div><div class="plaza-row"><select id="plazaCat">${PLAZA_CATS.map(c => `<option value="${esc(c)}" ${plaza.cat === c ? "selected" : ""}>${esc(c.replace("大物B·",""))}</option>`).join("")}</select><span class="plaza-note">匿名发帖，不需要注册</span></div><textarea id="plazaContent" class="plaza-textarea" placeholder="写下你的问题、解题思路或复习心得...">${esc(plaza.draft)}</textarea><div class="plaza-row"><label class="plaza-file">添加图片<input type="file" id="plazaImg" accept="image/*"></label>${plaza.img ? `<button type="button" id="plazaImgClear" class="danger">移除图片</button>` : `<span class="plaza-note">可选：一张图片</span>`}</div>${plaza.img ? `<img class="plaza-preview" src="${plaza.img}" alt="图片预览">` : ""}<div class="plaza-row"><button type="button" id="plazaPostBtn" class="primary">发布</button><button type="button" id="plazaRefresh">刷新广场</button></div><div class="plaza-note">图片会自动压缩后上传到图床，正常会在帖子里直接显示；请勿发布无关广告。讨论区数据与 tjkb 共用同一套公开后端，按“大物B”分区展示。</div></div>`;
+  let h = sectionHead(st);
+  h += `<div class="plaza-form"><h3>发一条讨论</h3><div class="plaza-me">昵称：<b id="plazaMe">${esc(me.nickname)}</b><button type="button" id="plazaNickBtn">改昵称</button><span id="plazaNickEdit" style="display:none;align-items:center;gap:6px"><input id="plazaNickInput" maxlength="12" value="${esc(me.nickname)}" aria-label="新昵称"><button type="button" id="plazaNickSave" class="primary">保存</button></span></div><div class="plaza-row"><select id="plazaCat">${PLAZA_CATS.map(c => `<option value="${esc(c)}" ${plaza.cat === c ? "selected" : ""}>${esc(c.replace("大物B·",""))}</option>`).join("")}</select><span class="plaza-note">匿名发帖，不需要注册</span></div><textarea id="plazaContent" class="plaza-textarea" placeholder="写下你的问题、解题思路或复习心得...">${esc(plaza.draft)}</textarea><div class="plaza-row"><label class="plaza-file">添加图片<input type="file" id="plazaImg" accept="image/*"></label>${plaza.img ? `<button type="button" id="plazaImgClear" class="danger">移除图片</button>` : `<span class="plaza-note">可选：一张图片</span>`}</div>${plaza.img ? `<img class="plaza-preview" src="${plaza.img}" alt="图片预览">` : ""}<div class="plaza-row"><button type="button" id="plazaPostBtn" class="primary">发布</button><button type="button" id="plazaRefresh">刷新广场</button></div><div class="plaza-note">发帖图片会自动压缩；请勿发布无关广告。</div></div>`;
   if (plaza.error) h += `<div class="plaza-empty">${esc(plaza.error)}</div>`;
-  else if (plaza.loading && !plaza.loaded) h += `<div class="plaza-empty">正在加载广场...</div>`;
+  else if (plaza.loading && !plaza.loaded) h += plazaSkeleton();
   else {
     let posts = plaza.posts;
     if (plaza.filter === "mine") posts = posts.filter(p => p.user_id === me.userId);
@@ -1140,8 +1250,7 @@ function renderPlaza(){
       const open = !!plaza.open[p.id];
       const cs = plaza.comments[p.id] || [];
       const color = AVATAR_COLORS[hashStr(p.user_id || p.nickname || "x") % AVATAR_COLORS.length];
-      const tag = (p.category || "").replace("大物B·","");
-      h += `<div class="plaza-post" data-post="${esc(p.id)}"><div class="plaza-avatar" style="background:${color}">${esc((p.nickname || "同").slice(0,1))}</div><div class="plaza-main"><div class="plaza-meta"><b>${esc(p.nickname || "匿名同学")}</b><span>${timeAgo(p.created_at)}</span>${tag ? `<span class="plaza-tag">${esc(tag)}</span>` : ""}</div><div class="plaza-content">${richText(p.content)}</div><div class="plaza-actions"><button type="button" class="plaza-comment-toggle" data-post="${esc(p.id)}">${open ? "收起评论" : "评论"}</button>${p.user_id === me.userId ? `<button type="button" class="plaza-delete plaza-del-post" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>`;
+      h += `<div class="plaza-post" data-post="${esc(p.id)}"><div class="plaza-avatar" style="background:${color}">${esc((p.nickname || "同").slice(0,1))}</div><div class="plaza-main"><div class="plaza-meta"><b>${esc(p.nickname || "匿名同学")}</b><span>${timeAgo(p.created_at)}</span></div><div class="plaza-content">${richText(p.content)}</div><div class="plaza-actions"><button type="button" class="plaza-comment-toggle" data-post="${esc(p.id)}">${open ? "收起评论" : "评论"}</button>${p.user_id === me.userId ? `<button type="button" class="plaza-delete plaza-del-post" data-del-post="${esc(p.id)}">删除</button>` : ""}</div>`;
       if (open) {
         h += `<div class="plaza-comments">${cs.map(c => `<div class="plaza-comment"><b>${esc(c.nickname || "匿名同学")}</b><span>${timeAgo(c.created_at)}</span>${c.user_id === me.userId ? `<button type="button" class="plaza-delete plaza-del-comment" data-del-comment="${esc(c.id)}" data-post="${esc(p.id)}">删除</button>` : ""}<div class="plaza-content">${richText(c.content)}</div></div>`).join("")}<textarea class="plaza-textarea small plaza-c-input" data-post="${esc(p.id)}" placeholder="写评论...">${esc(plaza.commentDrafts[p.id] || "")}</textarea><div class="plaza-row"><label class="plaza-file">图片<input type="file" class="comment-img" data-post="${esc(p.id)}" accept="image/*"></label>${plaza.commentImgs[p.id] ? `<span class="plaza-note">已添加图片</span>` : ""}<button type="button" class="plaza-comment-send" data-post="${esc(p.id)}">发送评论</button></div></div>`;
       }
@@ -1172,13 +1281,32 @@ function renderPlaza(){
   const refreshBtn = document.getElementById("plazaRefresh"); if (refreshBtn) refreshBtn.onclick = () => loadPlaza(true);
   const imgClear = document.getElementById("plazaImgClear"); if (imgClear) imgClear.onclick = () => { plaza.img = null; renderPlaza(); };
   const nickBtn = document.getElementById("plazaNickBtn"); if (nickBtn) nickBtn.onclick = () => {
-    const id = getIdentity(); const name = prompt("输入新昵称（最多 12 个字）", id.nickname);
-    if (!name) return; const n = name.trim(); if (!n || n.length > 12) return toast("昵称需为 1-12 个字"); const bad = checkBadWord(n); if (bad) return toast("昵称包含不合适词语"); id.nickname = n; id.customName = n; localStorage.setItem("community_identity", JSON.stringify(id)); renderPlaza(); toast("昵称已更新");
+    document.getElementById("plazaMe").style.display = "none"; nickBtn.style.display = "none";
+    const edit = document.getElementById("plazaNickEdit"); edit.style.display = "inline-flex";
+    const inp = document.getElementById("plazaNickInput"); inp.focus(); inp.select();
   };
+  const nickSave = document.getElementById("plazaNickSave"); if (nickSave) nickSave.onclick = () => {
+    const inp = document.getElementById("plazaNickInput"); const n = (inp.value || "").trim();
+    if (!n || n.length > 12) return toast("昵称需为 1-12 个字");
+    const bad = checkBadWord(n); if (bad) return toast("昵称包含不合适词语");
+    const id = getIdentity(); id.nickname = n; id.customName = n; localStorage.setItem("community_identity", JSON.stringify(id));
+    renderPlaza(); toast("昵称已更新");
+  };
+  const nickInp = document.getElementById("plazaNickInput"); if (nickInp) nickInp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); const sv = document.getElementById("plazaNickSave"); if (sv) sv.click(); } if (e.key === "Escape") renderPlaza(); };
   m.querySelectorAll(".plaza-comment-toggle").forEach(btn => btn.onclick = async () => {
     const pid = btn.dataset.post; plaza.open[pid] = !plaza.open[pid];
     if (plaza.open[pid] && !plaza.comments[pid]) await loadComments(pid);
     renderPlaza();
+  });
+  m.querySelectorAll(".plaza-post[data-post]").forEach(card => {
+    card.onclick = async ev => {
+      if (ev.target.closest("button, a, img, textarea, .plaza-comments")) return;
+      if (String(window.getSelection() || "")) return;
+      const pid = card.dataset.post;
+      plaza.open[pid] = !plaza.open[pid];
+      if (plaza.open[pid] && !plaza.comments[pid]) await loadComments(pid);
+      renderPlaza();
+    };
   });
   m.querySelectorAll(".plaza-comment-send").forEach(btn => btn.onclick = async () => {
     const pid = btn.dataset.post; const ta = m.querySelector(`.plaza-c-input[data-post="${pid}"]`); let content = (ta?.value || "").trim();
@@ -1198,14 +1326,16 @@ function renderPlaza(){
     plaza.commentDrafts[pid] = ""; plaza.commentImgs[pid] = null; await loadComments(pid); renderPlaza(); toast("评论成功");
   });
   m.querySelectorAll(".plaza-del-post").forEach(btn => btn.onclick = async () => {
-    if (!confirm("删除这条帖子？")) return;
+    if (btn.dataset.armed) delete btn.dataset.armed;
+    else { btn.dataset.armed = "1"; btn.textContent = "确认删除？"; setTimeout(() => { if (btn.isConnected && btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = "删除"; } }, 3000); return; }
     const pid = btn.dataset.delPost; const me = getIdentity();
     const res = await sbRest("posts?id=eq." + encodeURIComponent(pid) + "&user_id=eq." + encodeURIComponent(me.userId), "DELETE");
     if (!res.ok) return toast("删除失败：" + (res.error || "请稍后重试"));
     plaza.posts = plaza.posts.filter(p => p.id !== pid); renderPlaza(); toast("已删除帖子");
   });
   m.querySelectorAll(".plaza-del-comment").forEach(btn => btn.onclick = async () => {
-    if (!confirm("删除这条评论？")) return;
+    if (btn.dataset.armed) delete btn.dataset.armed;
+    else { btn.dataset.armed = "1"; btn.textContent = "确认删除？"; setTimeout(() => { if (btn.isConnected && btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = "删除"; } }, 3000); return; }
     const cid = btn.dataset.delComment, pid = btn.dataset.post; const me = getIdentity();
     const res = await sbRest("comments?id=eq." + encodeURIComponent(cid) + "&user_id=eq." + encodeURIComponent(me.userId), "DELETE");
     if (!res.ok) return toast("删除失败：" + (res.error || "请稍后重试"));
@@ -1224,7 +1354,7 @@ function renderAreaNav(){
     b.onclick = () => {
       if (tmr) { clearInterval(tmr); tmr = null; }
       left = 7200; CUR_AREA = a.id; CUR = lastByArea[a.id] || a.ids[0];
-      renderAreaNav(); render();
+      renderAreaNav(); render(); toTop();
     };
     nav.appendChild(b);
   });
@@ -1252,7 +1382,7 @@ function renderSubnav(){
     b.onclick = () => {
       if (tmr) { clearInterval(tmr); tmr = null; }
       left = 7200; CUR = id; lastByArea[CUR_AREA] = id;
-      renderSubnav(); render();
+      renderSubnav(); render(); toTop();
     };
     sub.appendChild(b);
   });

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skh5" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="47" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aih5" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+</defs>
+<g filter="url(#skh5)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 250 L410 250" stroke-width="1.8" marker-end="url(#aih5)"/>
+<path d="M60 250 L60 40" stroke-width="1.8" marker-end="url(#aih5)"/>
+<path d="M120 220 Q230 60 340 80" stroke-width="2.2" marker-end="url(#aih5)"/>
+<path d="M120 220 L340 80" stroke-width="2" marker-end="url(#aih5)"/>
+<circle cx="120" cy="220" r="3.5" fill="#11110f" stroke="none"/>
+<circle cx="340" cy="80" r="3.5" fill="#11110f" stroke="none"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="48" y="48">p</text>
+<text x="400" y="268">V</text>
+<text x="104" y="236">a</text>
+<text x="348" y="72">b</text>
+<text x="220" y="88">①</text>
+<text x="226" y="170">②</text>
+<text x="138" y="282" font-size="13">Q①>Q② (靠围面积)</text>
+</g>
+</svg>

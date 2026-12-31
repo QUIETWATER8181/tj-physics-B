@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skl9" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="abl9" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker>
+</defs>
+<g filter="url(#skl9)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 240 L400 240"/>
+<path d="M60 240 l-8 10 M100 240 l-8 10 M140 240 l-8 10 M180 240 l-8 10 M220 240 l-8 10 M260 240 l-8 10 M300 240 l-8 10 M340 240 l-8 10 M380 240 l-8 10" stroke-width="1.2"/>
+<circle cx="120" cy="240" r="3" fill="#11110f" stroke="none"/>
+<circle cx="320" cy="240" r="3" fill="#11110f" stroke="none"/>
+<circle cx="220" cy="240" r="3" fill="#11110f" stroke="none"/>
+<path d="M220 240 L220 226" stroke-width="1.5"/>
+<path d="M182 80 L256 68 L208 62 Z"/>
+<path d="M262 66 L330 66" stroke="#3655ff" marker-end="url(#abl9)"/>
+<path d="M212 74 L120 240" stroke-dasharray="5 5" stroke-width="1.4"/>
+<path d="M212 74 L320 240" stroke-dasharray="5 5" stroke-width="1.4"/>
+<path d="M120 272 L320 272 M120 266 L120 278 M320 266 L320 278" stroke-width="1.2"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="106" y="260">A</text>
+<text x="312" y="260">B</text>
+<text x="200" y="292">2L0</text>
+<text x="336" y="70" fill="#3655ff">v</text>
+<text x="156" y="192" font-size="13">Δt=0(地面系)</text>
+<text x="228" y="230" font-size="13">发射台</text>
+</g>
+</svg>

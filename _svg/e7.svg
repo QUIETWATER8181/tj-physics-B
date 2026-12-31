@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="ske7" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="73" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="abe7" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker>
+</defs>
+<g filter="url(#ske7)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="210" cy="150" rx="140" ry="95" stroke-width="2"/>
+<circle cx="313" cy="150" r="13" fill="#3655ff" fill-opacity="0.15" stroke-width="2"/>
+<circle cx="350" cy="150" r="3" fill="#11110f" stroke="none"/>
+<circle cx="70" cy="150" r="3" fill="#11110f" stroke="none"/>
+<path d="M350 146 L350 91" stroke="#3655ff" stroke-width="2" marker-end="url(#abe7)"/>
+<path d="M70 154 L70 176" stroke="#3655ff" stroke-width="2" marker-end="url(#abe7)"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="356" y="142">A</text>
+<text x="54" y="142">B</text>
+<text x="298" y="182" font-size="13">地心</text>
+<text x="118" y="274" font-size="13">角动量守恒/近地点快</text>
+</g>
+</svg>

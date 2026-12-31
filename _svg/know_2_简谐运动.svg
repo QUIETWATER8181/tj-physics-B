@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skjm2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="79" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aijm2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+<marker id="abjm2" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker>
+</defs>
+<g filter="url(#skjm2)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round">
+<path d="M100 150 L400 150" stroke-width="1.6" marker-end="url(#aijm2)"/>
+<circle cx="220" cy="150" r="90" stroke-width="2"/>
+<circle cx="220" cy="150" r="2.5" fill="#11110f" stroke="none"/>
+<path d="M220 150 L272 76" stroke="#3655ff" stroke-width="2" marker-end="url(#abjm2)"/>
+<path d="M250 150 A30 30 0 0 0 237 125" stroke-width="1.4"/>
+<path d="M272 78 L272 150" stroke-width="1.2" stroke-dasharray="4 4"/>
+<path d="M220 150 L272 150" stroke-width="3"/>
+<circle cx="272" cy="150" r="3" fill="#11110f" stroke="none"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="234" y="104" fill="#3655ff">A</text>
+<text x="256" y="134" font-size="13">ωt+φ</text>
+<text x="238" y="172">x</text>
+</g>
+</svg>

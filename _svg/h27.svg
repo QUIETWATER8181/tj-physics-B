@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skh27" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="59" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aih27" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+</defs>
+<g filter="url(#skh27)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round">
+<path d="M140 250 L140 120 L280 200 L280 250 Z" fill="#3655ff" fill-opacity="0.12" stroke="none"/>
+<path d="M60 250 L410 250" stroke-width="1.8" marker-end="url(#aih27)"/>
+<path d="M60 250 L60 50" stroke-width="1.8" marker-end="url(#aih27)"/>
+<path d="M54 200 L66 200 M54 120 L66 120 M140 244 L140 256 M280 244 L280 256" stroke-width="1.4"/>
+<path d="M140 122 L140 244 M280 202 L280 244" stroke-width="1.1" stroke-dasharray="4 4"/>
+<path d="M62 120 L136 120" stroke-width="1.1" stroke-dasharray="4 4"/>
+<path d="M140 120 L280 200" stroke-width="2.2" marker-end="url(#aih27)"/>
+<circle cx="140" cy="120" r="3.5" fill="#11110f" stroke="none"/>
+<circle cx="280" cy="200" r="3.5" fill="#11110f" stroke="none"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="46" y="56">p</text>
+<text x="400" y="268">V</text>
+<text x="50" y="205" font-size="13" text-anchor="end">p₁</text>
+<text x="50" y="125" font-size="13" text-anchor="end">2p₁</text>
+<text x="140" y="270" font-size="13" text-anchor="middle">V₁</text>
+<text x="280" y="270" font-size="13" text-anchor="middle">2V₁</text>
+<text x="126" y="112">A</text>
+<text x="288" y="192">B</text>
+<text x="166" y="230" font-size="13">W=梯形面积</text>
+</g>
+</svg>

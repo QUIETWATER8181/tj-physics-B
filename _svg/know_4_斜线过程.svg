@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skzx4" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="89" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aizx4" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+</defs>
+<g filter="url(#skzx4)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 250 L410 250" stroke-width="1.8" marker-end="url(#aizx4)"/>
+<path d="M60 250 L60 45" stroke-width="1.8" marker-end="url(#aizx4)"/>
+<path d="M70 87 L360 230" stroke-width="2.2" marker-end="url(#aizx4)"/>
+<polyline points="186,54 200,74 228,103 270,133 340,162 380,173" stroke-width="1.4"/>
+<polyline points="130,46 165,114 200,148 230,166 270,182 340,199 380,205" stroke-width="1.4"/>
+<polyline points="99,79 106,105 130,154 165,186 200,202 270,218 340,226 355,227 380,229" stroke-width="1.4"/>
+<circle cx="230" cy="166" r="4" fill="#0f7a3d" stroke="none"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="48" y="52">p</text>
+<text x="402" y="268">V</text>
+<text x="238" y="156" fill="#0f7a3d" font-size="13">切点</text>
+<text x="118" y="280" font-size="13">切点前吸热、切点后放热（示意）</text>
+</g>
+</svg>

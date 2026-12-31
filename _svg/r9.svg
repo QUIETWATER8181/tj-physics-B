@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skr9" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="abr9" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker>
+<marker id="acr9" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#ff7357"/></marker>
+</defs>
+<g filter="url(#skr9)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="220" cy="150" r="100"/>
+<circle cx="220" cy="150" r="3" fill="#11110f" stroke="none"/>
+<path d="M220 150 L320 150" stroke-dasharray="4 4" stroke-width="1.2"/>
+<path d="M220 150 L220 50" stroke-width="1.5"/>
+<circle cx="220" cy="50" r="4" fill="#11110f" stroke="none"/>
+<path d="M250 150 A30 30 0 0 0 220 120" stroke-width="1.5"/>
+<path d="M220 50 L158 50" stroke="#3655ff" marker-end="url(#abr9)"/>
+<path d="M300 68 A115 115 0 0 1 335 150" stroke="#ff7357" marker-end="url(#acr9)"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="230" y="44">人(m)</text>
+<text x="220" y="240" text-anchor="middle">转台(m0,R)</text>
+<text x="146" y="44" fill="#3655ff">v</text>
+<text x="236" y="136">θ</text>
+<text x="322" y="100" fill="#ff7357">φ</text>
+<text x="146" y="286">θ+φ=2π</text>
+</g>
+</svg>

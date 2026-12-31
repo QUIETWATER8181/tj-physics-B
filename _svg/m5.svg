@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skm5" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aim5" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+<marker id="abm5" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker>
+</defs>
+<g filter="url(#skm5)" fill="none" stroke="#11110f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 70 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+<circle cx="220" cy="185" r="38"/>
+<path d="M220 185 L220 278" marker-end="url(#aim5)"/>
+<path d="M206 185 L206 133" stroke="#3655ff" marker-end="url(#abm5)"/>
+<path d="M234 185 L234 163" stroke="#3655ff" marker-end="url(#abm5)"/>
+<path d="M192 218 L192 265" marker-end="url(#aim5)"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="228" y="282">mg</text>
+<text x="200" y="104" fill="#3655ff" text-anchor="end">B</text>
+<text x="242" y="124" fill="#3655ff">kv</text>
+<text x="168" y="262">v</text>
+<text x="382" y="62">水</text>
+</g>
+</svg>

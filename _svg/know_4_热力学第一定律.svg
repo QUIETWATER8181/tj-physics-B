@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skrd1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="83" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aird1" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+</defs>
+<g filter="url(#skrd1)" fill="none" stroke="#11110f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M55 255 L415 255" stroke-width="1.8" marker-end="url(#aird1)"/>
+<path d="M55 255 L55 40" stroke-width="1.8" marker-end="url(#aird1)"/>
+<path d="M95 95 L365 95" marker-start="url(#aird1)" marker-end="url(#aird1)"/>
+<path d="M95 185 L365 185" marker-start="url(#aird1)" marker-end="url(#aird1)"/>
+<path d="M140 225 L140 65" marker-start="url(#aird1)" marker-end="url(#aird1)"/>
+<path d="M290 225 L290 65" marker-start="url(#aird1)" marker-end="url(#aird1)"/>
+<path d="M95 70 Q190 140 355 215" marker-start="url(#aird1)" marker-end="url(#aird1)"/>
+<path d="M95 62 Q150 145 235 240" marker-start="url(#aird1)" marker-end="url(#aird1)"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="45" y="50">p</text>
+<text x="402" y="272">V</text>
+<text x="296" y="58" font-size="13">等体</text>
+<text x="376" y="99" font-size="13">等压</text>
+<text x="340" y="240" font-size="13">等温</text>
+<text x="250" y="250" font-size="13">绝热</text>
+</g>
+</svg>

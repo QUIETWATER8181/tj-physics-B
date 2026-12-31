@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  _example_handdrawn.svg — 手绘风 PoC:正弦波 + 坐标轴(零 JS,纯内联 SVG)
+  技法:① feTurbulence + feDisplacementMap 全局抖动(只套描边组,不套文字)
+       ② 路径控制点烘焙 ±3px 微抖  ③ 双描边描摹(第二遍偏移+半透明)
+       ④ 圆头线帽/线接  ⑤ V 形两段箭头(不填充)  ⑥ 楷体系统字体中文标签(位移/振幅/O/x/m)
+  Token:墨 #11110f / 卡片 #fffdf5 / 描边 2.2(轴) 2.6(主曲线) 1.8(刻度)
+        滤镜 baseFrequency 0.032 · scale 3.2 · seed 11
+  用法:浏览器直接打开预览;或把整段 <svg>…</svg> 内联进 HTML 页面。
+  详见同目录《开源图表方案调研.md》§7 / §8。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="hd-title hd-desc">
+  <title id="hd-title">手绘风格正弦波与坐标轴(PoC)</title>
+  <desc id="hd-desc">纯内联 SVG 手绘示例:抖动滤镜、双描边、圆头线帽、墨色 #11110f、卡片色 #fffdf5。</desc>
+
+  <defs>
+    <filter id="hd-wobble" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- 卡片底(与站点图卡一致) -->
+  <rect x="0" y="0" width="640" height="360" rx="14" fill="#fffdf5"/>
+  <rect x="0.75" y="0.75" width="638.5" height="358.5" rx="13.25" fill="none" stroke="#11110f" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- 描边层:滤镜只作用于本组 -->
+  <g filter="url(#hd-wobble)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 坐标轴(超出数据区) -->
+    <path d="M70,230 L592,230" stroke-width="2.2"/>
+    <path d="M110,332 L110,48" stroke-width="2.2"/>
+    <!-- V 形两段箭头,不填充 -->
+    <path d="M579,223.5 L592,230 L579,236.5" stroke-width="2.2"/>
+    <path d="M103.5,61 L110,48 L116.5,61" stroke-width="2.2"/>
+    <!-- 刻度:x 轴每半波长,y 轴 ±A -->
+    <path d="M185,225 L185,235 M260,225 L260,235 M335,225 L335,235 M410,225 L410,235 M485,225 L485,235 M560,225 L560,235" stroke-width="1.8"/>
+    <path d="M105,155 L115,155 M105,305 L115,305" stroke-width="1.8"/>
+    <!-- 幅值虚线辅助线 -->
+    <path d="M114,155 L146,155" stroke-width="1.5" stroke-dasharray="6 5" stroke-opacity="0.6"/>
+    <!-- 正弦波主描边(已烘焙 ±3px 微抖;振幅 75px、波长 150px、3 个周期) -->
+    <path d="M110.0,232.0 L120.0,201.2 L130.0,172.3 L140.0,156.3 L150.0,156.2 L160.0,166.0 L170.0,185.3 L180.0,215.2 L190.0,247.7 L200.0,273.2 L210.0,292.0 L220.0,304.5 L230.0,303.2 L240.0,285.8 L250.0,260.2 L260.0,231.6 L270.0,199.7 L280.0,171.4 L290.0,157.4 L300.0,157.5 L310.0,166.2 L320.0,185.2 L330.0,215.0 L340.0,246.5 L350.0,272.1 L360.0,292.7 L370.0,306.1 L380.0,303.6 L390.0,285.3 L400.0,259.9 L410.0,230.9 L420.0,198.7 L430.0,171.8 L440.0,159.1 L450.0,158.3 L460.0,165.5 L470.0,184.5 L480.0,214.6 L490.0,245.8 L500.0,272.1 L510.0,294.3 L520.0,307.3 L530.0,303.0 L540.0,284.2 L550.0,259.5 L560.0,230.6" stroke-width="2.6"/>
+    <!-- 描摹第二遍(钢笔回描感) -->
+    <path d="M110.0,230.4 L120.0,197.8 L130.0,172.4 L140.0,159.9 L150.0,154.9 L160.0,166.3 L170.0,188.2 L180.0,213.6 L190.0,246.3 L200.0,273.4 L210.0,292.4 L220.0,305.0 L230.0,300.5 L240.0,285.8 L250.0,263.2 L260.0,229.9 L270.0,200.4 L280.0,174.9 L290.0,156.2 L300.0,155.2 L310.0,164.1 L320.0,184.6 L330.0,216.6 L340.0,246.0 L350.0,274.9 L360.0,296.9 L370.0,302.9 L380.0,300.8 L390.0,285.1 L400.0,258.1 L410.0,231.1 L420.0,200.0 L430.0,174.5 L440.0,161.4 L450.0,155.0 L460.0,164.6 L470.0,186.1 L480.0,211.6 L490.0,245.4 L500.0,274.4 L510.0,294.3 L520.0,307.2 L530.0,302.1 L540.0,285.6 L550.0,261.7 L560.0,227.7" stroke-width="1.6" stroke-opacity="0.5" transform="translate(1.2,1.5)"/>
+  </g>
+
+  <!-- 文字层:不套滤镜,保持清晰;楷体系统字体栈,离线安全 -->
+  <g font-family="'Kaiti SC','STKaiti','KaiTi','DFKai-SB','楷体',serif" fill="#11110f">
+    <text x="124" y="64" font-size="18">位移 y/m</text>
+    <text x="586" y="258" font-size="18" text-anchor="end">x/m</text>
+    <text x="100" y="250" font-size="15" text-anchor="end">O</text>
+    <text x="121" y="146" font-size="14" fill-opacity="0.85">A</text>
+    <text x="136" y="146" font-size="13" fill-opacity="0.7">振幅</text>
+    <text x="24" y="342" font-size="13" fill-opacity="0.7">手绘感 PoC:feTurbulence+feDisplacementMap 抖动 · 双描边 · 圆头线帽 · 墨色 #11110f</text>
+  </g>
+</svg>

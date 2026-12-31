@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="ske13" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="67" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="abe13" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#3655ff"/></marker>
+</defs>
+<g filter="url(#ske13)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 251 L400 251" stroke-width="2"/>
+<path d="M60 251 l-8 10 M100 251 l-8 10 M140 251 l-8 10 M180 251 l-8 10 M220 251 l-8 10 M260 251 l-8 10 M300 251 l-8 10 M340 251 l-8 10 M380 251 l-8 10" stroke-width="1.2"/>
+<rect x="130" y="205" width="180" height="35"/>
+<circle cx="165" cy="240" r="11"/>
+<circle cx="275" cy="240" r="11"/>
+<circle cx="165" cy="240" r="2" fill="#11110f" stroke="none"/>
+<circle cx="275" cy="240" r="2" fill="#11110f" stroke="none"/>
+<path d="M130 205 Q190 145 300 170 L300 205" stroke-width="2"/>
+<rect x="136" y="180" width="14" height="14"/>
+<path d="M100 190 L130 190" stroke="#3655ff" marker-end="url(#abe13)"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="82" y="184" fill="#3655ff">v₀</text>
+<text x="140" y="284" font-size="13">最高点共速求 h</text>
+</g>
+</svg>
