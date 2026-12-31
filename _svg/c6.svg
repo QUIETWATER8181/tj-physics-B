@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" font-family="Microsoft YaHei UI, PingFang SC, sans-serif" font-size="14">
+<defs>
+<filter id="skc6" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="103" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="aic6" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4L0 8Z" fill="#11110f"/></marker>
+</defs>
+<g filter="url(#skc6)" fill="none" stroke="#11110f" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 70 L280 190 L280 250 L120 250 Z" fill="#ff7357" fill-opacity="0.12" stroke="none"/>
+<path d="M40 250 L410 250" stroke-width="1.8" marker-end="url(#aic6)"/>
+<path d="M40 250 L40 50" stroke-width="1.8" marker-end="url(#aic6)"/>
+<path d="M34 190 L46 190 M34 130 L46 130 M34 70 L46 70 M120 244 L120 256 M200 244 L200 256 M280 244 L280 256" stroke-width="1.4"/>
+<path d="M120 70 L280 190" stroke-width="2.2" marker-end="url(#aic6)"/>
+<circle cx="120" cy="70" r="3.5" fill="#11110f" stroke="none"/>
+<circle cx="200" cy="130" r="3.5" fill="#11110f" stroke="none"/>
+<circle cx="280" cy="190" r="3.5" fill="#11110f" stroke="none"/>
+</g>
+<g fill="#11110f" stroke="none">
+<text x="52" y="56" font-size="13">p/atm</text>
+<text x="390" y="268" font-size="13">V/L</text>
+<text x="30" y="195" font-size="13" text-anchor="end">1</text>
+<text x="30" y="135" font-size="13" text-anchor="end">2</text>
+<text x="30" y="75" font-size="13" text-anchor="end">3</text>
+<text x="120" y="270" font-size="13" text-anchor="middle">1</text>
+<text x="200" y="270" font-size="13" text-anchor="middle">2</text>
+<text x="280" y="270" font-size="13" text-anchor="middle">3</text>
+<text x="104" y="64">a</text>
+<text x="208" y="124">b</text>
+<text x="288" y="184">c</text>
+<text x="150" y="214" font-size="13">W=梯形面积</text>
+<text x="150" y="232" font-size="13">=4 atm·L=405.2 J</text>
+<text x="168" y="38" font-size="13">p<tspan dy="3" font-size="10">a</tspan><tspan dy="-3">V</tspan><tspan dy="3" font-size="10">a</tspan><tspan dy="-3">=p</tspan><tspan dy="3" font-size="10">c</tspan><tspan dy="-3">V</tspan><tspan dy="3" font-size="10">c</tspan><tspan dy="-3">→同温→ΔE=0</tspan></text>
+</g>
+</svg>

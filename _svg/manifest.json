@@ -24,5 +24,6 @@
   {"key": "know:4:热力学第一定律", "file": "know_4_热力学第一定律.svg", "place": "know", "title": "p-V 六过程：等体/等压/等温/绝热"},
   {"key": "know:4:斜线过程", "file": "know_4_斜线过程.svg", "place": "know", "title": "斜线过程：吸放热转折切点"},
   {"key": "know:4:速率分布", "file": "know_4_速率分布.svg", "place": "know", "title": "麦克斯韦速率分布：v_p、v̄、v_rms"},
-  {"key": "know:4:循环与制冷", "file": "know_4_循环与制冷.svg", "place": "know", "title": "卡诺循环：Q₁吸、Q₂放"}
+  {"key": "know:4:循环与制冷", "file": "know_4_循环与制冷.svg", "place": "know", "title": "卡诺循环：Q₁吸、Q₂放"},
+  {"key": "c6", "file": "c6.svg", "place": "stem", "title": "斜直线 abc 的 p-V 图"}
 ]
